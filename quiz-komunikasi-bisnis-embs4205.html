@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif - Komunikasi Bisnis (EMBS4205)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --warning: #f59e0b;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin-top: 6px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    .setup-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .setup-box label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    select, .checkbox-row {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      font-weight: 500;
+      white-space: pre-line;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .option-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-banner {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-bg);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .feedback-banner.err {
+      background: var(--danger-bg);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .palette-toggle {
+      margin-top: 20px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .num-chip {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .num-chip.active {
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .num-chip.answered-ok {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #34d399;
+    }
+
+    .num-chip.answered-err {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #f87171;
+    }
+
+    .score-card {
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+    }
+
+    .score-big {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .review-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .review-item p {
+      margin-bottom: 8px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">MATA KULIAH UT • EMBS4205</span>
+        <h1>Komunikasi Bisnis</h1>
+      </div>
+      <div id="liveScoreBadge" class="badge hidden">Skor: 0 / 0</div>
+    </header>
+
+    <!-- SCREEN 1: SETUP -->
+    <section id="startScreen">
+      <p style="color: var(--muted); line-height: 1.6;">
+        Latihan soal interaktif berbasis kisi-kisi <strong>EMBS4205 (135 Soal)</strong>. Pilih jumlah soal dan mode latihan sebelum memulai.
+      </p>
+
+      <div class="setup-grid">
+        <div class="setup-box">
+          <label for="questionCount">Jumlah Soal</label>
+          <select id="questionCount">
+            <option value="10">10 Soal (Latihan Cepat)</option>
+            <option value="25" selected>25 Soal (Standar)</option>
+            <option value="45">45 Soal (Simulasi UAS)</option>
+            <option value="90">90 Soal (Latihan Intensif)</option>
+            <option value="135">Semua 135 Soal</option>
+          </select>
+        </div>
+
+        <div class="setup-box">
+          <label for="orderMode">Urutan Soal</label>
+          <select id="orderMode">
+            <option value="random" selected>Acak (Random)</option>
+            <option value="sequential">Berurutan (No. 1 - 135)</option>
+          </select>
+        </div>
+
+        <div class="setup-box">
+          <label>Opsi Tambahan</label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="shuffleOptions" checked />
+            <span>Acak posisi pilihan A/B/C/D</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn" onclick="startQuiz()">Mulai Kuis Sekarang</button>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-meta">
+        <span id="questionCounter">Soal 1 dari 25</span>
+        <span id="originalNumTag">Asli #1</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback-banner" id="feedbackBanner"></div>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-secondary" onclick="finishQuiz()">Selesai & Lihat Nilai</button>
+          <button class="btn" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <div class="palette-toggle">
+        <div style="font-size: 0.85rem; color: var(--muted); font-weight: 600;">Navigasi Nomor Soal:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT -->
+    <section id="resultScreen" class="hidden">
+      <div class="score-card">
+        <div style="color: var(--muted); font-weight: 600;">HASIL LATIHAN KAMU</div>
+        <div class="score-big" id="finalPercentage">0%</div>
+        <div id="gradeMessage" style="font-size: 1.05rem; font-weight: 600;"></div>
+        <div class="stats-row">
+          <span class="stat-pill" style="background: var(--success-bg); color: #34d399;" id="statCorrect">Benar: 0</span>
+          <span class="stat-pill" style="background: var(--danger-bg); color: #f87171;" id="statWrong">Salah: 0</span>
+          <span class="stat-pill" style="background: var(--card-2); color: var(--muted);" id="statUnanswered">Kosong: 0</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <h3>Pembahasan Jawaban Salah / Kosong</h3>
+        <button class="btn" onclick="resetToStart()">Ulangi Kuis</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "q": "Alasan yang mendasari seseorang harus memiliki kemampuan logis dalam berkomunikasi adalah", "opts": ["menciptakan argumen yang kuat dan menghindari kesalahan penalaran", "memberikan informasi kepada pihak lain sehubungan dengan perusahaan", "mempersuasi orang lain melakukan sesuatu sesuai dengan tujuan perusahaan", "menciptakan goodwill perusahaan di mata publik."], "ans": 0}, {"id": 2, "q": "Simak percakapan antara sekretaris dan Pak Bayu.\nPak Bayu: Selamat pagi, saya Bayu, Direktur PT. Banyu Biru. Saya akan mengemukakan keberlanjutan kerja sama yang dibicarakan tempo lalu.\nSekretaris: Selamat pagi, Bapak. Kebetulan Bapak Januar sedang ke luar kota, baru kembali ke Jakarta dua hari lagi. Apakah ada pesan yang ingin disampaikan?\nPak Bayu: Segera hubungi saya jika sudah sampai di Jakarta terkait perkembangan kerja sama tersebut.\nKemudian sekretaris mengirimkan pesan singkat melalui aplikasi WhatsApp kepada Bapak Januar.\nProses transmisi atau transfer informasi dengan menggunakan sekumpulan kode pesan yang dapat disusun sedemikian rupa dan dijadikan media saluran komunikasi. Berdasarkan percakapan tersebut, proses transfer informasi yang dilakukan adalah", "opts": ["encoding", "media", "receiver", "response"], "ans": 0}, {"id": 3, "q": "Bila komunikasi baik maka pebisnis dapat menjual produk yang dimiliki dengan lebih baik dan dapat menghindari terjadinya kesalahpahaman antar kedua belah pihak. Peran fungsi komunikasi sangat penting karena merupakan", "opts": ["proses pemindahan informasi dan makna antara pengirim dan penerima dengan menggunakan satu atau lebih media", "proses interaksi verbal di mana dua atau lebih orang berpartisipasi untuk bertukar gagasan, pandangan, dan informasi tentang suatu topik atau masalah tertentu", "tindakan atau proses menyebarkan informasi atau pengetahuan yang salah kepada khalayak atau masyarakat umum", "interaksi antara dua orang atau lebih yang terlibat dalam percakapan atau pertukaran gagasan"], "ans": 0}, {"id": 4, "q": "Perhatikan percakapan berikut.\nSekretaris: Selamat pagi, dengan PT. Skincare, bisa saya bantu?\nLulu: Pagi, saya mau menanyakan pesanan saya atas nama Lulu dengan nomor resi 123456789. Apakah sudah dikirimkan?\nSekretaris: Baik, saya cek ya, Kak. Nomor resi Kakak 123456789. Setelah saya cek di dalam sistem, barang pesanan Kakak sudah sampai di transit Kota Depok. Sebentar lagi akan diantar ke rumah Kakak. Apakah ada lagi yang bisa saya bantu?\nLulu: Sudah cukup, terima kasih.\nSekretaris: Baik, terima kasih kembali.\nBerdasarkan percakapan tersebut di atas, wujud dari reaksi komunikan terhadap pesan yang disampaikan agar dapat mengevaluasi efektivitas komunikasi secara langsung adalah fungsi dari ....", "opts": ["response", "feedback", "encoding", "decoding"], "ans": 1}, {"id": 5, "q": "Dalam komunikasi bisnis dikenal istilah komunikasi verbal dan nonverbal. Perbedaan utama antara komunikasi verbal dan komunikasi nonverbal berdasarkan informasi adalah", "opts": ["komunikasi verbal melibatkan kata-kata, sedangkan komunikasi nonverbal hanya menggunakan gambar", "komunikasi verbal hanya terjadi melalui pertemuan tatap muka, sedangkan komunikasi nonverbal melibatkan pesan tulisan", "komunikasi verbal menggunakan kata-kata atau ungkapan dalam proses komunikasi, sedangkan komunikasi nonverbal tidak melibatkan kata-kata", "komunikasi verbal terbatas pada email dan surat, sedangkan komunikasi nonverbal melibatkan pesan suara"], "ans": 2}, {"id": 6, "q": "Fungsi utama dari sistem komunikasi adalah menghubungkan informasi dari individu atau kelompok yang lokasinya berbeda. Di bawah ini yang bukan merupakan fungsi sistem komunikasi adalah", "opts": ["transmisi", "routing", "interface", "filtering"], "ans": 3}, {"id": 7, "q": "Perbedaan utama antara komunikasi lisan dan komunikasi tertulis dalam konteks komunikasi bisnis adalah komunikasi", "opts": ["lisan lebih formal dan diatur secara resmi daripada komunikasi tertulis", "tertulis melibatkan pertukaran informasi secara langsung antara dua pihak", "tertulis memungkinkan dokumentasi yang jelas dan dapat direvisi", "lisan melibatkan penggunaan kata-kata tertulis seperti memo atau surat"], "ans": 2}, {"id": 8, "q": "Manajer dan pimpinan tim yang aktif terlibat dalam komunikasi memainkan peran kunci dalam mengembangkan budaya komunikasi yang inklusif dan mendukung, yang berkontribusi pada efisiensi dan keberhasilan keseluruhan organisasi. Keterlibatan aktif dari manajer dan pimpinan tim dalam komunikasi terarah dalam organisasi termasuk", "opts": ["memimpin pertemuan tetapi tidak mendengarkan masukan karyawan", "mendengarkan masukan dan keprihatinan karyawan", "memberikan perintah tanpa komunikasi dua arah", "terlibat dalam komunikasi eksternal perusahaan saja"], "ans": 1}, {"id": 9, "q": "Saluran komunikasi yang biasanya dikendalikan oleh orang-orang dalam posisi yang memiliki otoritas dalam organisasi adalah komunikasi", "opts": ["informal", "internal", "formal", "eksternal"], "ans": 2}, {"id": 10, "q": "Perhatikan percakapan berikut.\nPak Andri: Selamat pagi, Ibu Susi.\nBu Susi (Sekretaris Bapak Andri): Selamat pagi, Bapak Andri. Ada yang bisa saya bantu?\nPak Andri: Tolong siapkan perlengkapan untuk rapat siang ini, dan tolong perbaiki proposal yang akan dikirimkan kepada PT. ABC serta selesaikan hari ini, segera.\nBu Susi (Sekretaris Bapak Andri): Baik, Bapak. Segera saya laksanakan. Terima kasih.\nPesan tersebut berisi mengenai perintah tentang apa yang dikerjakan oleh bawahan atau berupa usulan-usulan perbaikan. Hal ini merupakan contoh komunikasi ....", "opts": ["komunikasi verbal", "komunikasi nonverbal", "komunikasi informal", "komunikasi formal"], "ans": 3}, {"id": 11, "q": "Pesan yang jelas, strategis, dan terstruktur dalam perencanaan komunikasi bisnis membentuk fondasi penting untuk menyampaikan informasi, membangun hubungan, serta memengaruhi perilaku yang diharapkan dari audiens yang dituju. Komposisi pesan dalam perencanaan komunikasi bisnis mencakup", "opts": ["peninjauan konten pesan", "pemilihan media yang sesuai", "membuat atmosfer yang positif", "membuat atmosfer yang kondusif"], "ans": 0}, {"id": 12, "q": "Jenis pendekatan komunikasi yang dapat digunakan oleh komunikator di lingkungan kerja agar menciptakan komunikasi yang efektif adalah", "opts": ["pasif", "agresif", "pasif-agresif", "asertif"], "ans": 3}, {"id": 13, "q": "Penting untuk menjelaskan bahwa dalam komunikasi bisnis adalah proses penentuan ide pokok yang merupakan fondasi krusial dalam menyusun pesan. Tujuan dari proses penentuan ide pokok dalam pesan komunikasi bisnis adalah", "opts": ["menyusun pesan yang bertele-tele dan sulit dipahami", "menggunakan kata-kata sulit yang menggambarkan ide pokok", "menjelaskan ide utama yang didukung oleh ide pendukung", "menghindari pendekatan berdasarkan kreativitas"], "ans": 2}, {"id": 14, "q": "Perencanaan bisnis merupakan satu langkah strategis bagi pencapaian tujuan suatu organisasi. Pesan-pesan bisnis yang terencana dengan baik mempermudah pencapaian tujuan komunikasi sehingga \"menyadari tujuan yang realistis\" dalam perencanaan pesan komunikasi bisnis dengan cara ....", "opts": ["menetapkan tujuan yang sangat sederhana", "menyesuaikan tujuan dengan ekspektasi audiens", "membuat tujuan tanpa memperhatikan situasi", "mengabaikan kebutuhan audiens dalam tujuan"], "ans": 1}, {"id": 15, "q": "Tujuan pesan bisnis yang disampaikan perlu menciptakan nilai tambah bagi perusahaan (mitra) terkait sehingga terciptanya goodwill. Di bawah ini yang bukan merupakan cara untuk menguji tujuan pesan bisnis adalah ....", "opts": ["memastikan waktu penerapan rencana bisnis", "melihat potensi keterjangkauan tujuan pesan bisnis secara realistis", "meninjau delegasi personal penyampai pesan", "melaksanakan kolaborasi"], "ans": 3}, {"id": 16, "q": "Sarana korespondensi yang sering dipakai untuk menyampaikan pesan-pesan bisnis dalam rangka membina niat baik dengan mitra bisnis adalah", "opts": ["laporan", "memo", "surat", "proposal"], "ans": 2}, {"id": 17, "q": "Di bawah ini yang tidak termasuk peran korespondensi dalam membantu pertumbuhan bisnis adalah", "opts": ["menciptakan kerja sama yang baik dengan organisasi atau perusahaan lain", "menyampaikan informasi, gagasan, dan permintaan yang mendukung aktivitas bisnis", "menyimpan dan mengelola dokumen arsip menurut sistem pengarsipan", "menciptakan surat yang baik, jelas, dan tepat"], "ans": 2}, {"id": 18, "q": "Dalam konteks bisnis, korespondensi memegang peran kunci dalam kelancaran bisnis perusahaan. Korespondensi bisnis penting dalam lingkungan bisnis untuk", "opts": ["memfasilitasi komunikasi antara perusahaan dan pelanggan", "memperkenalkan produk baru ke pasar", "meningkatkan keterlibatan karyawan", "menciptakan rencana strategis jangka panjang"], "ans": 0}, {"id": 19, "q": "Jenis korespondensi rutin yang menggunakan tata bahasa kurang formal dengan isi pesan lebih pendek dan sering digunakan dalam suatu organisasi adalah", "opts": ["surat", "laporan", "email", "memo"], "ans": 3}, {"id": 20, "q": "Korespondensi bisnis, baik melalui surat, email, atau media lainnya, membantu dalam menjaga hubungan yang efektif dan berkelanjutan dengan stakeholder seperti klien, mitra bisnis, dan konsumen. Jenis korespondensi yang paling umum digunakan dalam proses penjualan dalam komunikasi bisnis adalah", "opts": ["memo", "laporan keuangan", "surat penawaran", "catatan rapat"], "ans": 2}, {"id": 21, "q": "Manfaat utama dari penggunaan memorandum (memo) dalam korespondensi internal adalah ....", "opts": ["memberikan rincian panjang mengenai topik tertentu", "menghindari kesalahan dalam penulisan", "mempercepat proses komunikasi", "menjaga kerahasiaan informasi"], "ans": 2}, {"id": 22, "q": "Salah satu ciri utama dari korespondensi bisnis melalui surat adalah", "opts": ["respons instan", "fleksibilitas dalam penyampaian pesan", "meningkatkan interaksi sosial", "menciptakan catatan tertulis"], "ans": 3}, {"id": 23, "q": "Bagian email yang menjelaskan dan mendukung gagasan utama adalah", "opts": ["subject email", "opening", "tubuh email", "closing"], "ans": 2}, {"id": 24, "q": "Dalam konteks korespondensi bisnis, menjelaskan ciri-ciri utama dari memo merupakan hal yang penting. Salah satu ciri utama dari memo dalam korespondensi bisnis adalah ...", "opts": ["bersifat formal dengan bahasa yang sangat teknis", "digunakan untuk komunikasi informal di antara rekan kerja", "digunakan untuk menyampaikan informasi singkat dan langsung kepada karyawan dalam organisasi", "ditandatangani oleh manajer senior perusahaan"], "ans": 2}, {"id": 25, "q": "Dalam konteks korespondensi bisnis, pesan perlu dibuat informatif demi tersampaikannya maksud dan tujuan dari pesan tersebut. Pesan informatif dalam korespondensi bisnis berisi pesan yang", "opts": ["menghibur penerima", "berisi opini atau pendapat pribadi", "bersifat persuasif untuk tujuan penjualan", "berisi informasi atau fakta yang relevan dan berguna"], "ans": 3}, {"id": 26, "q": "Kerangka pesan informatif dalam komunikasi bisnis dapat disusun dengan memperhatikan", "opts": ["awali dengan pesan bersifat umum, menjelaskan masalah yang dihadapi, nyatakan pesan negatif, mengambil tindakan, tutup dengan positif", "memulai dengan kalimat utama, memberikan penjelasan detail, mengakhiri dengan penutup yang sopan", "menggunakan bahasa sederhana, fokus pada audiens, konsistensi, pengujian dan pengulangan, akurasi, ide menarik", "membingkai argumen, menyeimbangkan daya tarik emosional dan logik, memperkuat posisi, mengantisipasi keberatan"], "ans": 1}, {"id": 27, "q": "Perhatikan penggalan isi surat berikut.\nSalam Hormat,\nBersama ini kami informasikan kepada seluruh karyawan PT. XYZ, sehubungan dengan adanya aktivitas pemeliharaan lift, kantor akan ditutup pada tanggal 3 September 2024. Seluruh karyawan diminta untuk bekerja dari rumah mulai pukul 09.00 sampai 17.00 WIB. Kantor akan beroperasi kembali seperti sediakala pada hari kerja berikutnya.\nAtas perhatian dan kerja samanya kami ucapkan terima kasih. Apabila ada hal yang ingin ditanyakan, Saudara dapat menghubungi nomor telepon 021-5098-761.\nJames Wichita - Manager Operasional\nPenggalan isi surat tersebut merupakan penggunaan media penyampaian pesan", "opts": ["informatif", "persuasif", "positif", "negatif"], "ans": 0}, {"id": 28, "q": "Perhatikan penggalan isi surat berikut ini.\nDengan ini kami selaku pihak J&T Express memberitahukan bahwa barang yang seharusnya Ibu terima (No. AWB: 888000521000, Penerima: Acian, Isi Paket: Handphone) dinyatakan hilang saat pengiriman dari Surabaya ke Pangkal Pinang sehingga mengakibatkan pelanggan melakukan komplain. Oleh karena itu, pihak J&T Express menyatakan permohonan maaf dan bersedia mengganti barang tersebut senilai Rp350.000, yaitu 10 kali dari biaya kirim paket 1 kg dari Surabaya ke Jakarta (Rp35.000).\nBerdasarkan contoh tersebut, bahwa hubungan baik dengan pelanggan harus dijalin dengan erat. Dalam surat, yang dilakukan oleh PT. J&T Express adalah", "opts": ["memberikan berita baik dan meringkas topik-topik utama, termasuk tanggal kebijakan diterapkan dan lain-lain", "memberikan pembenaran atas apa yang dilakukan oleh karyawannya", "menekankan manfaat yang diperoleh pembaca", "memberikan detail, klarifikasi, dan latar belakang pesan"], "ans": 3}, {"id": 29, "q": "Jenis pesan informatif dan positif yang merupakan surat penyesuaian adalah", "opts": ["transmittals", "confirmation", "summaries", "adjustments and responses to complaint"], "ans": 3}, {"id": 30, "q": "Jenis pesan yang umumnya digunakan untuk menyebarkan informasi yang positif dan berguna kepada penerima dalam korespondensi bisnis adalah pesan", "opts": ["transaksional", "negatif", "informasional", "rutin"], "ans": 3}, {"id": 31, "q": "Pendekatan dalam penulisan pesan-pesan yang mempunyai dampak kurang menyenangkan bagi audiens yang diaplikasikan pada saat ada keterlibatan emosi yang tinggi dari penerima pesan adalah pendekatan ....", "opts": ["subjek", "objek", "pesan negatif langsung", "pesan negatif tak langsung"], "ans": 3}, {"id": 32, "q": "Pendekatan pesan negatif yang digunakan pada situasi urgen untuk mengambil keputusan dengan cepat sehingga penerima pesan tidak membutuhkan waktu lebih lama dalam memahami inti pesan adalah pendekatan ....", "opts": ["tidak langsung", "subject", "ethos", "langsung"], "ans": 3}, {"id": 33, "q": "Ada kalanya perusahaan ingin menyampaikan tanggapan atas keluhan pelanggan, mengomunikasikan permasalahan tentang pesanan, atau memberitahukan perubahan kebijakan perusahaan yang dapat memengaruhi citra perusahaan. Dalam penyampaiannya, mana yang tidak termasuk bentuk pesan negatif ....", "opts": ["pertemuan tatap muka", "percakapan telepon", "surat resmi", "pertemuan perantara"], "ans": 3}, {"id": 34, "q": "Pesan negatif didefinisikan sebagai berita buruk yang disampaikan kepada rekan atau partner bisnis yang dapat menghasilkan respons netral, kecewa, marah, atau memengaruhi emosi konsumen. Contoh konkret dari pesan dalam komunikasi bisnis internal perusahaan adalah", "opts": ["pemberitahuan tertulis kepada seorang karyawan tentang pemutusan hubungan kerja", "pemberitahuan kepada karyawan tentang penyesuaian gaji mereka", "pengumuman tentang peluncuran produk baru perusahaan", "pesan ucapan terima kasih kepada karyawan yang berprestasi"], "ans": 0}, {"id": 35, "q": "Pesan negatif memiliki karakteristik tertentu yang dapat membedakannya dari jenis pesan lainnya. Salah satu ciri khas dari pesan negatif adalah", "opts": ["menyampaikan penilaian atau kritik yang tidak menyenangkan", "meningkatkan motivasi dan semangat", "membangun kepercayaan dan keterbukaan", "memperburuk situasi atau memperkuat ketegangan"], "ans": 0}, {"id": 36, "q": "Berikut ini yang tidak termasuk contoh pesan negatif penolakan promosi karyawan adalah", "opts": ["fokus pada tujuan perusahaan dan kaitkan dengan kinerja yang diraih karyawan selama ini", "menggunakan bahasa yang tidak menghakimi", "memberi pernyataan bahwa keputusan menerima lamaran akan ditunda untuk dilakukan review kembali", "fokus pada peluang yang ada dan solusi yang dapat membangun perbaikan kinerja karyawan"], "ans": 2}, {"id": 37, "q": "Menyampaikan berita buruk merupakan sebuah fakta kehidupan bisnis bagi hampir semua komunikator bisnis. Dalam aliran pola langsung, pesan negatif sebaiknya diinformasikan pada saat ....", "opts": ["reasons-bad news-closing", "bad news-reasons-closing", "reasons-closing-bad news", "bad news-closing-reasons"], "ans": 1}, {"id": 38, "q": "Dalam membuat pesan negatif dalam komunikasi bisnis ada beberapa hal yang bisa dipilih untuk ditonjolkan agar pesan dapat tersampaikan dengan baik. Langkah yang harus dipertimbangkan saat menulis pesan negatif pada tahap perencanaan adalah", "opts": ["menyampaikan berita dengan cara yang tidak jelas", "mengabaikan kebutuhan dan perasaan penerima pesan", "membuat rencana yang terperinci untuk menyampaikan informasi dengan jelas dan sensitif", "menyampaikan pesan secara spontan tanpa memikirkan dampaknya"], "ans": 2}, {"id": 39, "q": "Pesan negatif didefinisikan sebagai berita buruk yang disampaikan kepada rekan atau partner bisnis yang dapat menghasilkan respons netral, kecewa, marah, atau memengaruhi emosi konsumen. Penyampaian pesan negatif dengan pendekatan tidak langsung cocok untuk penerima yang", "opts": ["menaruh perhatian pada hasil", "tidak menaruh perhatian pada hasil", "membutuhkan informasi ringkas", "membutuhkan informasi cepat"], "ans": 0}, {"id": 40, "q": "Karakter, intelegensi, serta niat baik yang dipersepsikan dari seorang komunikator dalam komunikasi bisnis interpersonal adalah prinsip", "opts": ["ethos", "logos", "pathos", "clarity"], "ans": 0}, {"id": 41, "q": "Dalam mengomunikasikan pentingnya pemandulan atau sterilisasi hewan peliharaan, diperlukan pesan yang mencakup fakta medis kepada pemilik hewan peliharaan. Berdasarkan kondisi tersebut yang diperlukan adalah pesan", "opts": ["negatif", "informatif", "persuasif", "positif"], "ans": 1}, {"id": 42, "q": "Pesan persuasif merupakan kekuatan yang diberikan penulis sebagai usaha untuk mengubah pikiran dan tindakan dengan memanipulasi motif-motif ke arah tujuan yang telah ditetapkan. Contoh pesan persuasif sederhana adalah", "opts": ["\"Tolong kirimkan laporan keuangan bulanan sebelum tanggal 5 setiap bulannya.\"", "\"Perusahaan kami telah meraih banyak penghargaan industri tahun ini.\"", "\"Silakan isi survei kepuasan pelanggan ini untuk membantu kami menyukseskan survei.\"", "\"Silakan hadir di acara peluncuran produk baru kami.\""], "ans": 2}, {"id": 43, "q": "Prinsip komitmen dan konsistensi membawa standar sosial untuk menghargai setiap kata-kata dari seseorang selama berkomunikasi karena", "opts": ["sulit untuk mengingat komunikasi lisan setiap saat", "orang-orang suka berkelompok atau berperilaku dan berpikir sama seperti orang lain", "ketika seseorang tidak memiliki cukup informasi tentang sesuatu, maka cenderung mengikuti jalan orang lain", "adanya harapan untuk pertukaran layanan atau nilai secara timbal balik"], "ans": 0}, {"id": 44, "q": "Orang-orang suka berkelompok atau berperilaku dan berpikir sama seperti orang lain. Ketika seseorang tidak memiliki cukup informasi tentang sesuatu, maka cenderung mengikuti jalan orang lain merupakan prinsip ....", "opts": ["konsensus", "timbal balik", "kelangkaan", "komitmen dan konsistensi"], "ans": 0}, {"id": 45, "q": "Argumen yang membangkitkan emosi yang kuat, seperti ketakutan, kemarahan, atau harapan, bisa lebih efektif dalam memengaruhi orang adalah prinsip ....", "opts": ["timbal balik", "simpati", "kelangkaan", "komitmen dan konsistensi"], "ans": 1}, {"id": 46, "q": "Bagi pebisnis, pesan persuasif memiliki manfaat untuk mendorong komunikator dalam pengambilan suatu keputusan. Tujuan utama dari pesan persuasif adalah untuk ....", "opts": ["memberikan informasi yang lengkap dan terperinci kepada penerima", "menyampaikan pesan secara objektif tanpa upaya untuk memengaruhi", "meyakinkan penerima untuk mengubah sikap, pendapat, atau perilaku mereka", "memberikan penghargaan atau pengakuan kepada penerima atas prestasi mereka"], "ans": 2}, {"id": 47, "q": "Struktur pesan berkaitan dengan pertanyaan di mana informasi penting akan ditempatkan. Penempatan pesan persuasif pada bagian penutup disebut", "opts": ["antiklimaks", "piramida", "klimaks", "persuader"], "ans": 0}, {"id": 48, "q": "Pesan persuasif berfungsi untuk memengaruhi pikiran, perasaan, dan tingkah laku seseorang untuk melakukan tindakan atau perbuatan tertentu. Di dalam struktur pesan persuasif, menetapkan kebutuhan yang disarankan merupakan bagian dari", "opts": ["latar belakang", "rincian", "penutup", "ringkasan"], "ans": 1}, {"id": 49, "q": "Membangkitkan keinginan yang kuat untuk mengambil tindakan yang mudah dan menyediakan prasarana yang nyaman untuk mengambil langkah selanjutnya adalah fase", "opts": ["attention", "interest", "action", "desire"], "ans": 2}, {"id": 50, "q": "Membangun keinginan untuk menunjukkan bagaimana tawaran Anda benar-benar membantu pembaca adalah model pesan persuasif pada fase", "opts": ["attention", "interest", "desire", "action"], "ans": 2}, {"id": 51, "q": "Fase di mana komunikator harus menjelaskan relevansi pesan-pesan pada model AIDA adalah", "opts": ["attention", "interest", "desire", "action"], "ans": 1}, {"id": 52, "q": "Komunikasi persuasif adalah komunikasi yang dilakukan untuk mengubah pandangan, pemikiran, pendapat, serta perilaku komunikannya. Elemen penting dari pesan persuasif yang menekankan keunikan produk adalah", "opts": ["fitur atau manfaat yang membedakan produk dari yang lain", "harga yang rendah", "kesesuaian dengan tren", "warna kemasan"], "ans": 0}, {"id": 53, "q": "Ciri-ciri pesan persuasif yang baik adalah pada saat komunikator dapat menjelaskan, dipahami, dan menimbulkan keinginan audiens untuk melakukan apa yang disampaikan. Dalam penulisan pesan persuasif, pemanggilan aksi dapat memengaruhi perilaku konsumen dengan", "opts": ["memberikan informasi tentang produk atau layanan", "memberikan promosi diskon besar-besaran", "mendorong konsumen untuk melakukan tindakan tertentu, seperti mengklik tautan, mengisi formulir, atau melakukan pembelian", "menyajikan testimoni pelanggan yang positif tentang produk atau layanan"], "ans": 2}, {"id": 54, "q": "Dalam strategi pemasaran dan penjualan, testimoni pelanggan memainkan peran penting dalam membangun kepercayaan. Penggunaan testimoni pelanggan dalam pesan persuasif bertujuan untuk", "opts": ["mengaburkan informasi", "meningkatkan kepercayaan konsumen", "meningkatkan harga produk", "menekankan fitur produk"], "ans": 1}, {"id": 55, "q": "Tingkat etika dalam komunikasi perusahaan tercermin dari banyak aspek, seperti transparansi, kejujuran, penghormatan terhadap nilai dan keyakinan individu, komitmen pada informasi yang akurat, dan kepedulian terhadap dampak yang ditimbulkan dari pesan yang disampaikan. Ciri-ciri perusahaan yang memprioritaskan komunikasi yang etis yaitu meningkatkan", "opts": ["produktivitas karyawan", "budaya kerja positif", "divergensi pendapat", "budaya organisasi"], "ans": 1}, {"id": 56, "q": "Selalu menepati janji, patut dipercaya, penuh komitmen, patuh, tidak menginterpretasikan persetujuan dalam bentuk teknikal atau legalistis dengan alasan ketidakrelaan merupakan prinsip etika komunikasi bisnis", "opts": ["budaya kerja", "integritas", "loyalitas", "komitmen"], "ans": 1}, {"id": 57, "q": "Prinsip yang menjadi panduan setiap individu dalam lingkup bisnis untuk berkomunikasi secara jujur, terbuka, dan bertanggung jawab adalah", "opts": ["budaya kerja", "loyalitas", "komitmen", "etika"], "ans": 3}, {"id": 58, "q": "Memperhatikan sikap tubuh orang lain, menyimak, dan melakukan kontak mata ketika mereka berbicara adalah cara berinteraksi yang penuh dengan etika. Cara tersebut termasuk contoh penerapan prinsip etika komunikasi bisnis", "opts": ["kejujuran dan keandalan", "transparansi dalam komunikasi", "perhatian dan empati", "respek dengan keamanan informasi"], "ans": 2}, {"id": 59, "q": "Aspek utama dalam konteks lingkungan bisnis adalah menjelaskan fungsi dari etika komunikasi. Kedua aspek tersebut memainkan peran kunci dalam membangun kepercayaan, menjaga reputasi, dan menentukan landasan moral yang mengarahkan interaksi antara perusahaan, pelanggan, dan pemangku kepentingan lainnya. Salah satu aspek penting dari prinsip etika dalam komunikasi bisnis persuasif adalah ....", "opts": ["memperlakukan konsumen dengan hormat dan jujur dalam penyampaian informasi", "membuat klaim berlebihan untuk menarik perhatian konsumen", "mengabaikan kebutuhan konsumen demi keuntungan perusahaan", "memanipulasi fakta atau statistik untuk meningkatkan penjualan"], "ans": 0}, {"id": 60, "q": "Etika komunikasi bisnis memiliki tujuan utama untuk memenuhi kebutuhan penerima secara tanggap dan emosional dari penerima pesan bisnis seperti pelanggan dan karyawan. Peran dalam etika komunikasi bisnis adalah ....", "opts": ["penyampaian pesan yang netral", "penjelasan pesan yang tidak terintervensi", "penyederhanaan fungsi pesan", "standarisasi bagaimana berkomunikasi dalam bisnis"], "ans": 3}, {"id": 61, "q": "Di bawah ini yang bukan termasuk isu-isu aktual etika komunikasi bisnis adalah", "opts": ["hoax, hate speech, dan cyberbullying", "penyebaran konten ilegal", "copy-paste dan hak cipta", "emotional marketing"], "ans": 3}, {"id": 62, "q": "Etika komunikasi bisnis memiliki peran penting dalam melindungi, menghargai, dan memelihara citra bisnis yang baik bagi organisasi. Etika komunikasi bisnis yaitu", "opts": ["hanya berkaitan dengan kejujuran", "tentang berbicara dalam bahasa yang formal dan etis", "perilaku dan komunikasi yang etis dalam konteks bisnis", "hanya berlaku dalam hubungan dengan pelanggan"], "ans": 2}, {"id": 63, "q": "Etika dalam komunikasi dapat menjaga kekompakan dalam bisnis, mewujudkan kerja sama yang baik, dan saling melengkapi. Lingkup etika komunikasi bisnis adalah", "opts": ["memastikan bahwa komunikasi bisnis berlangsung dengan efisiensi yang tinggi", "memanipulasi informasi untuk mencapai keuntungan perusahaan", "memastikan kejujuran dan keadilan dalam semua aspek komunikasi bisnis", "menyebarkan informasi rahasia kepada pesaing untuk keuntungan pribadi"], "ans": 2}, {"id": 64, "q": "Penerapan etika komunikasi yang menghargai privasi orang lain, tidak menuduh dan menyerang secara pribadi, tidak menyebarkan informasi yang bersifat pribadi, serta tidak adanya bullying adalah etika yang berupa ....", "opts": ["normatif", "transparansi", "profesional", "privasi"], "ans": 3}, {"id": 65, "q": "Etika komunikasi bisnis melibatkan cara perusahaan berkomunikasi mengenai dampak lingkungan, kesejahteraan sosial, dan masalah etis lainnya. Contoh praktik etika komunikasi online yang mencerminkan sikap hormat adalah", "opts": ["mengirim email kepada orang", "mengabaikan komentar negatif di platform media sosial", "menyebarluaskan informasi baik", "memberikan tanggapan yang berempati terhadap opini atau komentar orang lain"], "ans": 3}, {"id": 66, "q": "Saat berkomunikasi bisnis di media sosial (online), yang perlu diperhatikan adalah ....", "opts": ["berhati-hati dalam berkomentar", "menarik perhatian", "argumentasi yang persuasif", "tampilan luar"], "ans": 0}, {"id": 67, "q": "Perbedaan antara apa yang dipikirkan, dirasakan, dan dilakukan oleh penerima pesan adalah", "opts": ["pengaruh atau efek", "encoding", "personal attack", "decoding"], "ans": 0}, {"id": 68, "q": "Perubahan pengetahuan, sikap, dan tindakan seseorang sebagai akibat penerimaan pesan adalah elemen", "opts": ["encoding", "decoding", "personal attack", "pengaruh atau efek"], "ans": 3}, {"id": 69, "q": "Pihak yang menjadi sasaran pesan yang dikirim oleh sumber disebut", "opts": ["komunikan", "sumber", "komunikator", "sender"], "ans": 0}, {"id": 70, "q": "Komunikasi bisnis yang efektif yaitu bagaimana karyawan dan manajemen berinteraksi dan berkolaborasi untuk mencapai tujuan bisnis. Manfaat kolaborasi dari perspektif karyawan dalam konteks komunikasi bisnis adalah", "opts": ["meningkatkan kinerja individu tanpa memperhatikan kontribusi tim", "meningkatkan rasa tanggung jawab individu terhadap hasil akhir proyek", "menetapkan kreativitas individu dengan standar perusahaan", "memperluas jaringan profesional dan meningkatkan keterlibatan dalam pembuatan keputusan"], "ans": 3}, {"id": 71, "q": "Terjalinnya suatu kolaborasi dalam bisnis sosial dapat dikatakan menjadi sebuah kesatuan yang memiliki visi dan misi yang sejalan. Meskipun kerja tim memiliki banyak keuntungan, kolaborasi juga memiliki sejumlah potensi kerugian. Di bawah ini yang tidak termasuk kerugian dari kolaborasi adalah ....", "opts": ["keragaman pandangan", "groupthink", "agenda tersembunyi", "beban biaya dan waktu"], "ans": 0}, {"id": 72, "q": "Saat ini era bisnis yang semakin terkoneksi, kolaborasi antarperusahaan menjadi kunci untuk mencapai kesuksesan, terutama dalam lingkungan sosial. Manfaat utama dari kolaborasi antara perusahaan adalah ....", "opts": ["memperkuat persaingan antarperusahaan", "memfasilitasi pertukaran informasi dan sumber daya", "meningkatkan isolasi dan otonomi perusahaan", "mengurangi kebutuhan akan inovasi dan kreativitas"], "ans": 1}, {"id": 73, "q": "Komunikasi bisnis merupakan proses pertukaran informasi, ide, dan pesan antara individu atau kelompok dalam konteks bisnis. Dalam konteks komunikasi bisnis, lingkungan sosial, dan kolaborasi, tim kolaborasi dapat didefinisikan sebagai sebuah tim yang terdiri dari", "opts": ["anggota perusahaan yang bersaing dengan perusahaan lain dalam industri yang sama", "anggota perusahaan yang bekerja bersama untuk mencapai tujuan yang sama", "anggota perusahaan yang bekerja secara terpisah untuk mencapai tujuan yang sama", "individu yang bekerja secara mandiri tanpa kolaborasi dengan orang lain"], "ans": 1}, {"id": 74, "q": "Langkah-langkah membuat pertemuan (rapat) kolaborasi yang efektif adalah", "opts": ["memilih peserta rapat-menentukan tujuan-memilih tempat dan waktu-menetapkan agenda", "menentukan tujuan-memilih tempat dan waktu-memilih peserta rapat-menetapkan agenda", "menetapkan agenda-menentukan tujuan-memilih tempat dan waktu-memilih peserta rapat", "menentukan tujuan-memilih peserta rapat-memilih tempat dan waktu-menetapkan agenda"], "ans": 3}, {"id": 75, "q": "Kolaborasi yang efektif merupakan kunci penting dalam membentuk tim yang sukses. Tujuan utama dari tim kolaborasi dalam konteks komunikasi bisnis adalah", "opts": ["memperkuat persaingan antardepartemen dalam organisasi", "menekankan pada individualisme dalam mencapai tujuan perusahaan", "memfasilitasi kerja sama dan inovasi untuk mencapai tujuan bersama", "memperkuat hierarki dalam struktur organisasi"], "ans": 2}, {"id": 76, "q": "Berbagai pilihan media digital yang tersedia untuk pesan bisnis terus mengalami perkembangan seiring dengan adanya transformasi teknologi komunikasi, termasuk hadirnya media digital substitusi dalam komunikasi bisnis. Berikut ini salah satu media digital substitusi dari email dalam komunikasi bisnis adalah ....", "opts": ["blog", "WhatsApp blast message", "direct message", "podcasting"], "ans": 1}, {"id": 77, "q": "Berikut ini merupakan saluran pesan media sosial yang memberi wadah bagi penggunanya untuk mengunggah aktivitas keseharian dalam jumlah karakter yang terbatas adalah", "opts": ["blog", "microblogging", "social bookmarking", "media sharing"], "ans": 1}, {"id": 78, "q": "Perkembangan teknologi informasi dan komunikasi membuat saluran komunikasi menjadi begitu beragam. Komunikasi bisnis melalui saluran digital dapat membantu membangun merek perusahaan dengan cara", "opts": ["tidak adanya pengaruh terhadap merek perusahaan", "menggunakan metode komunikasi tradisional", "menciptakan situs web perusahaan yang tidak terlihat oleh siapa pun", "mempromosikan merek, nilai, dan citra perusahaan secara konsisten melalui saluran digital serta berinteraksi dengan pelanggan"], "ans": 3}, {"id": 79, "q": "Kehadiran media sosial memberikan alternatif pilihan praktik pemasaran pada era digital. Ragam pilihan media digital dan media sosial terkini untuk menyampaikan pesan instan adalah", "opts": ["email", "pesan singkat", "podcasting", "telepon"], "ans": 1}, {"id": 80, "q": "Menyampaikan informasi dengan cara yang koheren dan lengkap sehingga meminimalkan jumlah pesan individual yang diperlukan merupakan pertimbangan pesan instan pada tahap", "opts": ["menulis pesan instan", "merencanakan pesan instan", "menyelesaikan pesan instan", "menulis secara informal"], "ans": 1}, {"id": 81, "q": "Perkembangan teknologi informasi dan komunikasi membuat saluran komunikasi menjadi begitu beragam, salah satunya menggunakan pesan instan. Kelebihan utama dari penggunaan pesan instan dalam komunikasi bisnis adalah ....", "opts": ["keterbatasan dalam waktu dan ruang", "interaksi langsung antara pengirim dan penerima dengan cepat", "potensi untuk mendapatkan informasi yang penting", "kemampuan untuk berkomunikasi cepat dan langsung"], "ans": 3}, {"id": 82, "q": "Dalam sistem perpesanan media digital perlu ditinjau pengiriman pesan yang lebih efisien dan efektif dengan menerapkan beberapa hal berikut ini, kecuali ....", "opts": ["bijaksana dan sopan", "menggunakan pesan yang panjang dan rumit", "berhati-hati dalam mengirim pesan pribadi", "menghindari melakukan beberapa percakapan sekaligus"], "ans": 1}, {"id": 83, "q": "Media sosial menjadi alasan utama para pelaku usaha untuk membangun strategi penyampaian informasi produk. Dalam konteks pengiriman pesan melalui saluran digital dan media sosial, kebijaksanaan dan kesusilaan adalah ....", "opts": ["mengabaikan etika dan moral dalam berkomunikasi online", "menggunakan bahasa yang sulit dimengerti dan merendahkan orang lain", "menggunakan pertimbangan yang bijaksana dan memperhatikan nilai-nilai moral dalam berkomunikasi", "menyebarkan informasi palsu atau tidak terverifikasi"], "ans": 2}, {"id": 84, "q": "Untuk mengirimkan informasi yang bersifat sensitif seperti informasi pembayaran pelanggan, data karyawan, atau informasi strategis lainnya, sangat penting mengambil langkah-langkah pengamanan agar informasi tersebut tidak memasuki akses publik. Dalam konteks keamanan informasi dalam komunikasi bisnis, tantangan utama ketika mengimplementasikan kebijakan keamanan yang ketat adalah", "opts": ["keterbatasan teknologi yang tersedia untuk melindungi informasi", "biaya yang tinggi untuk mengimplementasikan sistem keamanan yang memadai", "kurangnya kesadaran tentang pentingnya keamanan informasi di kalangan karyawan", "kebijakan keamanan yang ketat dapat menghambat fleksibilitas dalam berbagi informasi"], "ans": 3}, {"id": 85, "q": "Jaringan sosial pribadi yang digunakan untuk keperluan internal, baik sebagai sistem yang berdiri sendiri maupun sebagai bagian dari sistem kolaborasi dan komunikasi yang lebih luas adalah ....", "opts": ["jaringan umum, tujuan umum", "LinkedIn", "jaringan privat", "jaringan publik dengan tujuan khusus"], "ans": 2}, {"id": 86, "q": "Untuk melakukan pemasaran melalui internet atau media digital, ada banyak cara yang dapat ditempuh, contohnya menerapkan strategi social media marketing dan pemasangan iklan berbayar. Perusahaan dapat menggunakan iklan berbayar di media sosial dengan cara", "opts": ["menggunakan iklan berbayar dengan konten organik", "menghapus semua postingan organik", "mempromosikan produk dengan memperhatikan audiens target", "mengarahkan iklan kepada audiens yang relevan dan mengoptimalkan pesan iklan untuk mencapai tujuan bisnis"], "ans": 3}, {"id": 87, "q": "Social media analytics sebagai bagian dari analisis sosial merupakan suatu proses pengumpulan data dari percakapan pada media digital. Social media analytics dapat membantu perusahaan dalam pengambilan keputusan strategis dengan ....", "opts": ["mengabaikan data analitik media sosial", "mengandalkan naluri bisnis", "menganalisis data seperti jumlah pengikut saja", "menganalisis data lebih mendalam seperti kinerja postingan"], "ans": 3}, {"id": 88, "q": "Di bawah ini yang tidak termasuk bentuk situs kurasi konten adalah", "opts": ["LinkedIn", "distillation", "mashup", "chronology"], "ans": 0}, {"id": 89, "q": "Tujuan utama dari kurasi konten adalah menyediakan nilai tambah kepada audiens. Situs kurasi konten dapat membantu perusahaan dalam menyusun strategi komunikasi bisnis yang efektif melalui ....", "opts": ["penyediaan rangkuman konten dari berbagai sumber yang relevan", "penyediaan konten yang hanya berfokus pada satu sudut pandang", "pemberian akses terhadap informasi yang tidak terverifikasi", "penyajian konten yang bersifat hiburan"], "ans": 0}, {"id": 90, "q": "Bermunculannya berbagai aplikasi media sosial menimbulkan peluang bagi masyarakat dalam melakukan suatu usaha. Fungsi dari fitur love, komentar, teruskan, dan lainnya pada setiap platform aplikasi media sosial adalah ....", "opts": ["ungkapan", "lelucon", "fasilitas", "ekspresi"], "ans": 3}, {"id": 91, "q": "Dalam sebuah program pemasaran, desain berperan sangat penting dalam tercapainya target penjualan. Desain dapat hadir dalam berbagai bentuk seperti web, poster, brosur, flyer, dan banner. Hal yang perlu diperhatikan dalam desain visual untuk materi pemasaran perusahaan adalah", "opts": ["memperhatikan desain visual yang dramatis", "memilih warna favorit pembuat desain", "konsistensi merek, ketepatan dalam menyampaikan pesan, dan daya tarik visual", "menggunakan sebanyak mungkin warna-warna cerah"], "ans": 2}, {"id": 92, "q": "Faktor teknologi dan sosial berkontribusi pada peningkatan penggunaan dan pentingnya visual dalam komunikasi bisnis. Di bawah ini yang tidak termasuk transformasi evolusi komunikasi visual dalam komunikasi bisnis adalah", "opts": ["pindahnya GoPro dari penggunaan kamera digital GoPro ke pasar drone", "perangkat lunak untuk membuat diagram, memproses foto, mengedit video", "pergeseran penggunaan mobil berbahan bakar fosil ke mobil listrik", "penggunaan ponsel pintar untuk menghasilkan gambar dan video"], "ans": 2}, {"id": 93, "q": "Tahapan perancangan desain komunikasi bisnis visual yang benar adalah ....", "opts": ["pengumpulan informasi-analisis data-perencanaan media dan perencanaan kreatif-perancangan desain-visualisasi-evaluasi-final desain", "pengumpulan informasi-analisis data-perencanaan media dan perencanaan kreatif-perancangan desain-visualisasi-final desain-evaluasi", "pengumpulan informasi-analisis data-sintesis-perancangan desain-evaluasi-final desain-visualisasi", "pengumpulan informasi-sintesis-analisis data-perancangan desain-evaluasi-final desain-visualisasi"], "ans": 0}, {"id": 94, "q": "Desain visual harus mampu menggambarkan kualitas ataupun citra yang dibangun pada sebuah produk atau perusahaan. Prinsip desain kontras dapat diterapkan dalam komunikasi bisnis media visual melalui ....", "opts": ["penggunaan warna yang seragam untuk semua elemen visual", "pencampuran elemen-elemen visual tanpa perbedaan yang signifikan", "pemilihan font yang kecil untuk semua teks agar terlihat konsisten", "penciptaan perbedaan yang kuat antara elemen-elemen visual untuk menonjolkan informasi penting"], "ans": 3}, {"id": 95, "q": "Penonton biasanya berasumsi bahwa elemen dominan dalam sebuah desain pada komunikasi bisnis media visual adalah yang paling penting. Hal tersebut merupakan prinsip", "opts": ["konsistensi", "kontras", "tekanan", "simplicity"], "ans": 2}, {"id": 96, "q": "Komunikasi visual dipandu oleh berbagai aturan yang diterima secara umum. Prinsip ini disebut", "opts": ["konsistensi", "kontras", "simplicity", "konvensi"], "ans": 3}, {"id": 97, "q": "Cara menghindari pelanggaran etika penggunaan berlebihan pada komunikasi bisnis media visual adalah ....", "opts": ["memperlihatkan semua kemungkinan interpretasi dan salah interpretasi", "menambahkan chartjunk pada ilustrasi yang ditampilkan", "menggunakan elemen dominan yang mewakili informasi penting", "mengatur berbagai elemen secara simetris"], "ans": 2}, {"id": 98, "q": "Dalam komunikasi bisnis media visual, perlu memastikan bahwa konten visual yang digunakan sesuai dengan prinsip-prinsip etika yang berlaku. Cara terbaik untuk menghindari pelanggaran etika dalam komunikasi bisnis media visual adalah dengan", "opts": ["memastikan bahwa semua gambar atau grafis yang digunakan sesuai dengan nilai dan norma yang berlaku", "menggunakan gambar atau grafis yang relevan dengan pesan yang ingin disampaikan", "mengambil gambar atau konten visual dari sumber lain", "memastikan penggunaan warna yang mencolok untuk menarik perhatian audiens"], "ans": 0}, {"id": 99, "q": "Etika bisnis memberikan dampak positif bagi pelaku bisnis maupun perusahaan, masyarakat pun juga diuntungkan. Cara menghindari pelanggaran etika pada informasi dalam komunikasi bisnis adalah dengan", "opts": ["membagikan informasi rahasia kepada pihak eksternal yang tidak berwenang", "memastikan bahwa semua informasi yang disampaikan adalah akurat dan tidak menyesatkan", "menyebarluaskan rumor dan informasi palsu untuk mendapatkan keunggulan kompetitif", "menyembunyikan informasi yang tidak menguntungkan bagi perusahaan dan para pemangku kepentingan"], "ans": 1}, {"id": 100, "q": "Rasa saling menghormati dalam komunikasi bisnis adalah salah satu komponen terpenting yang harus diterapkan. Dalam konteks komunikasi bisnis, bersikap hormat dengan memperhatikan nuansa dan ekspresi nonverbal saat berinteraksi dengan klien atau mitra bisnis melalui", "opts": ["ekspresi nonverbal tidak memiliki pengaruh signifikan dalam pembentukan persepsi dan hubungan bisnis", "penggunaan ekspresi nonverbal tidak penting dalam membangun kepercayaan dan memperkuat hubungan bisnis", "pengabaian terhadap ekspresi nonverbal dapat meningkatkan efektivitas komunikasi dan kerja sama antarpihak", "nuansa dan ekspresi nonverbal dapat menggambarkan ketidakjujuran dan kurangnya integritas dalam komunikasi"], "ans": 3}, {"id": 101, "q": "Keberhasilan perkembangan komunikasi bisnis pada era global ditentukan oleh kemampuan membangun jejaring global (global networking) melalui pendekatan personal. Di bawah ini yang tidak termasuk cara pendekatan personal dalam membangun networking adalah ....", "opts": ["pengendalian diri", "menghormati lawan komunikasi", "menguasai teknologi", "pemberian masukan (kritik) membangun"], "ans": 2}, {"id": 102, "q": "Perwakilan organisasi dalam menyampaikan kritik saat berinteraksi akan menghadapi perbedaan pendapat sehingga menjadi konflik. Akan tetapi, hal tersebut dapat mendorong peningkatan performance apabila dapat disikapi dengan positif. Konflik yang membangun disebut juga", "opts": ["disfungsional conflict", "human psychology management", "functional conflict", "networking"], "ans": 2}, {"id": 103, "q": "Menghadapi tantangan komunikasi bisnis di dalam pasar global dan era digital membutuhkan pendekatan inovatif dan solusi yang efektif. Teknologi dapat membantu mengatasi beberapa tantangan dalam komunikasi bisnis global dengan cara ....", "opts": ["memungkinkan komunikasi jarak jauh, terjemahan otomatis, dan kolaborasi online", "berperan maksimal dalam komunikasi bisnis global", "meningkatkan kenyamanan berkomunikasi", "menghilangkan perbedaan budaya"], "ans": 0}, {"id": 104, "q": "Meskipun banyak menawarkan peluang, bisnis global juga memiliki beberapa tantangan. Tantangan yang sering muncul dalam konteks komunikasi bisnis adalah", "opts": ["perbedaan regulasi dan hukum", "kompleksitas operasional", "perbedaan budaya dan bahasa", "risiko politik dan ekonomi"], "ans": 2}, {"id": 105, "q": "Di bawah ini yang tidak termasuk ke dalam pilar terobosan networking skill dalam komunikasi bisnis adalah", "opts": ["karyawan yang memiliki pola pikir out of the box", "business owner", "konsultan bisnis", "investor"], "ans": 3}, {"id": 106, "q": "Networking menjadi salah satu cara ampuh bagi para pebisnis dalam mempromosikan produk atau jasa mereka. Networking skill dalam konteks komunikasi bisnis adalah", "opts": ["keterampilan untuk mengendalikan dan mengatur jaringan internet perusahaan", "keterampilan untuk membangun dan memelihara hubungan profesional yang bermanfaat untuk mencapai tujuan bisnis", "kemampuan untuk membagikan informasi pribadi kepada kolega dan rekan bisnis", "kemampuan untuk memantau dan mengontrol akses pengguna ke sistem komunikasi internal"], "ans": 1}, {"id": 107, "q": "Salah satu alasan pentingnya membangun kompetensi budaya dalam jejaring komunikasi bisnis adalah ....", "opts": ["unsur keragaman manusia dapat memengaruhi setiap tahap proses komunikasi", "keangkuhan budaya dan etnosentrisme para manajer global", "sering terjadi kesalahan dalam menerjemahkan tujuan", "kurang cakapnya komunikasi antarbudaya"], "ans": 0}, {"id": 108, "q": "Networking menjadi salah satu cara ampuh bagi para pebisnis dalam mempromosikan produk atau jasa mereka. Salah satu tantangan utama dalam pengembangan networking skill komunikasi bisnis yaitu ....", "opts": ["kurangnya akses terhadap teknologi komunikasi modern", "kesulitan dalam membangun hubungan interpersonal yang kuat", "keterbatasan dalam pengetahuan tentang produk atau layanan yang ditawarkan perusahaan", "keterbatasan waktu untuk berpartisipasi dalam acara atau kegiatan networking"], "ans": 1}, {"id": 109, "q": "Unsur manusia dalam networking yang memanfaatkan daftar teman dan rekan sebagai jaringan adalah ciri dari jaringan", "opts": ["keluarga", "kontak", "klien dan penghubung", "rekanan"], "ans": 1}, {"id": 110, "q": "Manusia merupakan makhluk sosial. Di luar keluarga, ada komunitas yang menawarkan sumber daya yang lebih luas daripada yang bisa diberikan keluarga biasa. Jenis pembagian informasi atau sumber daya ini dapat berupa hal-hal sederhana seperti meminjamkan obeng kepada tetangga. Bentuk jaringan ini merupakan jaringan", "opts": ["keluarga", "kontak", "klien dan penghubung", "rekanan"], "ans": 0}, {"id": 111, "q": "Berbagai unsur memainkan peran penting dalam membangun jaringan kerja yang efektif. Jenis jaringan kerja dalam konteks komunikasi bisnis adalah jaringan", "opts": ["komputer yang digunakan oleh karyawan dalam sebuah perusahaan", "yang menghubungkan beberapa perusahaan untuk tujuan kerja sama", "sosial yang terdiri dari karyawan dalam sebuah perusahaan dan koneksi mereka dengan orang lain di luar perusahaan", "internal yang mendukung operasi perusahaan"], "ans": 2}, {"id": 112, "q": "Merencanakan presentasi sama seperti merencanakan pesan bisnis lainnya. Di bawah ini urutan tahapan perencanaan presentasi bisnis yang benar adalah", "opts": ["mengatur informasi, menganalisis situasi, mengumpulkan informasi, memilih media yang tepat", "mengumpulkan informasi, menganalisis situasi, memilih media yang tepat, dan mengatur informasi", "memilih media yang tepat, menganalisis situasi, mengumpulkan informasi, dan mengatur informasi", "menganalisis situasi, mengumpulkan informasi, memilih media yang tepat, dan mengatur informasi"], "ans": 3}, {"id": 113, "q": "Adaptasi terhadap audiens dan menuliskan apa yang hendak dipresentasikan pada presentasi komunikasi bisnis adalah fase....", "opts": ["perencanaan", "penulisan", "penyelesaian", "linier dan nonlinier"], "ans": 1}, {"id": 114, "q": "Presentasi bisnis merupakan bentuk komunikasi yang berorientasi pada proposal, yang disajikan dalam suatu lingkungan bisnis kepada khalayak yang relatif homogen dari berbagai tingkat pengambil keputusan. Hal yang diperlukan dalam presentasi bisnis dalam konteks komunikasi bisnis adalah ...", "opts": ["mendesain visual semenarik mungkin", "menyampaikan informasi sedetail mungkin", "memperhatikan audiens", "mencerminkan karakter dan identitas pribadi"], "ans": 2}, {"id": 115, "q": "Presentasi bisnis sebagai salah satu bentuk komunikasi memiliki peran penting dalam menyampaikan informasi tersebut dengan jelas dan efektif. Ciri khas dari pendekatan presentasi linier dalam penyampaian presentasi komunikasi bisnis adalah", "opts": ["fokus pada penyampaian informasi dalam urutan yang terstruktur dan logis", "struktur yang berpusat pada cerita atau narasi yang melekat", "penekanan pada interaksi langsung dengan audiens", "penggunaan grafik dan visualisasi yang kompleks"], "ans": 0}, {"id": 116, "q": "Mengembangkan ide-ide, menyusun poin-poin pendukung, menyusun kata-kata transisi, membangkitkan minat audiens, dan membangun improvisasi melalui humor merupakan penyampaian presentasi bisnis pada fase", "opts": ["perencanaan", "penulisan", "pengembangan", "pengorganisasian"], "ans": 1}, {"id": 117, "q": "Menyatukan audiens, bercerita, menyebarkan sampel produk, mengajukan sebuah pertanyaan, dan membagikan statistik yang menarik pada suatu presentasi bisnis merupakan strategi ....", "opts": ["perencanaan", "menarik minat audiens", "penulisan", "pengorganisasian"], "ans": 1}, {"id": 118, "q": "Mengembangkan ide-ide, menyusun poin-poin pendukung, menyusun kata-kata transisi, membangkitkan minat audiens, dan membangun improvisasi melalui humor merupakan penyampaian presentasi bisnis pada fase", "opts": ["perencanaan", "pengembangan", "penulisan", "pengorganisasian"], "ans": 2}, {"id": 119, "q": "Sering kali proposal tertulis yang dilampirkan diabaikan dan orang lain lebih tertarik dengan bagaimana kita menyampaikan sebuah informasi maupun gagasan secara lisan serta visualisasi saja. Strategi untuk membangkitkan minat audiens, kecuali", "opts": ["memberi audiens kesempatan berbicara", "mengajak audiens bergerak", "memberi istirahat secara teratur", "membaca presentasi"], "ans": 3}, {"id": 120, "q": "Pada fase pengembangan presentasi, berikut ini yang bukan termasuk pendekatan untuk membangkitkan minat audiens adalah", "opts": ["menyatukan penonton di sekitar tujuan bersama", "bercerita", "menyebarkan sampel produk atau benda lain", "presentasi nonlinier"], "ans": 3}, {"id": 121, "q": "Proposal bisnis merupakan salah satu instrumen penting dalam komunikasi bisnis. Proposal bisnis dalam konteks komunikasi bisnis adalah", "opts": ["dokumen yang merangkum sejarah perusahaan", "rencana operasional harian perusahaan", "penawaran formal yang mengusulkan solusi atau proyek bisnis kepada pihak lain", "catatan singkat tentang kegiatan promosi perusahaan"], "ans": 2}, {"id": 122, "q": "Ada aturan penyusunan yang harus diperhatikan agar proposal bisnis benar-benar bisa meyakinkan pihak investor, yaitu", "opts": ["mencantumkan tujuan yang realistis, fleksibel, mencantumkan batasan dan komitmen", "menggunakan kalimat terstruktur dan kaku", "tujuan realistis, terstruktur, tidak perlu mencantumkan batasan dan komitmen", "pilihan struktur proposal tergantung permintaan investor"], "ans": 0}, {"id": 123, "q": "Laporan bisnis adalah penyajian fakta yang logis dan objektif yang diperlukan untuk membuat keputusan dan menyelesaikan masalah. Pembuatan laporan bisnis yang baik dalam komunikasi bisnis adalah ....", "opts": ["penggunaan bahasa formal dan teknis yang kompleks", "penekanan pada aspek kuantitatif", "kesesuaian antara struktur laporan dan kebutuhan pemirsa", "penekanan pada aspek kualitatif"], "ans": 2}, {"id": 124, "q": "Laporan yang berisi tentang isu-isu yang memengaruhi keberhasilan perusahaan adalah jenis laporan ....", "opts": ["informasi kebijakan dan prosedur", "pemantauan dan pengendalian operasi", "kepatuhan", "dokumentasi kemajuan"], "ans": 1}, {"id": 125, "q": "Laporan bisnis adalah penyajian fakta yang logis dan objektif yang diperlukan untuk membuat keputusan dan menyelesaikan masalah. Maksud dari \"rekomendasi strategis\" dalam sebuah laporan informasi dokumentasi adalah saran-saran yang", "opts": ["berfokus pada aspek finansial bisnis", "disusun oleh tim penulis laporan untuk menyelamatkan bisnis dari kesulitan", "menguraikan langkah-langkah spesifik yang harus diambil untuk mencapai tujuan bisnis yang diusulkan", "berfokus pada strategi pemasaran"], "ans": 2}, {"id": 126, "q": "Laporan analisis pengambilan keputusan manajemen termasuk kategori laporan", "opts": ["operasi", "informasi", "bisnis", "analisis"], "ans": 3}, {"id": 127, "q": "Jenis laporan yang memberikan umpan balik pada berbagai fungsi organisasi, termasuk penjualan, inventaris, pengeluaran, dan pengiriman adalah laporan untuk", "opts": ["menerapkan kebijakan dan prosedur perusahaan", "memantau dan mengendalikan operasi", "memberikan informasi tentang kinerja operasional perusahaan", "menunjukkan kepatuhan"], "ans": 1}, {"id": 128, "q": "Dalam menjalankan bisnis, penting bagi perusahaan untuk menjelaskan berbagai macam jenis laporan. Jenis laporan yang digunakan untuk menunjukkan kepatuhan perusahaan terhadap peraturan pemerintah atau standar industri adalah laporan ...", "opts": ["kebijakan dan prosedur", "keuangan tahunan", "pemantauan operasional", "kemajuan proyek"], "ans": 1}, {"id": 129, "q": "Jenis laporan yang digunakan untuk menerapkan kebijakan dan prosedur bisnis adalah laporan ....", "opts": ["kepatuhan", "keuangan", "operasi", "penjualan"], "ans": 2}, {"id": 130, "q": "Proposal yang disiapkan atas permintaan pihak eksternal yang membutuhkan produk atau layanan adalah tipe proposal", "opts": ["sponsorship", "hibah", "diminta", "tidak diminta"], "ans": 2}, {"id": 131, "q": "Proposal yang diprakarsai oleh karyawan atau manajer yang ingin meyakinkan orang dalam perusahaan untuk mengadopsi program, kebijakan, atau ide adalah tipe proposal", "opts": ["sponsorship", "hibah", "yang diminta", "tidak diminta"], "ans": 3}, {"id": 132, "q": "Proposal bisnis merupakan sebuah dokumen atau data tertulis yang berisi gambaran lengkap mengenai seluruh aspek terkait pengembangan sebuah bisnis. Dasar dari proposal bisnis adalah", "opts": ["modal bisnis", "rencana bisnis", "relasi bisnis", "tujuan bisnis"], "ans": 1}, {"id": 133, "q": "Proposal bisnis merupakan kategori khusus dari sebuah laporan yang memadukan antara informasi dan komunikasi persuasif. Hal yang perlu diperhatikan saat melakukan finalisasi proposal adalah", "opts": ["meningkatkan struktur tata bahasa atau ejaan", "memastikan proposal memuat semua informasi yang diperlukan, telah diperiksa tata bahasa, dan formatnya sesuai", "menambahkan bagian eksekutif untuk proposal", "memperbaiki penampilan visual proposal"], "ans": 1}, {"id": 134, "q": "Proposal eksternal merupakan salah satu instrumen penting dalam komunikasi bisnis yang digunakan dengan pihak luar perusahaan. Proposal eksternal dalam konteks komunikasi bisnis adalah", "opts": ["dokumen yang merangkum rencana operasional perusahaan", "laporan keuangan tahunan perusahaan yang disampaikan kepada pemangku kepentingan eksternal", "penawaran formal kepada pihak eksternal untuk menjalin kemitraan bisnis atau proyek bersama", "catatan tentang kegiatan promosi produk atau layanan perusahaan"], "ans": 2}, {"id": 135, "q": "Proposal internal biasanya digunakan sebagai usulan terstruktur untuk agenda kerja sama bisnis. Proposal internal dalam komunikasi bisnis merupakan", "opts": ["dokumen yang ditujukan untuk pihak internal dan eksternal perusahaan", "laporan yang merangkum kinerja bisnis perusahaan", "rencana penawaran kepada pelanggan potensial", "rencana untuk proyek atau inisiatif yang disusun untuk penggunaan di dalam perusahaan"], "ans": 3}];
+
+    let activeQuestions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const count = parseInt(document.getElementById('questionCount').value, 10);
+      const orderMode = document.getElementById('orderMode').value;
+      const shuffleOpts = document.getElementById('shuffleOptions').checked;
+
+      let pool = orderMode === 'random' ? shuffleArray(RAW_QUESTIONS) : [...RAW_QUESTIONS];
+      pool = pool.slice(0, count);
+
+      activeQuestions = pool.map(item => {
+        const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const finalOpts = shuffleOpts ? shuffleArray(indexedOpts) : indexedOpts;
+        return {
+          id: item.id,
+          q: item.q,
+          opts: finalOpts
+        };
+      });
+
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('liveScoreBadge').classList.remove('hidden');
+
+      buildPalette();
+      renderQuestion();
+    }
+
+    function buildPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+      activeQuestions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'num-chip';
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePalette() {
+      const chips = document.querySelectorAll('.num-chip');
+      chips.forEach((chip, idx) => {
+        chip.classList.remove('active', 'answered-ok', 'answered-err');
+        if (idx === currentIndex) chip.classList.add('active');
+        if (userAnswers[idx] !== null) {
+          const isOk = activeQuestions[idx].opts[userAnswers[idx]].isCorrect;
+          chip.classList.add(isOk ? 'answered-ok' : 'answered-err');
+        }
+      });
+
+      const correctCount = userAnswers.reduce((acc, ansIdx, i) => {
+        if (ansIdx !== null && activeQuestions[i].opts[ansIdx].isCorrect) return acc + 1;
+        return acc;
+      }, 0);
+      document.getElementById('liveScoreBadge').textContent = `Skor: ${correctCount} / ${activeQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      const item = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const chosenIdx = userAnswers[currentIndex];
+
+      document.getElementById('questionCounter').textContent = `Soal ${currentIndex + 1} dari ${total}`;
+      document.getElementById('originalNumTag').textContent = `Nomor Asli PDF: #${item.id}`;
+      document.getElementById('progressFill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById('questionText').textContent = item.q;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+
+        if (chosenIdx !== null) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === chosenIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => selectOption(idx);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const banner = document.getElementById('feedbackBanner');
+      if (chosenIdx !== null) {
+        const isCorrect = item.opts[chosenIdx].isCorrect;
+        const correctOpt = item.opts.find(o => o.isCorrect);
+        banner.className = `feedback-banner show ${isCorrect ? 'ok' : 'err'}`;
+        banner.textContent = isCorrect
+          ? '✓ Jawaban Benar!'
+          : `✗ Kurang Tepat. Jawaban yang benar: ${correctOpt.text}`;
+      } else {
+        banner.className = 'feedback-banner';
+      }
+
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').textContent =
+        currentIndex === total - 1 ? 'Lihat Hasil Akhir →' : 'Selanjutnya →';
+
+      updatePalette();
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIndex] = optIdx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      activeQuestions.forEach((item, idx) => {
+        const ansIdx = userAnswers[idx];
+        const correctOpt = item.opts.find(o => o.isCorrect);
+
+        if (ansIdx === null) {
+          unanswered++;
+          reviewList.innerHTML += `
+            <div class="review-item">
+              <p><strong>No. ${idx + 1} (Asli #${item.id}):</strong> ${item.q}</p>
+              <p style="color: var(--warning); font-size: 0.9rem;">Status: Belum dijawab</p>
+              <p style="color: #34d399; font-size: 0.92rem;"><strong>Kunci Jawaban:</strong> ${correctOpt.text}</p>
+            </div>`;
+        } else if (item.opts[ansIdx].isCorrect) {
+          correct++;
+        } else {
+          wrong++;
+          reviewList.innerHTML += `
+            <div class="review-item">
+              <p><strong>No. ${idx + 1} (Asli #${item.id}):</strong> ${item.q}</p>
+              <p style="color: #f87171; font-size: 0.9rem;"><strong>Jawabanmu:</strong> ${item.opts[ansIdx].text}</p>
+              <p style="color: #34d399; font-size: 0.92rem;"><strong>Kunci Jawaban:</strong> ${correctOpt.text}</p>
+            </div>`;
+        }
+      });
+
+      if (wrong === 0 && unanswered === 0) {
+        reviewList.innerHTML = `<div class="review-item" style="text-align:center; color:#34d399;">Luar biasa! Semua jawaban benar sempurna.</div>`;
+      }
+
+      const pct = Math.round((correct / activeQuestions.length) * 100);
+      document.getElementById('finalPercentage').textContent = `${pct}%`;
+      document.getElementById('statCorrect').textContent = `Benar: ${correct}`;
+      document.getElementById('statWrong').textContent = `Salah: ${wrong}`;
+      document.getElementById('statUnanswered').textContent = `Kosong: ${unanswered}`;
+
+      let msg = "Perlu latihan lagi, yuk ulangi materi yang masih salah!";
+      if (pct >= 85) msg = "Sangat Siap UAS! Penguasaan materi sudah sangat baik.";
+      else if (pct >= 70) msg = "Bagus! Tinggal pertajam beberapa konsep lagi.";
+      document.getElementById('gradeMessage').textContent = msg;
+    }
+
+    function resetToStart() {
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('liveScoreBadge').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
