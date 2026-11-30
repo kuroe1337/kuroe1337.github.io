@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif - Pengantar Ekonomi Makro (ECON4101)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --warning: #f59e0b;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin-top: 6px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    .setup-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .setup-box label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    select, .checkbox-row {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      font-weight: 500;
+      white-space: pre-line;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .option-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-banner {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-bg);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .feedback-banner.err {
+      background: var(--danger-bg);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .palette-toggle {
+      margin-top: 20px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .num-chip {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .num-chip.active {
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .num-chip.answered-ok {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #34d399;
+    }
+
+    .num-chip.answered-err {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #f87171;
+    }
+
+    .score-card {
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+    }
+
+    .score-big {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .review-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .review-item p {
+      margin-bottom: 8px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">MATA KULIAH UT • ECON4101</span>
+        <h1>Pengantar Ekonomi Makro</h1>
+      </div>
+      <div id="liveScoreBadge" class="badge hidden">Skor: 0 / 0</div>
+    </header>
+
+    <!-- SCREEN 1: SETUP -->
+    <section id="startScreen">
+      <p style="color: var(--muted); line-height: 1.6;">
+        Latihan soal interaktif berbasis kisi-kisi <strong>ECON4101 (135 Soal)</strong>. Pilih jumlah soal dan mode latihan sebelum memulai.
+      </p>
+
+      <div class="setup-grid">
+        <div class="setup-box">
+          <label for="questionCount">Jumlah Soal</label>
+          <select id="questionCount">
+            <option value="10">10 Soal (Latihan Cepat)</option>
+            <option value="25" selected>25 Soal (Standar)</option>
+            <option value="45">45 Soal (Simulasi UAS)</option>
+            <option value="90">90 Soal (Latihan Intensif)</option>
+            <option value="135">Semua 135 Soal</option>
+          </select>
+        </div>
+
+        <div class="setup-box">
+          <label for="orderMode">Urutan Soal</label>
+          <select id="orderMode">
+            <option value="random" selected>Acak (Random)</option>
+            <option value="sequential">Berurutan (No. 1 - 135)</option>
+          </select>
+        </div>
+
+        <div class="setup-box">
+          <label>Opsi Tambahan</label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="shuffleOptions" checked />
+            <span>Acak posisi pilihan A/B/C/D</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn" onclick="startQuiz()">Mulai Kuis Sekarang</button>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-meta">
+        <span id="questionCounter">Soal 1 dari 25</span>
+        <span id="originalNumTag">Asli #1</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback-banner" id="feedbackBanner"></div>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-secondary" onclick="finishQuiz()">Selesai & Lihat Nilai</button>
+          <button class="btn" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <div class="palette-toggle">
+        <div style="font-size: 0.85rem; color: var(--muted); font-weight: 600;">Navigasi Nomor Soal:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT -->
+    <section id="resultScreen" class="hidden">
+      <div class="score-card">
+        <div style="color: var(--muted); font-weight: 600;">HASIL LATIHAN KAMU</div>
+        <div class="score-big" id="finalPercentage">0%</div>
+        <div id="gradeMessage" style="font-size: 1.05rem; font-weight: 600;"></div>
+        <div class="stats-row">
+          <span class="stat-pill" style="background: var(--success-bg); color: #34d399;" id="statCorrect">Benar: 0</span>
+          <span class="stat-pill" style="background: var(--danger-bg); color: #f87171;" id="statWrong">Salah: 0</span>
+          <span class="stat-pill" style="background: var(--card-2); color: var(--muted);" id="statUnanswered">Kosong: 0</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <h3>Pembahasan Jawaban Salah / Kosong</h3>
+        <button class="btn" onclick="resetToStart()">Ulangi Kuis</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "q": "Perihal yang selalu dihadapkan pada kehidupan sehari-hari dari masyarakat adalah mengenai....", "opts": ["pilihan hidup", "cara memenuhi kebutuhan hidup", "melakukan refreshing", "hak memperoleh pendidikan"], "ans": 1}, {"id": 2, "q": "Pengambilan keputusan ekonomi oleh suatu perusahaan bertujuan untuk....", "opts": ["meminimalkan biaya", "memperbanyak pilihan", "memaksimalkan utilitas (kepuasan)", "memaksimalkan profit"], "ans": 3}, {"id": 3, "q": "Manusia memenuhi kebutuhannya dalam keadaan....", "opts": ["kebutuhan hidup yang tidak terbatas dengan sumber daya terbatas", "memenuhi kebutuhan hidup untuk memperoleh kenikmatan sementara", "keputusan rasional manusia untuk memenuhi kebutuhannya", "pemenuhan hak dalam kehidupannya"], "ans": 0}, {"id": 4, "q": "Alasan ilmu ekonomi digolongkan sebagai ilmu sosial adalah....", "opts": ["perilaku manusia sebagai makhluk yang tidak dapat hidup sendiri", "melihat cara memenuhi kebutuhan hidup", "adanya kegiatan manusia dalam kehidupan", "kegiatan manusia untuk memperoleh pendidikan"], "ans": 0}, {"id": 5, "q": "Pernyataan normatif didasarkan pada nilai yang diyakini mengenai keadaan....", "opts": ["maju dan mundur", "benar dan salah", "objektif dan subjektif", "ilmiah dan nonilmiah"], "ans": 1}, {"id": 6, "q": "Pernyataan positif dari ilmu ekonomi berhubungan dengan....", "opts": ["bentuk pilihan hidup yang diambil oleh seseorang", "keyakinan seseorang", "fakta yang telah terjadi, sedang terjadi, dan akan terjadi", "nilai kebenaran yang diyakini oleh seseorang"], "ans": 2}, {"id": 7, "q": "Hal yang memegang peranan penting dalam pembentukan suatu teori adalah....", "opts": ["asumsi", "model ekonomi", "hipotesis", "variabel endogen dan eksogen"], "ans": 0}, {"id": 8, "q": "Variabel yang dipengaruhi oleh faktor lain dalam suatu sistem adalah variabel....", "opts": ["penjelas", "endogen", "empiri", "eksogen"], "ans": 1}, {"id": 9, "q": "Hal yang merupakan pernyataan formal dari sebuah teori adalah....", "opts": ["asumsi", "model ekonomi", "hipotesis", "asumsi teoritik"], "ans": 1}, {"id": 10, "q": "Dalam ekonomi makro, yang termasuk faktor dalam perhitungan pendapatan nasional adalah....", "opts": ["tingkat upah total", "indeks harga konsumen", "harga pelayanan kesehatan", "tingkat pengangguran"], "ans": 0}, {"id": 11, "q": "Salah satu faktor yang mendorong suatu perusahaan luar negeri melakukan perekrutan jumlah tenaga kerja Indonesia secara besar-besaran adalah....", "opts": ["perkembangan pabrik yang luar biasa", "tingkat upah di Indonesia yang masih rendah", "permintaan barang kebutuhan masyarakat yang semakin besar", "sifat hidup masyarakat Indonesia yang sangat konsumtif"], "ans": 1}, {"id": 12, "q": "Variabel yang berpengaruh pada tingkat pertumbuhan PDB adalah....", "opts": ["jumlah penduduk", "tingkat disparitas suatu wilayah", "jumlah pengangguran", "alokasi anggaran pemerintah"], "ans": 0}, {"id": 13, "q": "Peletak dasar konsep analisis marjinal Heinrich Gossen menjelaskan konsep marjinal tentang....", "opts": ["keputusan konsumen dalam mengonsumsi suatu barang", "tingkat disparitas suatu wilayah dan tingkat upah", "jumlah pengangguran dalam suatu wilayah", "alokasi anggaran pemerintah"], "ans": 0}, {"id": 14, "q": "Ekonom yang menuangkan seluruh pandangan ekonominya dalam Principle of Political Economy pada abad ke-19 adalah....", "opts": ["J.S. Mill", "David Ricardo", "Adam Smith", "J.M. Keynes"], "ans": 0}, {"id": 15, "q": "Keynes dalam pemikirannya menganalisis perekonomian yang dipengaruhi oleh....", "opts": ["tingkat upah dan campur tangan pemerintah", "pengangguran dan campur tangan pemerintah", "harga pelayanan kesehatan dan jumlah penduduk", "tingkat pengangguran dan indeks harga konsumen"], "ans": 1}, {"id": 16, "q": "Faktor yang diperlukan dalam pengukuran untuk menghindari double counting adalah adanya....", "opts": ["penghitungan berdasarkan jumlah barang", "penyamaan satuan", "jumlah pengangguran dalam satu periode", "penghitungan dengan melihat nilai pasar"], "ans": 3}, {"id": 17, "q": "Menurut frasa \"barang dan jasa\" menunjukkan bahwa PDB dihitung dengan memasukkan....", "opts": ["barang nyata dan tidak nyata", "barang jadi dan setengah jadi", "total produksi dan bahan baku", "total produksi dan barang tidak nyata"], "ans": 0}, {"id": 18, "q": "Pengertian Produk Domestik Bruto (PDB) jika merujuk pada frasa nilai pasar maka akan melihat nilai dari segi....", "opts": ["nilai uang", "bahan baku", "nilai barang", "total produksi"], "ans": 0}, {"id": 19, "q": "Melalui pendekatan pendapatan, PDB dapat dipandang sebagai....", "opts": ["total pengeluaran yang dilakukan dalam perekonomian untuk memperoleh barang dan jasa", "permintaan akan tenaga kerja dan jumlah output yang dihasilkan", "total pendapatan yang diperoleh setiap individu di dalam perekonomian", "total biaya yang dihasilkan dibandingkan dengan total pendapatan"], "ans": 2}, {"id": 20, "q": "Pendapatan yang diperoleh oleh suatu perusahaan digunakan untuk....", "opts": ["investasi", "membayar upah pekerjanya", "mengadopsi teknologi baru", "pembayaran utang perusahaan"], "ans": 1}, {"id": 21, "q": "Dari diagram aliran melingkar (Rumah Tangga ↔ Perusahaan: Pendapatan, Tenaga Kerja, Barang/Jasa, Pengeluaran), fungsi dari rumah tangga bagi perusahaan adalah....", "opts": ["sumber pendapatan", "penyedia sektor tenaga kerja", "sumber pengeluaran", "penyedia kebutuhan akan barang/jasa"], "ans": 1}, {"id": 22, "q": "Komponen yang termasuk dalam pengeluaran pemerintah adalah....", "opts": ["pemberian raskin", "kompensasi kenaikan BBM", "pemberian BLT (Bantuan Langsung Tunai)", "pembangunan jalan dan pembelian peralatan militer"], "ans": 3}, {"id": 23, "q": "Penjualan barang hasil produksi di dalam negeri ke luar negeri disebut sebagai....", "opts": ["investasi", "ekspor", "impor", "net export"], "ans": 1}, {"id": 24, "q": "Tindakan pemerintah yang tergolong sebagai transfer kepada individu adalah....", "opts": ["pemberian BLT (Bantuan Langsung Tunai)", "pembangunan jalan tol", "pemberian peralatan militer", "pembangunan pembangkit listrik baru"], "ans": 0}, {"id": 25, "q": "Komponen net ekspor dihitung dengan....", "opts": ["menjumlahkan total ekspor dalam suatu periode waktu tertentu", "total keuntungan perusahaan dikurangi modal yang dikeluarkan", "menghitung transaksi perdagangan suatu negara dengan negara lain", "mengurangkan nilai ekspor dengan nilai impor"], "ans": 3}, {"id": 26, "q": "Balas jasa faktor produksi keahlian dalam bentuk....", "opts": ["laba usaha", "upah", "bunga modal", "sewa"], "ans": 0}, {"id": 27, "q": "Balas jasa terhadap tenaga kerja diberikan dalam bentuk....", "opts": ["bunga modal", "laba usaha", "sewa", "upah"], "ans": 3}, {"id": 28, "q": "Nilai tambah dalam pendapatan nasional dihitung dengan mengurangi nilai jual dengan....", "opts": ["upah", "biaya bahan mentah", "bunga modal", "laba usaha"], "ans": 1}, {"id": 29, "q": "Nilai tambah dari ekspor komoditas dalam bentuk bahan mentah seperti kayu gelondongan dinikmati oleh....", "opts": ["pengusaha dalam negeri", "pengusaha luar negeri", "pemerintah", "masyarakat/petani"], "ans": 1}, {"id": 30, "q": "Pendapatan nasional jika dihitung berdasarkan nilai tambah adalah....", "opts": ["biaya produksi ditambah modal", "net ekspor dikurangi net impor", "modal dikurangi pengeluaran", "nilai jual dikurangi biaya bahan mentah"], "ans": 3}, {"id": 31, "q": "Ekonom yang memperkenalkan disposable income adalah....", "opts": ["J.M. Keynes", "Malthus", "David Ricardo", "Karl Marx"], "ans": 0}, {"id": 32, "q": "Kondisi Break Even Point (BEP) terjadi dalam keadaan....", "opts": ["utang = total produksi", "pengeluaran = pendapatan", "laba = modal", "impor = ekspor"], "ans": 1}, {"id": 33, "q": "Untuk mengatasi kelebihan konsumsi dapat ditutup dengan melakukan....", "opts": ["efisiensi", "utang", "menambah modal", "investasi"], "ans": 1}, {"id": 34, "q": "Keadaan di mana jumlah pendapatan masyarakat lebih besar daripada jumlah pengeluarannya, maka yang terjadi adalah....", "opts": ["disaving", "tabungan masyarakat bertambah", "utang", "net saving"], "ans": 1}, {"id": 35, "q": "Pembagian setiap tambahan rupiah dari pendapatan yang masuk ke dalam tabungan tambahan disebut sebagai....", "opts": ["Marginal Propensity to Consume", "Opportunity Cost", "Marginal Propensity to Save", "Profit disposable"], "ans": 2}, {"id": 36, "q": "Apabila fungsi tabungan dari masyarakat berada di bawah sumbu horizontal yaitu pada titik D, menunjukkan bahwa masyarakat ada dalam keadaan....", "opts": ["dissaving", "efisien", "menguntungkan", "pailit"], "ans": 0}, {"id": 37, "q": "Tingkat pengeluaran konsumsi seseorang selain dipengaruhi oleh tingkat pendapatan juga dipengaruhi oleh....", "opts": ["kenaikan harga barang kebutuhan", "utang", "pendapatan disposabel dan kekayaan", "investasi dan suku bunga"], "ans": 2}, {"id": 38, "q": "Faktor yang mempengaruhi tingkat konsumsi adalah....", "opts": ["net saving", "total kebutuhan", "tingkat kekayaan", "utang"], "ans": 2}, {"id": 39, "q": "Contoh dari perubahan pendapatan yang terjadi secara permanen adalah....", "opts": ["bonus", "pemutihan tingkat utang", "kenaikan gaji", "tunjangan hari raya"], "ans": 2}, {"id": 40, "q": "Kebijakan pemerintah untuk mempengaruhi investasi dari sisi moneter bisa dilakukan dengan jalan....", "opts": ["menaikkan suku bunga", "memberlakukan bea masuk", "melakukan politik dumping", "mengeluarkan SBI"], "ans": 0}, {"id": 41, "q": "Kebijakan yang termasuk dalam komponen kebijakan moneter adalah....", "opts": ["menaikkan suku bunga", "memberlakukan bea masuk", "melakukan politik dumping", "mengeluarkan SBI"], "ans": 0}, {"id": 42, "q": "Komponen yang memengaruhi permintaan agregat adalah....", "opts": ["tingkat konsumsi", "utang luar negeri", "tingkat kekayaan", "ekspor"], "ans": 0}, {"id": 43, "q": "Dengan adanya pengalihan jumlah uang tunai dari rumah tangga ke dalam bentuk tabungan, maka rumah tangga akan menikmati tambahan pendapatan dalam bentuk....", "opts": ["penurunan harga barang", "pinjaman", "bunga", "diskonto"], "ans": 2}, {"id": 44, "q": "Akibat dari pengalihan produk investasi di dalam negeri ke luar negeri akan menyebabkan terjadinya....", "opts": ["kenaikan ekspor", "perbaikan situasi investasi di dalam negeri", "penurunan tingkat suku bunga", "peningkatan penawaran rupiah di pasar valuta asing"], "ans": 3}, {"id": 45, "q": "Uang mempunyai dua nilai, yaitu nilai....", "opts": ["nominal dan baku", "intrinsik dan nominal", "jual dan baku", "riil dan jual"], "ans": 1}, {"id": 46, "q": "Contoh terjadinya perubahan konsumsi masyarakat adalah....", "opts": ["pengeluaran pemerintah yang semakin besar", "membengkaknya utang luar negeri", "perubahan kesadaran masyarakat untuk menabung", "terapresiasinya nilai tukar rupiah"], "ans": 2}, {"id": 47, "q": "Perhatikan kurva permintaan agregat AD1 (dengan kurva AD0 di sebelah kiri dan AD2 di sebelah kanan). Penurunan permintaan agregat ditunjukkan oleh....", "opts": ["P - P*", "AD2 → AD1", "AD0 → AD2", "AD1 → AD0"], "ans": 3}, {"id": 48, "q": "Salah satu penyebab pergeseran kurva permintaan agregat adalah....", "opts": ["pengeluaran pemerintah yang semakin besar", "membengkaknya utang luar negeri", "perubahan tingkat ekspor netto", "terapresiasinya nilai tukar rupiah"], "ans": 0}, {"id": 49, "q": "Dari gambar kurva tabungan dan PNB, surplus anggaran ditunjukkan oleh....", "opts": ["PNB - PNB*", "S0 - S*", "PNB* - PNB", "Q* - S"], "ans": 1}, {"id": 50, "q": "Penyebab dari defisit yang dialami oleh suatu negara adalah....", "opts": ["surplus ekspor dibandingkan dengan impor", "krisis ekonomi", "penurunan tingkat impor", "konsumsi lebih besar daripada anggaran perekonomian"], "ans": 3}, {"id": 51, "q": "Angka yang dipergunakan untuk menjelaskan bagaimana terjadinya perubahan output dalam jangka pendek adalah angka....", "opts": ["pengganda", "konstanta", "baku", "sementara"], "ans": 0}, {"id": 52, "q": "Rumus perhitungan angka pengganda investasi adalah....", "opts": ["1 / MPS", "1 / MPC", "1 / (MPS - 1)", "1 / (1 - MPS)"], "ans": 0}, {"id": 53, "q": "Rumus untuk menghitung perubahan output adalah....", "opts": ["(1 / (1 - MPS)) × perubahan modal", "(1 / MPC) × perubahan investasi", "(1 / (MPS - 1)) × tingkat bunga", "(1 / MPS) × perubahan investasi"], "ans": 3}, {"id": 54, "q": "Peningkatan PDB karena efek pengganda (pada kurva AD → AD' → AD*) ditunjukkan oleh pergeseran kurva permintaan dari....", "opts": ["AD' - AD*", "P0 - P*", "AD - AD'", "Y - Y'"], "ans": 0}, {"id": 55, "q": "Dalam perekonomian diketahui data sebagai berikut: MPC = 2/3, perubahan pengeluaran pemerintah = 100 juta, maka perubahan konsumsi yang terjadi adalah sebesar....", "opts": ["44,4 juta", "33,3 juta", "55,5 juta", "66,6 juta"], "ans": 3}, {"id": 56, "q": "Dalam perekonomian diketahui data sebagai berikut: MPC = 2/3. Rumus perubahan output = (1 / (1 - MPC)) × perubahan pengeluaran pemerintah. Perubahan pengeluaran pemerintah (G) sebesar Rp100 juta, maka perubahan output adalah sebesar....", "opts": ["250 juta", "300 juta", "500 juta", "200 juta"], "ans": 1}, {"id": 57, "q": "Dalam perekonomian diketahui data sebagai berikut: MPC = 1/3. Rumus perubahan output = (1 / (1 - MPC)) × perubahan pengeluaran pemerintah. Jika perubahan pengeluaran pemerintah sebesar Rp5 juta, maka perubahan output yang terjadi adalah sebesar....", "opts": ["25 juta", "7,5 juta", "5,5 juta", "20 juta"], "ans": 1}, {"id": 58, "q": "Salah satu syarat suatu barang bisa disebut uang adalah....", "opts": ["mudah dibawa", "bentuknya menarik", "jumlahnya sangat banyak dan mudah ditemui", "menunjukkan sifat khas suatu daerah"], "ans": 0}, {"id": 59, "q": "Bank Indonesia sebagai otoritas moneter di Indonesia mengganti uang yang beredar di Indonesia dalam jangka waktu tertentu, ini memenuhi syarat uang dalam hal....", "opts": ["mudah diterima", "bentuknya menarik dan berubah sesuai perkembangan yang terjadi", "jumlahnya banyak", "tahan lama"], "ans": 3}, {"id": 60, "q": "Uang dikatakan sebagai alat tukar yang dapat diterima secara umum, adalah pengertian uang secara....", "opts": ["tradisional", "umum", "modern", "hirarki"], "ans": 0}, {"id": 61, "q": "Uang sebagai alat satuan hitung dapat menunjukkan....", "opts": ["besar kecilnya pinjaman", "nilai riil dari suatu barang", "satuan hitung yang berlaku", "alat pembayaran yang bisa digunakan dan diterima umum"], "ans": 1}, {"id": 62, "q": "Dalam transaksi yang dilakukan masyarakat, mereka menukarkan barang yang dibeli dengan sejumlah uang. Di sini terlihat fungsi uang sebagai....", "opts": ["satuan hitung", "penyimpanan nilai", "penimbunan kekayaan", "alat pembayaran tunai"], "ans": 3}, {"id": 63, "q": "Keadaan di mana sejumlah uang yang dibelanjakan akan tetap memperoleh barang yang sama banyaknya dan sama mutunya dari waktu ke waktu menunjukkan bahwa uang tersebut....", "opts": ["mempunyai nilai jual", "mudah ditemui", "mempunyai nilai uang yang stabil", "merupakan benda yang mempunyai mutu sama"], "ans": 2}, {"id": 64, "q": "Uang dapat dibedakan atas dua jenis, yaitu uang....", "opts": ["kertas dan logam", "koin dan plastik", "komoditas dan fiat", "emas dan nikel"], "ans": 2}, {"id": 65, "q": "Hak untuk menciptakan uang disebut hak....", "opts": ["mutu", "baku", "otroi", "sah"], "ans": 2}, {"id": 66, "q": "Uang kertas juga disebut sebagai uang fiat, yaitu uang yang tidak memiliki nilai....", "opts": ["satuan hitung", "intrinsik", "nominal", "jual"], "ans": 1}, {"id": 67, "q": "Pada tahun 1971, bagian uang yang paling penting dalam kehidupan masyarakat adalah uang....", "opts": ["kartal", "giral", "Surat Utang Negara (SUN)", "saham"], "ans": 0}, {"id": 68, "q": "Peningkatan Net Other Items terutama disebabkan oleh....", "opts": ["peningkatan ekspor", "meningkatnya kebutuhan masyarakat akan uang", "situasi politik dan keamanan yang membaik", "penerimaan migas dan penarikan utang luar negeri lebih besar dari pembayaran utang"], "ans": 3}, {"id": 69, "q": "Salah satu penyebab pertumbuhan kebutuhan masyarakat akan uang tunai menurun adalah....", "opts": ["pertumbuhan kartu debit dan ATM", "perkembangan sosial politik dan keamanan yang memburuk", "meningkatnya kebutuhan untuk berjaga-jaga dari masyarakat", "bank konvensional yang semakin berkembang sampai ke daerah pelosok"], "ans": 0}, {"id": 70, "q": "Faktor yang menjadi sumber ekspansi uang primer yang dominan adalah....", "opts": ["ekspansi rupiah pemerintah (fiskal) dan biaya pengendalian moneter", "perkembangan sosial politik dan keamanan yang memburuk", "meningkatnya kebutuhan untuk berjaga-jaga dari masyarakat", "bank konvensional yang semakin berkembang sampai ke daerah pelosok"], "ans": 0}, {"id": 71, "q": "Selama tahun 2003, Angka Penggandaan Uang (APU) cenderung menurun, faktor yang menyebabkannya adalah....", "opts": ["suku bunga yang merangkak naik", "krisis ekonomi sehingga perekonomian kolapsus", "nilai tukar rupiah yang menurun", "laju penggunaan uang kartal masih tinggi"], "ans": 3}, {"id": 72, "q": "Komponen yang memberi kontribusi pada peningkatan uang M2 selain meningkatnya uang M1 juga bersumber dari....", "opts": ["peningkatan uang kuasi", "perkembangan sosial politik dan keamanan yang memburuk", "meningkatnya kebutuhan untuk berjaga-jaga dari masyarakat", "bank konvensional yang semakin berkembang sampai ke daerah pelosok"], "ans": 0}, {"id": 73, "q": "Kelemahan dari tabungan dan deposito sebagai kekayaan berlikuiditas tinggi adalah....", "opts": ["jangka waktu berlakunya tidak tetap", "tidak dapat dengan serta merta untuk membeli barang dan jasa", "nilainya tidak tetap", "kurang bisa diterima oleh khalayak banyak"], "ans": 1}, {"id": 74, "q": "Berbagai kekayaan yang dapat ditukarkan dengan barang atau uang dalam waktu cepat tanpa mengalami kerugian adalah pengertian....", "opts": ["nilai operasional uang", "kekayaan berlikuiditas tinggi", "daya jual dan beli barang berharga", "uang kuasi berlikuiditas tinggi"], "ans": 1}, {"id": 75, "q": "Terdapat beberapa kekayaan yang bersifat uang tetapi tidak dapat digunakan begitu saja untuk memperoleh barang, kekayaan tersebut adalah....", "opts": ["tabungan dan deposito", "kartu kredit dan emas", "deposito dan emas", "tabungan dan kartu kredit"], "ans": 0}, {"id": 76, "q": "Faktor yang memengaruhi tindakan penggunaan uang untuk tujuan berjaga-jaga adalah....", "opts": ["pendapatan yang semakin tinggi", "tinggi rendahnya tingkat suku bunga", "masa depan yang tidak bisa diprediksi", "nilai uang yang tidak tahan lama"], "ans": 2}, {"id": 77, "q": "Kurva permintaan uang (Mrp yang naik seiring peningkatan pendapatan Y) adalah kurva permintaan uang untuk tujuan....", "opts": ["menurunkan suku bunga", "memperoleh keuntungan", "transaksi dan berjaga-jaga", "spekulasi"], "ans": 2}, {"id": 78, "q": "Faktor yang memengaruhi permintaan akan uang untuk tujuan transaksi adalah....", "opts": ["pendapatan yang semakin tinggi", "tinggi rendahnya tingkat suku bunga", "masa depan yang tidak bisa diprediksi", "nilai uang yang tidak tahan lama"], "ans": 0}, {"id": 79, "q": "Untuk proses penciptaan uang oleh bank-bank umum, jika jumlah rasio cadangan yang ditetapkan adalah 10%, maka jumlah uang yang tercipta....", "opts": ["10 kali", "20 kali", "50 kali", "100 kali"], "ans": 0}, {"id": 80, "q": "Perubahan terhadap penawaran uang akan menimbulkan perubahan yang sama persentasenya terhadap....", "opts": ["suku bunga", "persentase bunga", "harga baku", "tingkat harga"], "ans": 3}, {"id": 81, "q": "Dalam perhitungan teori kuantitas uang, variabel P (tingkat harga) adalah harga dalam bentuk....", "opts": ["harga sesungguhnya", "persentase", "harga baku", "indeks harga"], "ans": 3}, {"id": 82, "q": "Peran pemerintah menurut Richard Musgrave adalah peran....", "opts": ["stabilitas, redistribusi pendapatan, alokasi sumber daya", "inovasi, stabilitasi, dan konsolidasi", "redistribusi pendapatan, alokasi sumber daya, dan inovasi", "alokasi sumber daya, konsolidasi, dan stabilitasi"], "ans": 0}, {"id": 83, "q": "Dampak dari tindakan orang lain yang berupa sesuatu yang menguntungkan, disebut sebagai eksternalitas....", "opts": ["positif", "negatif", "seimbang", "setara"], "ans": 0}, {"id": 84, "q": "Penyebab kegagalan pasar karena adanya barang publik adalah kesulitan dalam hal....", "opts": ["penentuan jenis pelayanan umum", "jumlah produksi", "penentuan siapa yang berhak memanfaatkannya", "penentuan tingkat harga"], "ans": 3}, {"id": 85, "q": "Dalam pengelolaan anggaran pada masa depresi yang akan dilakukan oleh pemerintah adalah....", "opts": ["meningkatkan pengeluaran dan mengurangi pendapatan dari pajak", "menambah utang luar negeri", "menaikkan suku bunga deposito", "menerbitkan SBI"], "ans": 0}, {"id": 86, "q": "Dengan stabilitas otomatis, pengeluaran pemerintah akan ditentukan berdasarkan atas....", "opts": ["naiknya harga barang kebutuhan pokok", "perkiraan manfaat dan biaya relatif dari berbagai macam program dan pengenaan pajak", "bertambahnya utang luar negeri Indonesia", "hilangnya tingkat kepercayaan masyarakat terhadap pemerintah"], "ans": 1}, {"id": 87, "q": "Tokoh dari kebijakan fiskal dari sisi pembiayaan fungsional (functional finance) adalah....", "opts": ["Keynes", "Alvin Hansen", "Myrdal", "A.P. Lerner"], "ans": 3}, {"id": 88, "q": "Kebijakan untuk menurunkan kecenderungan pembelanjaan marjinal dan pendapatan pajak dapat dilakukan dengan....", "opts": ["peningkatan pengeluaran pemerintah", "penurunan suku bunga bank", "peningkatan tarif pajak", "penentuan tingkat harga yang berlaku di pasar"], "ans": 2}, {"id": 89, "q": "Perangkat stabilisator utama dalam kebijakan fiskal otomatik adalah....", "opts": ["pajak, pengeluaran pemerintah, pembayaran transfer pemerintah", "tingkat diskonto, pajak, retribusi", "suku bunga, surat utang negara, pajak", "uang beredar, pengeluaran pemerintah, pendapatan pemerintah"], "ans": 0}, {"id": 90, "q": "Kebijakan untuk menurunkan kecenderungan membelanjakan marjinal dari pendapatan nasional sehingga angka multiplier turun disebut sebagai kebijakan fiskal....", "opts": ["fungsional", "diskresioner", "proporsional", "otomatik (stabilisator terpasang)"], "ans": 3}, {"id": 91, "q": "Peningkatan stok modal dalam perekonomian, baik fisik maupun modal manusia akan berakibat pada....", "opts": ["meningkatnya anggaran belanja pemerintah", "membaiknya produktivitas perekonomian, sehingga output perekonomian akan naik", "membaiknya tingkat lapangan pekerjaan", "besar jurang defisit dan inflasi akan menurun"], "ans": 1}, {"id": 92, "q": "Dampak negatif dari kebijakan fiskal defisit terbanyak adalah....", "opts": ["mengurangi jumlah pengangguran", "pendapatan nasional riil yang meningkat dan kestabilan ekonomi", "bertambahnya utang luar negeri Indonesia", "menghilangkan tingkat kepercayaan masyarakat terhadap pemerintah"], "ans": 2}, {"id": 93, "q": "Faktor yang mempengaruhi penawaran agregat dalam jangka pendek adalah....", "opts": ["ekspektasi tingkat harga", "perubahan tenaga kerja", "pemakaian teknologi", "perubahan sumber daya modal"], "ans": 0}, {"id": 94, "q": "Dalam kurva keseimbangan makro, output dan tingkat harga dalam jangka panjang ditentukan oleh perpotongan....", "opts": ["peningkatan pendapatan pemerintah dan peningkatan alokasi belanja", "penurunan jumlah pengangguran dan peningkatan pendapatan masyarakat", "kurva permintaan dan penawaran jangka panjang", "kestabilan harga dan pendapatan nasional riil"], "ans": 2}, {"id": 95, "q": "Pemerintah sering menggunakan kemampuan memengaruhi kurva permintaan agregat melalui....", "opts": ["mengurangi jumlah pengangguran", "meningkatkan pendapatan nasional riil dan kestabilan ekonomi", "menambah utang luar negeri Indonesia", "kebijakan fiskal dan moneter"], "ans": 3}, {"id": 96, "q": "Kondisi keseimbangan yang menimbulkan stagflasi akan ikut memengaruhi....", "opts": ["peningkatan pendapatan pemerintah dan peningkatan alokasi belanja", "penurunan jumlah pengangguran dan peningkatan pendapatan masyarakat", "penentuan tingkat upah pekerja", "kestabilan harga dan pendapatan nasional riil"], "ans": 3}, {"id": 97, "q": "Tingkat PDB riil per kapita hanya tumbuh jika pertumbuhan PDB riilnya....", "opts": ["menggunakan bahan baku secara efisien", "tingkat gaji pegawai naik", "jumlah jam kerja dapat terserap", "melebihi pertumbuhan populasi"], "ans": 3}, {"id": 98, "q": "Pertumbuhan produktivitas tenaga kerja dipengaruhi oleh....", "opts": ["jumlah bahan baku", "tingkat gaji pegawai", "jumlah jam kerja", "pertumbuhan modal fisik"], "ans": 3}, {"id": 99, "q": "Teori pertumbuhan ekonomi klasik menempatkan teknologi sebagai faktor....", "opts": ["eksogen", "inti", "endogen", "penghambat"], "ans": 0}, {"id": 100, "q": "Menurut Teori Pertumbuhan Neo-Klasik, perekonomian akan mencapai tingkat output dan modal jangka panjang pada kondisi....", "opts": ["growth economics", "stationary state", "Nash equilibrium", "steady state"], "ans": 3}, {"id": 101, "q": "Ciri dari proses pertumbuhan ekonomi yang bisa ditemui pada negara maju menurut Kuznets adalah....", "opts": ["tingkat kenaikan produktivitas faktor total rendah", "adanya transformasi sosial dan ideologi yang tinggi", "tingkat transformasi struktural ekonomi rendah", "penyebaran penduduk yang merata"], "ans": 1}, {"id": 102, "q": "Teori yang menjelaskan keterkaitan antara pendapatan per kapita dengan jumlah penduduk, menurut Teori Pertumbuhan Klasik dikenal sebagai teori....", "opts": ["keterkaitan ekonomi", "penduduk optimum", "pertumbuhan ekonomi", "keteguhan perekonomian"], "ans": 1}, {"id": 103, "q": "Kenaikan harga secara umum disebut sebagai....", "opts": ["inflasi", "gejolak ekonomi", "resesi", "deflasi"], "ans": 0}, {"id": 104, "q": "Kenaikan harga satu jenis barang/jasa dapat menyebabkan inflasi apabila kenaikan yang terjadi mendorong....", "opts": ["kenaikan harga barang/jasa lain", "kelangkaan barang kebutuhan pokok", "terciptanya kemiskinan", "penurunan kesejahteraan masyarakat"], "ans": 0}, {"id": 105, "q": "Indeks yang mengukur harga rata-rata dari barang yang dibutuhkan produsen untuk melakukan proses produksi adalah indeks....", "opts": ["harga konsumen (IHK)", "deflator PDB", "harga produsen (IHP)", "harga perdagangan besar (HPB)"], "ans": 2}, {"id": 106, "q": "Inflasi moderat adalah inflasi yang terjadi pada kisaran....", "opts": ["4 sampai 10 persen", "2 sampai 3 persen", "10 sampai 100 persen", "di atas 100 persen"], "ans": 0}, {"id": 107, "q": "Hilangnya kepercayaan masyarakat terhadap mata uang merupakan penyebab utama dari....", "opts": ["terjadinya krisis ekonomi", "penurunan suku bunga", "demand pull inflation", "risiko kondisi hiperinflasi"], "ans": 3}, {"id": 108, "q": "Besaran yang dapat digunakan sebagai indikator terjadinya inflasi tinggi dalam satu tahun adalah....", "opts": ["4-10 persen", "10-100 persen", "2-3 persen", "di atas 100 persen"], "ans": 1}, {"id": 109, "q": "Jika inflasi dapat diekspektasikan dengan sempurna maka yang terjadi adalah....", "opts": ["terjadinya krisis ekonomi", "penurunan suku bunga", "fluktuasi PDB riil karena tekanan permintaan dan dorongan biaya tidak akan terjadi", "risiko kondisi hiperinflasi dapat ditekan"], "ans": 2}, {"id": 110, "q": "Faktor yang berkontribusi terhadap peningkatan permintaan agregat yang berakibat terjadinya inflasi adalah....", "opts": ["peningkatan gaji karyawan", "pemotongan tingkat suku bunga", "PHK (Pemutusan Hubungan Kerja) secara besar-besaran", "penurunan ekspor"], "ans": 1}, {"id": 111, "q": "Ekonom yang menyatakan bahwa inflasi itu pasti selalu ada dan merupakan fenomena moneter serta diatasi dengan mengontrol penawaran uang adalah....", "opts": ["Milton Friedman", "J.S. Mill", "J.M. Keynes", "M. Bishop"], "ans": 0}, {"id": 112, "q": "Akibat yang ditimbulkan karena tingginya jumlah uang beredar dalam masyarakat adalah....", "opts": ["penawaran uang meningkat", "nilai mata uang sebagai alat ukur menjadi turun", "harga barang kebutuhan menjadi turun", "terapresiasinya nilai tukar rupiah"], "ans": 1}, {"id": 113, "q": "Prediksi untuk mengantisipasi inflasi yang didasarkan pada semua informasi yang relevan disebut sebagai....", "opts": ["rasionalisasi perekonomian", "ekspektasi rasional", "peramalan usaha dalam perekonomian", "kebijakan ekspektasi fiskal"], "ans": 1}, {"id": 114, "q": "Masalah inflasi dapat diatasi dengan kebijakan fiskal dengan cara....", "opts": ["penambahan pajak", "pemotongan tingkat suku bunga", "PHK (Pemutusan Hubungan Kerja) secara besar-besaran", "penurunan ekspor"], "ans": 0}, {"id": 115, "q": "Keadaan di mana pertambahan lapangan kerja lebih rendah dibanding dengan pertambahan tenaga kerja yang muncul adalah pengangguran....", "opts": ["terselubung", "setengah menganggur", "terbuka", "friksional"], "ans": 2}, {"id": 116, "q": "Pengangguran terselubung terjadi akibat adanya....", "opts": ["permintaan yang tinggi pada sektor tenaga kerja", "urbanisasi yang pesat pada negara berkembang", "penurunan tingkat upah", "pergantian musim"], "ans": 1}, {"id": 117, "q": "Jenis pengangguran seasonal (musiman) biasanya terjadi pada sektor....", "opts": ["industri", "pertanian", "formal", "perhubungan"], "ans": 1}, {"id": 118, "q": "Salah satu faktor penting yang mampu berpengaruh terhadap aliran modal keluar dari suatu negara adalah....", "opts": ["kondisi ekonomi dan risiko politik dari memegang aset luar negeri", "nilai tukar rupiah suatu negara", "jenis barang/jasa yang diperdagangkan", "kemampuan modal di antara negara dalam perekonomian terbuka"], "ans": 0}, {"id": 119, "q": "Perekonomian yang bersifat terbuka akan selalu bersinggungan dengan adanya....", "opts": ["perbedaan nilai tukar mata uang", "kemampuan daya beli masyarakatnya", "aliran barang dan modal antar negara", "surat obligasi antar negara"], "ans": 2}, {"id": 120, "q": "Variabel penting yang memengaruhi aliran modal keluar dari suatu negara, yaitu....", "opts": ["tingkat suku bunga riil yang dibayarkan terhadap aset luar negeri", "nilai tukar rupiah suatu negara", "jenis barang/jasa yang diperdagangkan", "kemampuan modal di antara negara dalam perekonomian terbuka"], "ans": 0}, {"id": 121, "q": "Nilai mata uang dapat diartikan oleh kemajuan ekonomi yang dipengaruhi oleh....", "opts": ["penanaman modal bagi pengusaha dalam negeri", "pertumbuhan ekonomi yang berlaku", "pembayaran utang luar negeri", "pemberian dana pinjaman oleh Bank Dunia"], "ans": 1}, {"id": 122, "q": "Jika lebih banyak modal yang mengalir ke suatu negara, maka permintaan terhadap mata uang naik, sehingga....", "opts": ["penanaman investasi luar negeri oleh pengusaha dalam negeri meningkat", "nilai mata uang akan terapresiasi", "investasi portofolio asing menurun", "pembelian barang oleh luar negeri membaik"], "ans": 1}, {"id": 123, "q": "Konsep ekonomi yang diakomodasi untuk mewujudkan transaksi ekonomi antar negara dalam hal kesetaraan nilai mata uang disebut sebagai....", "opts": ["suku bunga", "harga jual", "nilai tukar", "harga beli"], "ans": 2}, {"id": 124, "q": "Kondisi di mana suku bunga riil berada di atas tingkat suku bunga keseimbangan dan jumlah penawaran dana di atas permintaan dana akan menyebabkan terjadinya....", "opts": ["penanaman investasi luar negeri oleh pengusaha dalam negeri meningkat", "nilai mata uang akan membaik", "kelebihan penawaran dari dana pinjaman (excess supply)", "pembelian barang oleh luar negeri membaik"], "ans": 2}, {"id": 125, "q": "Keseimbangan pasar valuta asing terjadi jika terdapat keseimbangan....", "opts": ["aliran modal keluar bruto dan aliran modal masuk neto", "ekspor neto dan impor neto", "pendapatan dan pengeluaran", "permintaan valuta asing dan penawaran valuta asing"], "ans": 3}, {"id": 126, "q": "Pembentukan titik keseimbangan antara permintaan dan penawaran dana pinjaman dilakukan oleh pergerakan....", "opts": ["penanaman modal dan tabungan nasional", "tingkat suku bunga riil", "pembayaran utang luar negeri", "pemberian dana pinjaman oleh Bank Dunia"], "ans": 1}, {"id": 127, "q": "Modal resmi yang merupakan pinjaman dan pembayaran antara badan pemerintah atau swasta merupakan aliran modal jangka....", "opts": ["pendek", "panjang", "sedang", "menengah"], "ans": 1}, {"id": 128, "q": "Neraca modal terdapat dua golongan transaksi, yaitu....", "opts": ["aliran uang masuk dan keluar", "aliran modal jangka panjang dan aliran modal keuangan swasta", "tingkat suku bunga dan neraca pembayaran", "tabungan dan transaksi keuangan"], "ans": 1}, {"id": 129, "q": "Aliran modal dalam bentuk tabungan atau investasi yang dapat dengan cepat ditukarkan dalam bentuk valuta asing adalah pengertian dari....", "opts": ["aliran modal jangka pendek", "keseimbangan neraca total", "aliran modal keuangan swasta", "keseimbangan neraca berjalan"], "ans": 0}, {"id": 130, "q": "Kebijakan untuk mengatasi masalah pengangguran dan defisit dalam neraca pembayaran biasanya berbentuk kebijakan....", "opts": ["menstabilkan nilai tukar rupiah", "penciptaan lapangan pekerjaan", "memindahkan perbelanjaan", "mengurangi pengeluaran"], "ans": 2}, {"id": 131, "q": "Terjadinya defisit neraca pembayaran akan berdampak buruk pada....", "opts": ["aliran uang masuk dan keluar", "kestabilan nilai tukar", "tingkat suku bunga dan neraca pembayaran", "tabungan dan transaksi keuangan"], "ans": 1}, {"id": 132, "q": "Kebijakan mengurangi pembelanjaan adalah kebijakan yang diambil oleh pemerintah untuk mengatasi masalah....", "opts": ["menstabilkan nilai tukar rupiah", "penciptaan lapangan pekerjaan", "memindahkan pembelanjaan", "inflasi dan defisit dalam neraca pembayaran"], "ans": 3}, {"id": 133, "q": "Kebijakan yang mempengaruhi jumlah tabungan nasional adalah....", "opts": ["menstabilkan nilai tukar rupiah", "penciptaan lapangan pekerjaan", "anggaran defisit", "mengurangi pembelanjaan"], "ans": 2}, {"id": 134, "q": "Alasan adanya penurunan nilai mata uang (devaluasi) adalah....", "opts": ["menstabilkan nilai tukar rupiah", "penciptaan lapangan pekerjaan", "memindahkan perbelanjaan", "mengurangi impor karena harganya menjadi mahal"], "ans": 3}, {"id": 135, "q": "Kebijakan pengurangan belanja dapat dilaksanakan dengan cara....", "opts": ["menaikkan pajak pendapatan", "menstabilkan harga", "menurunkan nilai valuta", "mewujudkan kestabilan upah dan harga"], "ans": 0}];
+
+    let activeQuestions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const count = parseInt(document.getElementById('questionCount').value, 10);
+      const orderMode = document.getElementById('orderMode').value;
+      const shuffleOpts = document.getElementById('shuffleOptions').checked;
+
+      let pool = orderMode === 'random' ? shuffleArray(RAW_QUESTIONS) : [...RAW_QUESTIONS];
+      pool = pool.slice(0, count);
+
+      activeQuestions = pool.map(item => {
+        const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const finalOpts = shuffleOpts ? shuffleArray(indexedOpts) : indexedOpts;
+        return {
+          id: item.id,
+          q: item.q,
+          opts: finalOpts
+        };
+      });
+
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('liveScoreBadge').classList.remove('hidden');
+
+      buildPalette();
+      renderQuestion();
+    }
+
+    function buildPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+      activeQuestions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'num-chip';
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePalette() {
+      const chips = document.querySelectorAll('.num-chip');
+      chips.forEach((chip, idx) => {
+        chip.classList.remove('active', 'answered-ok', 'answered-err');
+        if (idx === currentIndex) chip.classList.add('active');
+        if (userAnswers[idx] !== null) {
+          const isOk = activeQuestions[idx].opts[userAnswers[idx]].isCorrect;
+          chip.classList.add(isOk ? 'answered-ok' : 'answered-err');
+        }
+      });
+
+      const correctCount = userAnswers.reduce((acc, ansIdx, i) => {
+        if (ansIdx !== null && activeQuestions[i].opts[ansIdx].isCorrect) return acc + 1;
+        return acc;
+      }, 0);
+      document.getElementById('liveScoreBadge').textContent = `Skor: ${correctCount} / ${activeQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      const item = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const chosenIdx = userAnswers[currentIndex];
+
+      document.getElementById('questionCounter').textContent = `Soal ${currentIndex + 1} dari ${total}`;
+      document.getElementById('originalNumTag').textContent = `Nomor Asli PDF: #${item.id}`;
+      document.getElementById('progressFill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById('questionText').textContent = item.q;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+
+        if (chosenIdx !== null) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === chosenIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => selectOption(idx);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const banner = document.getElementById('feedbackBanner');
+      if (chosenIdx !== null) {
+        const isCorrect = item.opts[chosenIdx].isCorrect;
+        const correctOpt = item.opts.find(o => o.isCorrect);
+        banner.className = `feedback-banner show ${isCorrect ? 'ok' : 'err'}`;
+        banner.textContent = isCorrect
+          ? '✓ Jawaban Benar!'
+          : `✗ Kurang Tepat. Jawaban yang benar: ${correctOpt.text}`;
+      } else {
+        banner.className = 'feedback-banner';
+      }
+
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').textContent =
+        currentIndex === total - 1 ? 'Lihat Hasil Akhir →' : 'Selanjutnya →';
+
+      updatePalette();
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIndex] = optIdx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      activeQuestions.forEach((item, idx) => {
+        const ansIdx = userAnswers[idx];
+        const correctOpt = item.opts.find(o => o.isCorrect);
+
+        if (ansIdx === null) {
+          unanswered++;
+          reviewList.innerHTML += `
+            <div class="review-item">
+              <p><strong>No. ${idx + 1} (Asli #${item.id}):</strong> ${item.q}</p>
+              <p style="color: var(--warning); font-size: 0.9rem;">Status: Belum dijawab</p>
+              <p style="color: #34d399; font-size: 0.92rem;"><strong>Kunci Jawaban:</strong> ${correctOpt.text}</p>
+            </div>`;
+        } else if (item.opts[ansIdx].isCorrect) {
+          correct++;
+        } else {
+          wrong++;
+          reviewList.innerHTML += `
+            <div class="review-item">
+              <p><strong>No. ${idx + 1} (Asli #${item.id}):</strong> ${item.q}</p>
+              <p style="color: #f87171; font-size: 0.9rem;"><strong>Jawabanmu:</strong> ${item.opts[ansIdx].text}</p>
+              <p style="color: #34d399; font-size: 0.92rem;"><strong>Kunci Jawaban:</strong> ${correctOpt.text}</p>
+            </div>`;
+        }
+      });
+
+      if (wrong === 0 && unanswered === 0) {
+        reviewList.innerHTML = `<div class="review-item" style="text-align:center; color:#34d399;">Luar biasa! Semua jawaban benar sempurna.</div>`;
+      }
+
+      const pct = Math.round((correct / activeQuestions.length) * 100);
+      document.getElementById('finalPercentage').textContent = `${pct}%`;
+      document.getElementById('statCorrect').textContent = `Benar: ${correct}`;
+      document.getElementById('statWrong').textContent = `Salah: ${wrong}`;
+      document.getElementById('statUnanswered').textContent = `Kosong: ${unanswered}`;
+
+      let msg = "Perlu latihan lagi, yuk ulangi materi yang masih salah!";
+      if (pct >= 85) msg = "Sangat Siap UAS! Penguasaan materi sudah sangat baik.";
+      else if (pct >= 70) msg = "Bagus! Tinggal pertajam beberapa konsep lagi.";
+      document.getElementById('gradeMessage').textContent = msg;
+    }
+
+    function resetToStart() {
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('liveScoreBadge').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
