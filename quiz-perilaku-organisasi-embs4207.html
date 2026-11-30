@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif - Perilaku Organisasi (EMBS4207)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --warning: #f59e0b;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin-top: 6px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    .setup-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .setup-box label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    select, .checkbox-row {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      font-weight: 500;
+      white-space: pre-line;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .option-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-banner {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-bg);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .feedback-banner.err {
+      background: var(--danger-bg);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .palette-toggle {
+      margin-top: 20px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .num-chip {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .num-chip.active {
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .num-chip.answered-ok {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #34d399;
+    }
+
+    .num-chip.answered-err {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #f87171;
+    }
+
+    .score-card {
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+    }
+
+    .score-big {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .review-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .review-item p {
+      margin-bottom: 8px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">MATA KULIAH UT • EMBS4207</span>
+        <h1>Perilaku Organisasi</h1>
+      </div>
+      <div id="liveScoreBadge" class="badge hidden">Skor: 0 / 0</div>
+    </header>
+
+    <!-- SCREEN 1: SETUP -->
+    <section id="startScreen">
+      <p style="color: var(--muted); line-height: 1.6;">
+        Latihan soal interaktif berbasis kisi-kisi <strong>EMBS4207 (133 Soal)</strong>. Pilih jumlah soal dan mode latihan sebelum memulai.
+      </p>
+
+      <div class="setup-grid">
+        <div class="setup-box">
+          <label for="questionCount">Jumlah Soal</label>
+          <select id="questionCount">
+            <option value="10">10 Soal (Latihan Cepat)</option>
+            <option value="25" selected>25 Soal (Standar)</option>
+            <option value="45">45 Soal (Simulasi UAS)</option>
+            <option value="90">90 Soal (Latihan Intensif)</option>
+            <option value="133">Semua 133 Soal</option>
+          </select>
+        </div>
+
+        <div class="setup-box">
+          <label for="orderMode">Urutan Soal</label>
+          <select id="orderMode">
+            <option value="random" selected>Acak (Random)</option>
+            <option value="sequential">Berurutan (No. 1 - 133)</option>
+          </select>
+        </div>
+
+        <div class="setup-box">
+          <label>Opsi Tambahan</label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="shuffleOptions" checked />
+            <span>Acak posisi pilihan A/B/C/D</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn" onclick="startQuiz()">Mulai Kuis Sekarang</button>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-meta">
+        <span id="questionCounter">Soal 1 dari 25</span>
+        <span id="originalNumTag">Asli #1</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback-banner" id="feedbackBanner"></div>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-secondary" onclick="finishQuiz()">Selesai & Lihat Nilai</button>
+          <button class="btn" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <div class="palette-toggle">
+        <div style="font-size: 0.85rem; color: var(--muted); font-weight: 600;">Navigasi Nomor Soal:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT -->
+    <section id="resultScreen" class="hidden">
+      <div class="score-card">
+        <div style="color: var(--muted); font-weight: 600;">HASIL LATIHAN KAMU</div>
+        <div class="score-big" id="finalPercentage">0%</div>
+        <div id="gradeMessage" style="font-size: 1.05rem; font-weight: 600;"></div>
+        <div class="stats-row">
+          <span class="stat-pill" style="background: var(--success-bg); color: #34d399;" id="statCorrect">Benar: 0</span>
+          <span class="stat-pill" style="background: var(--danger-bg); color: #f87171;" id="statWrong">Salah: 0</span>
+          <span class="stat-pill" style="background: var(--card-2); color: var(--muted);" id="statUnanswered">Kosong: 0</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <h3>Pembahasan Jawaban Salah / Kosong</h3>
+        <button class="btn" onclick="resetToStart()">Ulangi Kuis</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "q": "Keterlibatan manusia dalam suatu organisasi menjadi keharusan, tidak dapat dikatakan sebuah organisasi jika hanya ada bantuan mesin ataupun robot saja. Sebuah organisasi baru akan diakui jika ada manusia minimal ... orang.", "opts": ["2", "3", "4", "5"], "ans": 0}, {"id": 2, "q": "Maksud dari organisasi memiliki karakteristik berpola kerja yang terstruktur adalah...", "opts": ["Organisasi sebagai rekayasa sosial hasil karya manusia yang bersifat tidak kasat mata dan abstrak", "Organisasi harus beranggotakan minimal dua orang", "Organisasi beranggotakan orang yang mempunyai pola kerja yang terstruktur", "Organisasi merupakan sekelompok orang yang memiliki identitas diri"], "ans": 2}, {"id": 3, "q": "Organisasi memiliki karakteristik utama yaitu sebagai entitas sosial, maksudnya adalah...", "opts": ["Organisasi sebagai rekayasa sosial hasil karya manusia yang bersifat tidak kasat mata dan abstrak", "Organisasi harus beranggotakan minimal dua orang", "Organisasi beranggotakan orang yang mempunyai pola kerja yang terstruktur", "Organisasi merupakan sekelompok orang yang memiliki identitas diri"], "ans": 0}, {"id": 4, "q": "Salah satu implementasi proses output dalam penciptaan nilai tambah adalah...", "opts": ["Pemilihan secara selektif bahan baku", "Pelibatan konsumen dalam memberikan informasi", "Penggunaan teknologi yang digunakan baik mesin maupun SDM", "Pembentukan produk dan jasa"], "ans": 3}, {"id": 5, "q": "Salah satu cara keberhasilan tahap proses transformasi dalam penciptaan nilai tambah pada suatu organisasi adalah dengan...", "opts": ["Pemilihan secara selektif bahan baku", "Pelibatan konsumen dalam memberikan informasi", "Penggunaan teknologi yang digunakan baik mesin maupun SDM", "Pembentukan produk dan jasa"], "ans": 2}, {"id": 6, "q": "Membangun sebuah usaha diperlukan output yang menarik yang berasal dari input yang efisien. Untuk membuat sebuah input, yang Anda butuhkan adalah...", "opts": ["Bahan baku dan sumber daya manusia", "Bahan baku, sumber daya manusia, serta uang dan modal", "Bahan baku, sumber daya manusia, uang dan modal, serta informasi dan pengetahuan", "Bahan baku, sumber daya manusia, uang dan modal, informasi dan pengetahuan, serta pelanggan"], "ans": 3}, {"id": 7, "q": "Dimensi kontekstual dalam lingkungan organisasi berkaitan dengan...", "opts": ["Pembagian kerja", "Penempatan karyawan pada berbagai fungsi organisasi dan berbagai departemen dalam organisasi", "Elemen di luar organisasi yang berpengaruh terhadap keberadaan organisasi", "Tujuan dan gaya kompetitif sebuah organisasi"], "ans": 2}, {"id": 8, "q": "Dimensi struktural yang menunjukkan jumlah aktivitas atau subsistem yang ada di dalam organisasi disebut...", "opts": ["Kompleksitas organisasi", "Standardisasi kerja", "Hierarki organisasi", "Formalisasi organisasi"], "ans": 0}, {"id": 9, "q": "Karyawan dapat dikelompokkan ke dalam berbagai rasio, misalnya rasio karyawan administratif, rasio karyawan yang bekerja untuk pekerjaan klerikal, rasio untuk staf profesional, dan rasio tenaga kerja langsung maupun tidak langsung. Rasio ini dapat disebut sebagai rasio...", "opts": ["Personel", "Profesionalisme", "Sentralisasi", "Spesialisasi"], "ans": 0}, {"id": 10, "q": "Pimpinan harus mendeskripsikan, mengenali, mendiagnosis, dan menjelaskan kejadian-kejadian yang terjadi dalam sebuah organisasi merupakan tujuan mempelajari perilaku keorganisasian khususnya dalam...", "opts": ["Level individu", "Level kelompok", "Perilaku manusia", "Eksternal organisasi"], "ans": 2}, {"id": 11, "q": "Suatu kegiatan berupa pengarahan, pengawasan, dan mengubah perilaku karyawan dalam suatu organisasi adalah proses untuk...", "opts": ["Mengidentifikasi masalah", "Mengetahui pola aktivitas", "Mengambil keputusan-keputusan penting", "Mengendalikan perilaku karyawan"], "ans": 3}, {"id": 12, "q": "Uang tidak dapat dijadikan alat pemicu secara terus-menerus untuk meningkatkan kinerja karyawan. Hal ini sejalan dengan pengertian tentang kemampuan menjelaskan dan memprediksi perilaku manusia yang seharusnya dikuasai oleh para manajer untuk dapat mampu...", "opts": ["Memprediksi masa depan", "Melihat masa lalu", "Mengatur pekerjaan hari ini", "Mengungkit kesalahan karyawan"], "ans": 0}, {"id": 13, "q": "Sigmund Freud membagi kepribadian manusia ke dalam beberapa bagian, salah satunya adalah Id. Yang dimaksud dengan Id adalah bagian dari sifat manusia berdasarkan...", "opts": ["Perbedaan", "Insting", "Pengendalian diri", "Nilai moral dari lingkungan"], "ans": 1}, {"id": 14, "q": "Fungsi mental yang memungkinkan seseorang untuk menerima dan memberi alasan, membuat keputusan, menyimpan memori, dan memecahkan berbagai persoalan merupakan salah satu dari tiga bagian kepribadian menurut Sigmund Freud, yang termasuk ke dalam definisi...", "opts": ["It", "Id", "Ego", "Superego"], "ans": 2}, {"id": 15, "q": "Kemampuan seseorang untuk mengimitasi atau meniru pikiran dan tindakan orang lain, serta kecenderungan seseorang untuk mengikuti aturan-aturan yang berlaku di lingkungan masyarakat dan berupaya untuk tidak melanggarnya merupakan definisi menurut Sigmund Freud adalah...", "opts": ["It", "Id", "Ego", "Superego"], "ans": 3}, {"id": 16, "q": "Ada beberapa jenis dimensi kepribadian, salah satunya adalah Locus of Control. Yang dimaksud dengan Locus of Control adalah orang yang memiliki...", "opts": ["Keyakinan dapat mengendalikan nasib dan jalan hidupnya", "Kebanggaan diri yang tinggi dan merasa memiliki kapabilitas yang berguna untuk dirinya dan orang lain", "Cara apa pun untuk mendatangkan hasil", "Kemampuan menyesuaikan diri dalam lingkungan"], "ans": 0}, {"id": 17, "q": "Salah satu karakteristik kepribadian tipe B adalah...", "opts": ["Tidak bisa berdiam diri meski saat istirahat sekalipun", "Selalu merasa tidak sabar untuk menyelesaikan sesuatu", "Dapat bersantai tanpa merasa bersalah", "Selalu terobsesi dengan angka"], "ans": 2}, {"id": 18, "q": "Ada berbagai jenis dimensi kepribadian, salah satunya adalah self esteem. Self esteem adalah orang yang memiliki...", "opts": ["Keyakinan dapat mengendalikan nasib dan jalan hidupnya", "Kebanggaan diri yang tinggi dan merasa memiliki kapabilitas yang berguna untuk dirinya dan orang lain", "Cara apa pun untuk mendatangkan hasil", "Kemampuan menyesuaikan diri dalam lingkungan"], "ans": 1}, {"id": 19, "q": "Robin Williams Jr. menjelaskan bahwa suatu nilai bukan hanya berfungsi sebagai kriteria atau standar untuk melakukan tindakan, tetapi juga berfungsi sebagai kriteria atau standar untuk melakukan...", "opts": ["Penilaian terhadap sesuatu yang koefisien dan terstruktur", "Penilaian, menentukan pilihan, bersikap, berargumentasi, maupun menilai performance", "Penilaian dalam penindasan sikap dan berargumentasi", "Penilaian, pengoreksian, penganalisisan, serta pengkajian suatu masalah"], "ans": 1}, {"id": 20, "q": "Konsep nilai individu pada perilaku organisasi menurut Robin William Jr. yaitu suatu nilai yang berkaitan dengan...", "opts": ["Kriteria standar dalam melakukan tindakan", "Keyakinan yang dipilih sebagai dasar dalam melakukan kegiatan", "Kebaikan dalam bentuk komitmen", "Keyakinan standar dalam menentukan tujuan akhir dalam kegiatan"], "ans": 1}, {"id": 21, "q": "Sebuah nilai dapat dibedakan menjadi dua kategori, yaitu terminal values dan instrumental values. Dari kategori tersebut, yang menjadi instrumental values atau nilai alat adalah...", "opts": ["Dunia yang damai, kesetaraan, dan kebebasan", "Kesetaraan, kebebasan, dan kebahagiaan", "Kebebasan, kebahagiaan, dan keselarasan hidup", "Ambisi, berpikiran terbuka, dan memaafkan"], "ans": 3}, {"id": 22, "q": "Karakteristik tipe nilai sosial dalam nilai individu di suatu organisasi menekankan pada...", "opts": ["Mencari kebenaran melalui pendekatan kritis dan rasional", "Pentingnya nilai guna dan kepraktisan", "Kepentingan masyarakat", "Kekuasaan yang dapat memengaruhi orang banyak"], "ans": 2}, {"id": 23, "q": "Pemberian penghargaan yang tinggi kepada karyawan oleh manajer akan membuat semangat kerja karyawan semakin meningkat. Penghargaan menjadi nilai yang sangat penting dan termasuk pada nilai...", "opts": ["Sosial", "Estetika", "Politik", "Religi"], "ans": 2}, {"id": 24, "q": "Karakteristik tipe nilai ekonomi dalam nilai individu di suatu organisasi menekankan pada...", "opts": ["Mencari kebenaran melalui pendekatan kritis dan rasional", "Pentingnya nilai guna dan kepraktisan", "Kepentingan masyarakat", "Kekuasaan yang dapat memengaruhi orang banyak"], "ans": 1}, {"id": 25, "q": "Informasi yang dimiliki seseorang tentang objek yang disikapi merupakan komponen pembentuk sikap...", "opts": ["Cognitive component", "Affective component", "Behavioral component", "Cooperative component"], "ans": 0}, {"id": 26, "q": "Komponen pembentuk sikap yang melibatkan aspek penilaian dan emosi, serta sering kali diekspresikan dalam bentuk suka atau tidak suka terhadap sebuah objek disebut...", "opts": ["Cognitive component", "Behavioral component", "Tendency component", "Affective component"], "ans": 3}, {"id": 27, "q": "Rokeach dan William Jr. mengungkapkan bahwa sebuah nilai dapat disebut sebagai personal/individual value jika berkaitan dengan...", "opts": ["Disiplin diri, pengendalian diri, kesalehan, dan kebaikan hati seseorang", "Rasa percaya diri, keangkuhan, prioritas, dan sosialitas", "Disiplin diri, nilai kerja, dan sikap kerja", "Sikap kerja, rasa percaya diri, dan nilai kerja"], "ans": 0}, {"id": 28, "q": "Tahap terakhir dalam proses persepsi dengan melakukan tindakan langsung setelah menerima informasi disebut...", "opts": ["Sensory filter", "Attention filter", "Sensasi", "Organisasi persepsi"], "ans": 3}, {"id": 29, "q": "Dalam lingkungan yang serba terbuka, manusia bisa berinteraksi kapan saja, dengan siapa saja, dikehendaki atau tidak. Hal ini merupakan definisi sebuah proses persepsi...", "opts": ["Sensasi", "Atensi", "Sensory filters", "Attention filters"], "ans": 1}, {"id": 30, "q": "Stimuli yang disaring dengan alat indra sehingga mendatangkan sensasi merupakan tahap awal dalam proses persepsi, disebut dengan...", "opts": ["Sensory filter", "Attention filter", "Sensasi", "Organisasi persepsi"], "ans": 0}, {"id": 31, "q": "Budaya organisasi dapat memengaruhi persepsi seseorang dalam suatu organisasi yaitu dengan...", "opts": ["Menilai anggota organisasi secara subjektif", "Memperhatikan terhadap objek atau target persepsi", "Meyakinkan budaya organisasi yang dipahami bersama oleh anggota organisasi dalam bertindak", "Melihat anggota organisasi dalam berkomunikasi"], "ans": 2}, {"id": 32, "q": "Faktor yang memengaruhi persepsi yaitu tampilan, cara berkomunikasi, dan status. Status yang dimiliki seseorang dapat digunakan untuk memengaruhi persepsi, terutama terkait dengan...", "opts": ["Cara seseorang berkomunikasi", "Perilaku seseorang", "Tingkat kepercayaan diri seseorang", "Tingkat harga diri seseorang"], "ans": 3}, {"id": 33, "q": "Cara yang dapat digunakan untuk memengaruhi persepsi seseorang dalam organisasi adalah...", "opts": ["Menilai anggota organisasi secara subjektif", "Memperhatikan terhadap objek atau target persepsi", "Meyakinkan budaya organisasi yang dipahami bersama oleh anggota organisasi dalam bertindak", "Melihat anggota organisasi dalam berkomunikasi"], "ans": 1}, {"id": 34, "q": "Kita kadang dihadapkan pada suatu kejadian yang membuat kita merasa malu, bahkan kita juga merasa hal tersebut akan mengancam diri kita. Ini merupakan salah satu kesalahan dalam persepsi...", "opts": ["Stereotype", "Halo effect", "Perceptual defence", "Projection"], "ans": 2}, {"id": 35, "q": "Stereotype merupakan kesalahan persepsi seseorang yang didasarkan pada...", "opts": ["Jenis kelamin", "Nilai seseorang", "Kesan pertama kali bertemu", "Stimuli yang membuat diri malu"], "ans": 0}, {"id": 36, "q": "Perceptual defence merupakan kesalahan dalam persepsi yang didasarkan pada...", "opts": ["Jenis kelamin", "Nilai seseorang", "Kesan pertama kali bertemu", "Stimuli yang membuat diri malu"], "ans": 3}, {"id": 37, "q": "Penyebab stres dapat dikelompokkan menjadi empat penyebab, yaitu level individu, kelompok, organisasi, dan faktor di luar organisasi. Pada level individu, salah satu penyebab stres dapat diakibatkan oleh...", "opts": ["Pekerjaan yang monoton dan tidak variatif", "Ketidakpedulian terhadap lingkungan", "Tidak mendapatkan dukungan", "Tidak mendapatkan arahan"], "ans": 0}, {"id": 38, "q": "Stressor yang berasal dari semua faktor lingkungan yang terkait langsung dengan pekerjaan seseorang merupakan level...", "opts": ["Individual", "Eksternal", "Lingkungan kerja", "Organisasi"], "ans": 3}, {"id": 39, "q": "Menurut Ivancevich dan Matteson, stres merupakan respons adaptif, yaitu respons yang ditimbulkan...", "opts": ["Dari kejadian eksternal yang memberikan tekanan secara psikologis dan fisik", "Dari pola emosi dan reaksi fisik dari dalam maupun dari luar organisasi", "Karena interaksi antara individu dan pekerjaannya", "Dalam situasi eksternal yang berakibat pada penyimpangan perilaku pelaku organisasi"], "ans": 0}, {"id": 40, "q": "Lingkungan kerja yang menyenangkan atau tidak menyenangkan bagi karyawan merupakan kualitas...", "opts": ["Berpikir mandiri", "Kehidupan kerja", "Kehidupan mandiri", "Maksimal kerja"], "ans": 1}, {"id": 41, "q": "Seorang manajer harus mampu membuat suasana kerja di kantor menjadi nyaman, sehingga tercipta lingkungan kerja dan suasana kerja yang baik dan nyaman. Hal ini merupakan salah satu tindakan untuk mengurangi organizational stressor, yaitu...", "opts": ["Membangun budaya dan iklim kerja yang kondusif", "Membangun quality of work life (QWL)", "Mengurangi konflik dan memperjelas peran karyawan dalam organisasi", "Membuat perencanaan karier dan memberi konseling"], "ans": 0}, {"id": 42, "q": "Cara menanggulangi stres dalam membangun quality of work life (QWL) yaitu...", "opts": ["Menyiapkan budaya dan iklim kerja yang kondusif", "Menyusun jenjang karier karyawan", "Mengurangi tingkat konflik", "Menciptakan lingkungan kerja yang menyenangkan"], "ans": 3}, {"id": 43, "q": "James V. McConnell (1986) menyatakan bahwa karakteristik motivasi adalah suatu...", "opts": ["Keadaan diri yang dilandasi faktor kondisi internal", "Proses psikologis yang menyebabkan seseorang untuk bertindak atau bergerak", "Penggabungan dari aspek biologis, sosial, dan intrapsychic", "Bagian dari faktor puas dan tidak puas"], "ans": 1}, {"id": 44, "q": "Motivasi melibatkan aspek biologis, sosial, dan intrapsychic merupakan pengertian motivasi menurut...", "opts": ["McConnell", "Stephen F. Robbins", "David Cherrington", "Jennifer M. George dan Gareth Jones"], "ans": 3}, {"id": 45, "q": "Mengapa teori kebutuhan (need theory) sering disebut sebagai teori motivasi yang bersifat statis, karena...", "opts": ["Melibatkan aspek biologis, sosial, dan intrapsychic", "Proses psikologis yang menyebabkan tergeraknya motivasi", "Hanya mendasarkan diri pada satu atau beberapa faktor kondisi internal pada saat ini", "Faktor puas dan tidak puas"], "ans": 2}, {"id": 46, "q": "Indra sangat peduli dengan statusnya yang akan diterima atau tidak oleh lingkungan yang akan ia kunjungi sehingga Indra mencari tahu tentang sifat, perilaku, ataupun kebiasaan yang dilakukan oleh orang-orang yang berada di lingkungan tersebut. Indra menganut teori kebutuhan menurut Maslow terkait dengan kebutuhan...", "opts": ["Fisiologis", "Rasa aman", "Sosial", "Penghargaan"], "ans": 2}, {"id": 47, "q": "Perlindungan, bebas dari rasa takut atau cemas, dan memperoleh kepastian hukum merupakan teori kebutuhan menurut Maslow, yaitu kebutuhan...", "opts": ["Fisiologis", "Rasa aman", "Sosial", "Penghargaan"], "ans": 1}, {"id": 48, "q": "Contoh konkret dari kebutuhan sosial menurut teori kebutuhan Maslow adalah...", "opts": ["Makanan yang bergizi", "Jenjang karier yang menjanjikan", "Dicintai oleh lingkungan perumahan", "Memiliki asuransi dalam kehidupan"], "ans": 2}, {"id": 49, "q": "Tokoh yang menyatakan bahwa seseorang yang memiliki kebutuhan tertentu perilakunya berbeda dengan orang yang tidak memiliki kebutuhan adalah...", "opts": ["Abraham Maslow", "McClelland", "McConnell", "Murray"], "ans": 3}, {"id": 50, "q": "Pada teori kebutuhan menurut McClelland ada tiga teori kebutuhan, yaitu kebutuhan berprestasi, kebutuhan afiliasi, dan kebutuhan...", "opts": ["Bertanggung jawab", "Bercengkerama", "Berbagi", "Berkuasa"], "ans": 3}, {"id": 51, "q": "Menurut McClelland, ada tiga teori kebutuhan yaitu kebutuhan berprestasi, kebutuhan berafiliasi, dan kebutuhan untuk berkuasa. Kebutuhan berprestasi adalah...", "opts": ["Kebutuhan untuk mengendalikan orang lain", "Kemampuan untuk memengaruhi perilaku orang lain dan bertanggung jawab terhadap mereka", "Keinginan yang sangat kuat untuk menjalin dan menjaga hubungan dengan orang lain", "Perilaku yang mengarah kepada kesediaan seseorang untuk berkompetisi dengan standar yang cukup tinggi"], "ans": 3}, {"id": 52, "q": "Kebutuhan penerimaan karyawan terbagi menjadi dua jenis, yakni yang berpengalaman atau belum berpengalaman. Bagi tenaga kerja yang mendaftar dengan pengalaman yang sedikit, akan menerima tawaran gaji yang lebih kecil daripada karyawan dengan pengalaman yang lebih banyak. Hal ini merupakan salah satu faktor yang memengaruhi rasa...", "opts": ["Kenyamanan", "Kebersamaan", "Kreativitas", "Keadilan"], "ans": 3}, {"id": 53, "q": "Faktor-faktor rasa keadilan output yaitu berupa pengorbanan karyawan berdasarkan...", "opts": ["Pendidikan dan pengalaman", "Waktu dan kreativitas", "Imbalan yang diberikan seperti gaji, cuti, promosi jabatan", "Kemampuan, keterampilan, serta loyalitas"], "ans": 2}, {"id": 54, "q": "Asumsi dari teori equity adalah...", "opts": ["Setiap orang pasti memiliki kebutuhan dan melakukan berbagai macam cara agar keseluruhan kebutuhannya terpenuhi.", "Motivasi ditentukan oleh hasil (outcomes) yang betul-betul diharapkan dan terwujud sebagai akibat dari usaha yang dilakukan seseorang.", "Dalam pertukaran sosial, karyawan akan mempertanyakan kesetaraan hubungan kedua belah pihak apakah adil atau tidak adil.", "Tujuan yang spesifik dan sulit, jika bisa diterima dan dipahami karyawan, akan meningkatkan kinerja karyawan ketimbang tujuan yang bersifat umum dan tidak spesifik."], "ans": 2}, {"id": 55, "q": "Berikut ini yang dimaksud dengan internalisasi nilai pada pola motivasi yaitu...", "opts": ["Penghargaan yang diberikan kepada setiap karyawan karena keanggotaannya di dalam organisasi.", "Penghargaan yang diberikan kepada seseorang karyawan bukan karena dia sebagai anggota organisasi tetapi karena kinerjanya.", "Kepuasan karyawan tidak selamanya diukur dari reward yang diterima, tetapi kadang datang dari pekerjaan itu sendiri.", "Karyawan termotivasi untuk melakukan berbagai macam kegiatan bukan karena berharap memperoleh imbalan, tetapi mereka setuju dengan tujuan yang ingin dicapai perusahaan."], "ans": 3}, {"id": 56, "q": "Dita bekerja dengan baik, meskipun bekerja dalam satu tim, ia lebih menonjol daripada rekannya yang lain. Dita pun terlihat lebih menguasai materi dan sering membantu rekan lainnya di dalam tim. Sehingga pimpinannya menunjuk ia sebagai koordinator di dalam tim kerjanya dan memberikan ia fasilitas mobil untuk antar-jemput dan bisa dibawa pulang. Tak hanya itu, Dita juga menerima bonus yang lebih besar daripada rekannya yang lain. Hal ini merupakan suatu penghargaan untuk memotivasi, jenis penghargaan ini adalah penghargaan...", "opts": ["Intrinsik", "Individu", "Kelompok", "Antar kelompok"], "ans": 1}, {"id": 57, "q": "Berikut ini yang dimaksud dengan sistem penghargaan dalam pola motivasi adalah...", "opts": ["Penghargaan yang diberikan kepada setiap karyawan karena keanggotaannya di dalam organisasi.", "Penghargaan yang diberikan kepada seseorang karyawan bukan karena dia sebagai anggota organisasi tetapi karena kinerjanya.", "Kepuasan karyawan tidak selamanya diukur dari reward yang diterima, tetapi kadang datang dari pekerjaan itu sendiri.", "Karyawan yang termotivasi untuk melakukan berbagai macam kegiatan bukan karena berharap memperoleh imbalan, tetapi mereka setuju dengan tujuan yang ingin dicapai perusahaan."], "ans": 1}, {"id": 58, "q": "Sistem penilaian kinerja yang sering kali menghendaki agar terjadi keseimbangan dalam penilaian kinerja karyawan disebut...", "opts": ["Halo effect", "Contrast effect", "Zero-sum problem", "Number fetish"], "ans": 2}, {"id": 59, "q": "Memberikan keseimbangan dalam penilaian kerja antara seorang karyawan dengan karyawan lainnya disebut...", "opts": ["Halo effect", "Interrater reliability", "Zero-sum problem", "Number fetish"], "ans": 1}, {"id": 60, "q": "Sistem penilaian kinerja berdasarkan hasil evaluasi kinerja seorang karyawan yang dipengaruhi oleh hasil kinerja orang yang telah dinilai sebelumnya disebut...", "opts": ["Halo effect", "Contrast effect", "Zero-sum problem", "Number fetish"], "ans": 1}, {"id": 61, "q": "Metode penilaian kinerja yang berdasarkan klasifikasi (classification ranking) adalah metode yang menilai karyawan dengan...", "opts": ["Ranking paling tinggi sampai yang paling rendah", "Kinerja yang diukur dengan skala", "Mendeskripsikan penilaian berdasarkan angka", "Mengelompokkan karyawan ke dalam salah satu kategori tertentu"], "ans": 3}, {"id": 62, "q": "Di sebuah pabrik terbagi menjadi empat tim produksi. Tim A menghasilkan 30 produk, tim B menghasilkan 40 produk, tim C menghasilkan 35 produk, dan tim D menghasilkan 41 produk. Rentang waktu yang digunakan adalah selama 30 menit. Pimpinan menilai bahwa tim D bekerja lebih unggul daripada tim yang lainnya. Hal ini berkaitan dengan prinsip penilaian berdasarkan...", "opts": ["Ranking", "Klasifikasi", "Skala", "Rating"], "ans": 0}, {"id": 63, "q": "Penilaian yang dapat mengukur kuantitas pekerjaan, kemandirian dalam bekerja, inisiatif, kreativitas, atau keseluruhan kinerja dapat dinilai menggunakan penilaian...", "opts": ["Ranking", "Skala", "Klasifikasi", "Rating"], "ans": 1}, {"id": 64, "q": "Salah satu bentuk prosedur progressive discipline, di mana jika seseorang bisa memperbaiki diri dari tindakan yang salah, ada kemungkinan dirinya akan diberhentikan sementara dari pekerjaannya agar dapat mengubah perilakunya adalah...", "opts": ["Discharge", "Suspension", "Verbal warning", "Verbal reprimand"], "ans": 1}, {"id": 65, "q": "Salah satu bentuk prosedur progressive discipline yang memberikan peringatan awal secara verbal. Peringatan langsung disampaikan atasan jika karyawan melakukan tindakan yang tidak dapat diterima disebut...", "opts": ["Discharge", "Suspension", "Verbal warning", "Verbal reprimand"], "ans": 2}, {"id": 66, "q": "Bila ada kesalahan kerja maka dilakukan reka ulang runtutan masalah untuk menemukan titik kesalahannya, dan karyawan pun diberikan tindakan disiplin. Hal ini merupakan salah satu prosedur progressive discipline...", "opts": ["Verbal warning", "Verbal reprimand", "Written reprimand", "Suspension"], "ans": 2}, {"id": 67, "q": "Pernyataan di bawah ini adalah contoh dari sistem penghargaan stock option, yaitu...", "opts": ["Karyawan memiliki saham koperasi yang didirikan oleh perusahaan tersebut.", "Karyawan membeli saham perusahaan dengan harga lebih rendah", "Karyawan diberikan insentif berdasarkan kinerja individu berupa merit pay, piece rate, dan komisi.", "Karyawan diberikan insentif berdasarkan kinerja individu berupa nonmoneter."], "ans": 1}, {"id": 68, "q": "Seseorang yang diberikan penghargaan dengan diberikan kesempatan untuk membeli beberapa persen saham perusahaan, dengan harga yang lebih rendah dibandingkan dengan harga pasar merupakan penghargaan...", "opts": ["Employee ownership", "Financial incentive", "Benefit", "Stock option"], "ans": 3}, {"id": 69, "q": "Perusahaan A berminat untuk menjual bagian saham perusahaan kepada siapa saja yang ingin membelinya. Kemudian perusahaan berubah pikiran untuk menjual saham tersebut kepada karyawan dengan harga yang lebih murah daripada harga pasar. Jika saham dijual secara bebas, perusahaan khawatir akan memengaruhi kebijakan-kebijakan maupun visi misi perusahaan yang ingin dicapai. Pernyataan tersebut merupakan gambaran dari sistem penghargaan yang disebut dengan...", "opts": ["Employee ownership", "Financial incentive", "Benefit", "Stock option"], "ans": 3}, {"id": 70, "q": "Suatu kelompok yang sengaja dibentuk secara formal, bertujuan untuk mengerjakan tugas tertentu, di mana anggotanya terdiri dari orang-orang yang berasal dari departemen yang berbeda, disebut kelompok...", "opts": ["Tugas", "Komando", "Kepentingan", "Pertemanan"], "ans": 0}, {"id": 71, "q": "Kelompok yang dibentuk mengikuti alur hierarki organisasi disebut kelompok...", "opts": ["Komando", "Tugas", "Kepentingan", "Pertemanan"], "ans": 0}, {"id": 72, "q": "Di antara jenis kelompok di bawah ini yang merupakan jenis kelompok informal adalah...", "opts": ["Task group", "Command group", "Friendship group", "Satgas (Satuan Tugas)"], "ans": 2}, {"id": 73, "q": "Alasan seseorang bergabung dengan kelompok hanya untuk sekadar berafiliasi adalah karena...", "opts": ["Membutuhkan bantuan oleh orang lain dalam kelompok tersebut", "Memiliki kesamaan bukan hanya fisik namun juga rasa persaudaraan", "Merasa dirinya terancam untuk memperoleh dukungan emosional", "Merasakan dan meningkatkan status sosialnya"], "ans": 1}, {"id": 74, "q": "Seseorang yang bergabung dengan suatu kelompok, dengan tujuan untuk menunjukkan identitas dirinya tidak sama dengan kebanyakan orang, merupakan salah satu alasan seseorang bergabung dengan kelompok untuk...", "opts": ["Mempermudah mencapai tujuan", "Sekadar berafiliasi", "Memperoleh status sosial", "Memperoleh dukungan emosional"], "ans": 2}, {"id": 75, "q": "Alasan seseorang bergabung dengan kelompok hanya untuk mempermudah mencapai tujuan adalah karena...", "opts": ["Membutuhkan bantuan orang lain dalam kelompok tersebut", "Memiliki kesamaan bukan hanya fisik namun juga rasa persaudaraan", "Merasa dirinya terancam untuk memperoleh dukungan emosional", "Merasakan dan meningkatkan status sosialnya"], "ans": 0}, {"id": 76, "q": "Tahap di mana tidak ada lagi perselisihan pada proses pembentukan norma kesepahaman disebut...", "opts": ["Norming", "Forming", "Storming", "Performing"], "ans": 0}, {"id": 77, "q": "Tokoh penggagas model perkembangan lima tahap (The Five-Stage Model) adalah...", "opts": ["Connie J.G. Gersick", "Douglas McGregor", "Bruce W. Tuckman", "Robbins"], "ans": 2}, {"id": 78, "q": "Salah satu model perkembangan kelompok adalah The Five-Stage Model yang memiliki tahapan yakni forming, ...., norming, performing, dan adjourning.", "opts": ["Storming", "Stoarming", "Streming", "Stereoming"], "ans": 0}, {"id": 79, "q": "Peran harmonizer dalam maintenance role pada kegiatan anggota kelompok adalah...", "opts": ["Berusaha merekonsiliasi ketidaksepakatan, mengurangi ketegangan, dan mendorong anggota kelompok menyampaikan perbedaan", "Membantu saluran komunikasi tetap terbuka, memfasilitasi partisipasi pihak lain, dan menyarankan prosedur yang memungkinkan bisa saling berbagi", "Menanyakan apakah kelompok sudah dekat dengan keputusan, mencoba memaparkan hasil untuk menguji apakah bisa dibuat simpulan", "Jika idenya mendatangkan konflik maka ditawarkan kompromi untuk menjaga status, mengakui kesalahan, dan memodifikasi kepentingan sebuah kelompok"], "ans": 0}, {"id": 80, "q": "Kegiatan kelompok yang berusaha merekonsiliasi ketidaksepakatan, mengurangi ketegangan, dan mendorong anggota kelompok menyampaikan perbedaan disebut peran...", "opts": ["Harmonizer dalam maintenance role", "Consensus tester dalam maintenance role", "Encourager dalam maintenance role", "Gatekeeper dalam maintenance role"], "ans": 0}, {"id": 81, "q": "Orang yang membantu agar saluran komunikasi tetap terbuka, memfasilitasi partisipasi pihak lain, dan menyarankan prosedur yang memungkinkan bisa saling berbagi, peran ini dalam maintenance role merupakan tugas seorang...", "opts": ["Gatekeeper", "Consensus tester", "Encourager", "Compromiser"], "ans": 0}, {"id": 82, "q": "Salah satu manfaat dibentuknya tim kerja dalam suatu organisasi untuk meningkatkan kompetisi secara global yaitu...", "opts": ["Perusahaan dapat memasuki pasar dunia dengan melakukan riset pasar terlebih dahulu", "Komposisi anggota tim sehingga akan bermunculan ide-ide baru serta alternatif dalam memecahkan masalah", "Anggota tim memberikan kontribusi dalam memberikan masukan dan saling belajar dari anggota lain", "Menjalankan bisnis di skala global dan memiliki peningkatan kualitas, peningkatan produktivitas"], "ans": 3}, {"id": 83, "q": "Pernyataan di bawah ini yang bukan manfaat dari sebuah tim dalam suatu organisasi adalah...", "opts": ["Meningkatkan kualitas dalam pengambilan keputusan", "Meningkatkan perputaran karyawan dan tingkat absensi", "Meningkatkan kompetisi global", "Meningkatkan kreativitas dan inovasi"], "ans": 1}, {"id": 84, "q": "Sebelum membuka usaha di sebuah negara, maka diperlukan adanya riset pasar untuk mengetahui apakah produk yang akan dijual dibutuhkan oleh masyarakat setempat atau tidak. Hal ini merupakan salah satu cara untuk meningkatkan kompetisi secara...", "opts": ["Komunikasi", "Kualitas", "Global", "Keputusan"], "ans": 2}, {"id": 85, "q": "Model komunikasi berbasis persepsi yang dilakukan oleh dua orang, pengirim pesan dan penerima pesan melalui media, dinamakan model...", "opts": ["Conduit model", "Interpersonal communication", "Perceptual model of communication", "Organizational communication"], "ans": 2}, {"id": 86, "q": "Seseorang yang berkomunikasi melalui simbol, baik dalam bentuk kata, angka, huruf, gambar, ekspresi, maupun bahasa tubuh, merupakan salah satu unsur penting dalam proses komunikasi, terutama pada...", "opts": ["Menyusun ide atau pikiran dalam bentuk simbol", "Menerjemahkan simbol dalam bentuk simbol", "Pengiriman pesan simbol", "Umpan balik pesan simbol"], "ans": 0}, {"id": 87, "q": "Proses komunikasi yang dilakukan oleh dua orang, yaitu pengirim dan penerima pesan atau informasi melalui sebuah media komunikasi, merupakan model komunikasi berbasis...", "opts": ["Persepsi", "Komunikasi", "Afiliasi", "Negosiasi"], "ans": 0}, {"id": 88, "q": "Pernyataan di bawah ini yang merupakan salah satu hambatan dalam decode pada suatu proses komunikasi adalah...", "opts": ["Tingkat intelegensi yang tidak sama", "Ide tidak bisa dituangkan ke dalam bentuk simbol", "Tidak bisa menerjemahkan pesan ke dalam bentuk simbol sebelum merespons pesan", "Belum memiliki pengalaman dalam menyampaikan pesan"], "ans": 2}, {"id": 89, "q": "Upaya penerima pesan untuk menerjemahkan pesan ke dalam simbol sebelum merespons pesan merupakan salah satu hambatan komunikasi dalam...", "opts": ["Encode", "Decode", "Media", "Umpan balik"], "ans": 1}, {"id": 90, "q": "Berikut ini merupakan hambatan dalam penerimaan pesan pada suatu proses komunikasi adalah...", "opts": ["Ide tidak dapat dituangkan ke dalam bentuk simbol", "Tingkat intelegensi yang tidak sama", "Tidak bisa menerjemahkan pesan ke dalam bentuk simbol sebelum merespons pesan", "Belum memiliki pengalaman dalam menyampaikan pesan"], "ans": 1}, {"id": 91, "q": "Pengertian dari perilaku konflik adalah perilaku yang...", "opts": ["Memotivasi untuk mendahulukan kepentingan orang lain daripada diri sendiri", "Mementingkan kepentingan orang lain dan saling membantu, namun memiliki tujuan yaitu dampak bagi orang yang membantu", "Mengalahkan orang lain atau pihak lain demi mencapai tujuan", "Menganggap orang lain menghalangi dirinya untuk mencapai tujuan yang dikehendaki"], "ans": 3}, {"id": 92, "q": "Pengertian perilaku altruisme adalah perilaku yang...", "opts": ["Memotivasi untuk mendahulukan kepentingan orang lain daripada diri sendiri", "Mementingkan kepentingan orang lain dan saling membantu, namun memiliki tujuan yaitu dampak bagi orang yang membantu", "Mengalahkan orang lain atau pihak lain demi mencapai tujuan", "Menganggap orang lain menghalangi dirinya untuk mencapai tujuan yang dikehendaki"], "ans": 0}, {"id": 93, "q": "Ketika Anda membantu seseorang, padahal bantuan yang Anda berikan kepada orang tersebut merupakan bantuan kepada diri Anda sendiri disebut...", "opts": ["Altruism", "Kooperatif", "Kompetitif", "Konflik"], "ans": 1}, {"id": 94, "q": "Di bawah ini merupakan ciri dari konflik kepribadian yaitu...", "opts": ["Individu memiliki kekhasan yang tidak mudah berubah sehingga akan timbul ketidakharmonisan", "Pikiran kelompok menganggap kelompoknya paling hebat karena menganggap kelompok lain kurang bermakna", "Anggota kelompok biasanya membesar-besarkan perbedaan dengan kelompok lain meski kenyataannya belum tentu demikian", "Kedua belah pihak yang berinteraksi memiliki perbedaan budaya"], "ans": 0}, {"id": 95, "q": "Hubungan antar manusia dalam organisasi dapat menimbulkan konflik perbedaan budaya yang menjadi penghambat dalam berinteraksi. Hal ini merupakan konflik...", "opts": ["Lintas budaya", "Kepribadian", "Individu", "Contact hypothesis"], "ans": 0}, {"id": 96, "q": "Di bawah ini merupakan ciri dari konflik lintas budaya yaitu...", "opts": ["Individu memiliki kekhasan yang tidak mudah berubah sehingga akan timbul ketidakharmonisan", "Pikiran kelompok menganggap kelompoknya paling hebat karena menganggap kelompok lain kurang bermakna", "Anggota kelompok biasanya membesar-besarkan perbedaan dengan kelompok lain meski kenyataannya belum tentu demikian", "Kedua belah pihak yang berinteraksi memiliki perbedaan budaya"], "ans": 3}, {"id": 97, "q": "Pengertian kepemimpinan menurut J. Steven Ott yaitu...", "opts": ["Sebuah tindakan atau perilaku yang dilakukan seorang pemimpin dalam mengarahkan dan mengoordinasikan kerja kelompok.", "Sebuah bentuk perilaku yang menyebabkan seseorang bisa memengaruhi orang lain.", "Proses hubungan antarpribadi yang di dalamnya seseorang memengaruhi sikap, kepercayaan, dan khususnya perilaku orang lain.", "Kemampuan untuk memutuskan apa yang harus dikerjakan dan meminta orang lain agar mau mengerjakan hal tersebut."], "ans": 2}, {"id": 98, "q": "Menurut Locke et al., kepemimpinan adalah kemampuan untuk memutuskan apa yang harus dikerjakan dan meminta orang lain agar mau mengerjakan hal tersebut. Hal ini merupakan kepemimpinan sebagai bentuk...", "opts": ["Persuasi", "Kekuasaan", "Tindakan", "Perilaku"], "ans": 1}, {"id": 99, "q": "Kemampuan seseorang dalam memengaruhi orang lain menjadi keuntungan bagi seorang pemimpin. Dengan begitu akan mempermudah pola komunikasi dan budaya kerja bagi timnya. Hal ini sesuai dengan teori yang dipaparkan oleh...", "opts": ["Katz and Kahn", "Locke et al.", "Zaleznik", "Kotter"], "ans": 0}, {"id": 100, "q": "Menurut pandangan Zaleznik pengertian manajer adalah...", "opts": ["Manajemen menyangkut upaya mengatasi kerumitan (complexity).", "Manajer cenderung mengambil sikap impersonal, pasif terhadap tujuan.", "Mengelola administrasi, berfokus pada sistem dan berorientasi jangka pendek.", "Berorientasi pada hasil akhir dan melakukan hal-hal yang benar."], "ans": 1}, {"id": 101, "q": "Menurut pandangan Kotter, ada perbedaan antara kepemimpinan dengan manajemen yaitu...", "opts": ["Manajemen adalah upaya untuk mengatasi kerumitan (complexity), sedangkan kepemimpinan untuk mengatasi perubahan.", "Manajemen adalah upaya untuk mengatasi perubahan, sedangkan kepemimpinan untuk mengatasi kerumitan (complexity).", "Manajemen dan kepemimpinan tidak memiliki perbedaan.", "Manajemen menerima status quo sedangkan kepemimpinan menerima tantangan (challenges it)."], "ans": 0}, {"id": 102, "q": "Menurut Kotter, manajemen adalah upaya untuk mengatasi kerumitan, sedangkan kepemimpinan adalah upaya mengatasi...", "opts": ["Masalah", "Kejadian", "Manajemen", "Perubahan"], "ans": 3}, {"id": 103, "q": "Berikut ini merupakan konsep dari Path Goal Theory adalah...", "opts": ["Pemimpin mempunyai sifat-sifat bawaan sejak lahir yang memungkinkan orang tersebut mampu memimpin orang lain.", "Pemimpin tidak mampu menciptakan tantangan-tantangan yang menarik bawahan.", "Pemimpin harus memiliki kecocokan antara gaya kepemimpinan dengan situasi yang menguntungkan.", "Pemimpin dapat memengaruhi persepsi tujuan dan berbagai macam jalan bawahan untuk mencapai tujuan."], "ans": 3}, {"id": 104, "q": "Pada teori kontijensi, antara gaya kepemimpinan dengan situasi yang paling menguntungkan harus ada kecocokan. Teori ini dikemukakan oleh...", "opts": ["Kotter", "Bennis", "Zaleznik", "Fred E. Fiedler"], "ans": 3}, {"id": 105, "q": "Berikut ini merupakan konsep dari teori kontijensi menurut Fred E. Fiedler yaitu...", "opts": ["Mempunyai sifat-sifat bawaan sejak lahir yang memungkinkan orang tersebut mampu memimpin orang lain.", "Memungkinkan perilaku yang memungkinkan seseorang menjadi pemimpin yang efektif.", "Memiliki kecocokan antara gaya kepemimpinan dengan situasi yang menguntungkan", "Memfasilitasi pelaksanaan tugas dengan menunjukkan kepada bawahan bahwa kinerja mereka menjadi sarana memperoleh penghargaan."], "ans": 2}, {"id": 106, "q": "Sumber kekuasaan yang dimiliki seseorang karena ahli di bidang tertentu, sehingga membuat orang lain patuh karena kepakarannya disebut sumber kekuasaan...", "opts": ["Individu", "Legitimate power", "Coercive power", "Expert power"], "ans": 3}, {"id": 107, "q": "Sumber kekuasaan yang dimiliki seseorang karena dia menempati posisi formal di dalam organisasi disebut sumber kekuasaan...", "opts": ["Individu", "Legitimate power", "Coercive power", "Expert power"], "ans": 1}, {"id": 108, "q": "Andi memiliki akses untuk menentukan penghargaan kepada orang lain. Hal ini merupakan salah satu contoh dan definisi dari...", "opts": ["Legitimate power", "Reward power", "Coercive power", "Expert power"], "ans": 1}, {"id": 109, "q": "Banyaknya pekerjaan, training dan pendidikan, jumlah level organisasi dan banyaknya lokasi kegiatan yang terpisah merupakan contoh dari taksonomi organisasi yang berbentuk...", "opts": ["Spesialisasi", "Formalisasi", "Sentralisasi", "Desentralisasi"], "ans": 0}, {"id": 110, "q": "Dua hal yang berkaitan dengan vertical differentiation dalam taksonomi organisasi, khususnya pada spesialisasi, adalah...", "opts": ["Jumlah level organisasi dan rentang kendali", "Banyaknya pekerjaan dan departementalisasi", "Training dan pendidikan", "Kebutuhan profesi dan spesialisasi pekerjaan"], "ans": 0}, {"id": 111, "q": "Semakin jauh jarak antarunit organisasi, departemen, dan orang-orang yang bekerja di dalamnya, organisasi menjadi semakin kompleks, jumlah level organisasi dan rentang kendalinya. Hal ini merupakan salah satu kejadian yang berkaitan dengan...", "opts": ["Spatial differentiation", "Vertical differentiation", "Horizontal differentiation", "Square differentiation"], "ans": 0}, {"id": 112, "q": "Struktur organisasi yang mengelompokkan aktivitas dan orang-orangnya tidak didasarkan pada kesamaan fungsi melainkan pada output yang dihasilkan organisasi disebut struktur organisasi...", "opts": ["Fungsional", "Divisional", "Hybrid", "Matriks"], "ans": 1}, {"id": 113, "q": "Pengelompokan aktivitas pada organisasi bukan didasarkan pada kesamaan fungsi melainkan berdasarkan kesamaan output yang dihasilkan organisasi. Dalam organisasi divisional hal ini sering kali disebut sebagai...", "opts": ["Product structure", "Struktur organisasi hybrid", "Struktur organisasi matriks", "Struktur organisasi fungsional"], "ans": 0}, {"id": 114, "q": "Dasar pemikiran pada suatu konsep yang melihat berdasarkan masing-masing wilayah dalam satu negara, misalnya memiliki kebutuhan, cita rasa, atau budaya berbeda, merupakan pengertian dari struktur organisasi berbasis wilayah...", "opts": ["Geografis", "Strategis", "Kompetitif", "Kooperatif"], "ans": 0}, {"id": 115, "q": "Dalam batas-batas tertentu lingkungan eksternal organisasi merupakan variabel yang susah dikendalikan pihak manajemen. Hal ini merupakan salah satu faktor yang memengaruhi desain struktur, terutama pada...", "opts": ["Lingkungan organisasi", "Teknologi yang digunakan", "Ukuran atau besaran organisasi", "Tujuan organisasi"], "ans": 0}, {"id": 116, "q": "Faktor yang tidak perlu diperhatikan jika suatu organisasi akan memilih desain struktur organisasi adalah...", "opts": ["Pengambilan keputusan yang sentralistik", "Lingkungan organisasi", "Tujuan dan strategi organisasi", "Ukuran organisasi"], "ans": 0}, {"id": 117, "q": "Ada lima faktor penting yang dapat memengaruhi desain struktur. Faktor yang merupakan pengaruh tata nilai dan budaya organisasi serta gaya kepemimpinan para top executive adalah...", "opts": ["Human processes", "Lingkungan organisasi", "Teknologi yang digunakan", "Ukuran atau besaran organisasi"], "ans": 0}, {"id": 118, "q": "Pengelompokan organisasi yang lebih berorientasi pada hasil yang dicapai disebut...", "opts": ["Power culture", "Role culture", "Achievement culture", "Support culture"], "ans": 2}, {"id": 119, "q": "Budaya organisasi di mana suatu kekuasaan mempunyai peran penting dalam mewarnai kehidupan organisasi disebut...", "opts": ["Power culture", "Role culture", "Achievement culture", "Support culture"], "ans": 0}, {"id": 120, "q": "Tipe organisasi yang menuntut individu-individu yang ada di dalam organisasi untuk sesuai dengan posisi masing-masing dan berperan dalam pencapaian tujuan organisasi disebut...", "opts": ["Achievement culture", "Support culture", "Power culture", "Role culture"], "ans": 3}, {"id": 121, "q": "Contoh konsep strong uncertainty avoidance dalam budaya nasional adalah...", "opts": ["Ketidakpastian dianggap sebagai ancaman sehingga harus diperangi", "Ketidakpastian dianggap sebagai hal yang normal dalam hidup dan harus diterima apa adanya", "Ketidaksetaraan di antara anggota masyarakat harus terjadi pada skala yang kecil", "Ketidaksetaraan di antara anggota masyarakat merupakan hal yang wajar bahkan sangat diharapkan"], "ans": 0}, {"id": 122, "q": "Reaksi yang timbul akibat situasi yang terjadi tidak menentu sehingga membuat seseorang merasa terancam disebut sebagai...", "opts": ["Power distance", "Individualism", "Uncertainty avoidance", "Collectivism"], "ans": 2}, {"id": 123, "q": "Secara umum perbedaan nilai-nilai kerja dibedakan menjadi empat dimensi. Salah satu dimensi yang merupakan kondisi di mana seseorang sejak dilahirkan merupakan bagian integral dari kelompok masyarakat disebut...", "opts": ["Power distance", "Individualism", "Collectivism", "Uncertainty avoidance"], "ans": 2}, {"id": 124, "q": "Tingkat ketergantungan orang yang tidak memiliki kekuasaan kepada yang memiliki kekuasaan begitu tinggi merupakan pengertian dari...", "opts": ["Small power distance", "Large power distance", "Individualism", "Collectivism"], "ans": 1}, {"id": 125, "q": "Dalam power distance terdapat dua jenis perbedaan masyarakat secara small dan large, berikut merupakan karakteristik small power distance yaitu...", "opts": ["Saling bergantung antara orang yang memiliki kekuasaan dengan yang tidak memiliki kekuasaan", "Ketidaksetaraan di antara anggota dianggap sebagai hal yang wajar", "Setiap orang dapat tumbuh menjadi diri mereka sendiri", "Setiap orang dapat melindungi kelompoknya sebagai imbalan loyalitasnya"], "ans": 0}, {"id": 126, "q": "Kondisi di mana seseorang yang tidak memiliki kekuasaan dengan orang yang berkuasa relatif setara disebut...", "opts": ["Large power distance", "Small power distance", "Individualism", "Collectivism"], "ans": 1}, {"id": 127, "q": "Dimensi individualism dalam lingkungan sekolah yaitu pendidikan yang ditujukan untuk...", "opts": ["Memiliki inisiatif dalam kegiatan", "Bisa belajar mengerjakan sesuatu (learning to do)", "Dapat mentransfer kebenaran", "Memiliki kapasitas untuk belajar (learning to learn)"], "ans": 3}, {"id": 128, "q": "Pendidikan ditujukan agar seseorang bisa memiliki kapasitas untuk belajar merupakan pengertian dari...", "opts": ["Individualism secara umum", "Individualism dalam keluarga", "Individualism dalam lingkungan sekolah", "Individualism dalam lingkungan organisasi"], "ans": 2}, {"id": 129, "q": "Pendidikan ditujukan agar seseorang bisa belajar mengerjakan sesuatu sendiri (individual) secara umum merupakan pengertian dari...", "opts": ["Collectivism secara umum", "Collectivism dalam keluarga", "Collectivism dalam lingkungan sekolah", "Collectivism dalam lingkungan organisasi"], "ans": 0}, {"id": 130, "q": "Dalam pemaknaan lebih luas, keragaman budaya dapat menciptakan keuntungan karena terciptanya tiga sinergi, salah satunya adalah...", "opts": ["Meningkatkan kreativitas", "Lebih fleksibilitas", "Meningkatkan kemampuan", "Lebih terbuka terhadap ide baru"], "ans": 0}, {"id": 131, "q": "Salah satu keuntungan dalam keberagaman budaya, terutama pada memperluas alternatif adalah munculnya...", "opts": ["Banyak interpretasi", "Banyak perspektif", "Lebih terbuka terhadap ide baru", "Meningkatkan kreativitas"], "ans": 1}, {"id": 132, "q": "Akibat yang ditimbulkan dari keuntungan keragaman budaya yang bersifat divergen yaitu...", "opts": ["Ide-ide dan perspektif baru", "Budaya lokal", "Taktik atau pendekatan baru", "Reposisi strategi baru"], "ans": 0}, {"id": 133, "q": "Ciri dari dominasi kultural adalah...", "opts": ["Menggunakan bahasa lokal dalam komunikasi sehari-hari", "Menggunakan teknologi yang canggih dan ukuran perusahaan lebih besar", "Menyerahkan kekuasaannya pada partner yang kurang kuat", "Menghindari isu seolah tidak terjadi apa-apa"], "ans": 1}];
+
+    let activeQuestions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const count = parseInt(document.getElementById('questionCount').value, 10);
+      const orderMode = document.getElementById('orderMode').value;
+      const shuffleOpts = document.getElementById('shuffleOptions').checked;
+
+      let pool = orderMode === 'random' ? shuffleArray(RAW_QUESTIONS) : [...RAW_QUESTIONS];
+      pool = pool.slice(0, count);
+
+      activeQuestions = pool.map(item => {
+        const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const finalOpts = shuffleOpts ? shuffleArray(indexedOpts) : indexedOpts;
+        return {
+          id: item.id,
+          q: item.q,
+          opts: finalOpts
+        };
+      });
+
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('liveScoreBadge').classList.remove('hidden');
+
+      buildPalette();
+      renderQuestion();
+    }
+
+    function buildPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+      activeQuestions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'num-chip';
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePalette() {
+      const chips = document.querySelectorAll('.num-chip');
+      chips.forEach((chip, idx) => {
+        chip.classList.remove('active', 'answered-ok', 'answered-err');
+        if (idx === currentIndex) chip.classList.add('active');
+        if (userAnswers[idx] !== null) {
+          const isOk = activeQuestions[idx].opts[userAnswers[idx]].isCorrect;
+          chip.classList.add(isOk ? 'answered-ok' : 'answered-err');
+        }
+      });
+
+      const correctCount = userAnswers.reduce((acc, ansIdx, i) => {
+        if (ansIdx !== null && activeQuestions[i].opts[ansIdx].isCorrect) return acc + 1;
+        return acc;
+      }, 0);
+      document.getElementById('liveScoreBadge').textContent = `Skor: ${correctCount} / ${activeQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      const item = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const chosenIdx = userAnswers[currentIndex];
+
+      document.getElementById('questionCounter').textContent = `Soal ${currentIndex + 1} dari ${total}`;
+      document.getElementById('originalNumTag').textContent = `Nomor Asli PDF: #${item.id}`;
+      document.getElementById('progressFill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById('questionText').textContent = item.q;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+
+        if (chosenIdx !== null) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === chosenIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => selectOption(idx);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const banner = document.getElementById('feedbackBanner');
+      if (chosenIdx !== null) {
+        const isCorrect = item.opts[chosenIdx].isCorrect;
+        const correctOpt = item.opts.find(o => o.isCorrect);
+        banner.className = `feedback-banner show ${isCorrect ? 'ok' : 'err'}`;
+        banner.textContent = isCorrect
+          ? '✓ Jawaban Benar!'
+          : `✗ Kurang Tepat. Jawaban yang benar: ${correctOpt.text}`;
+      } else {
+        banner.className = 'feedback-banner';
+      }
+
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').textContent =
+        currentIndex === total - 1 ? 'Lihat Hasil Akhir →' : 'Selanjutnya →';
+
+      updatePalette();
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIndex] = optIdx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      activeQuestions.forEach((item, idx) => {
+        const ansIdx = userAnswers[idx];
+        const correctOpt = item.opts.find(o => o.isCorrect);
+
+        if (ansIdx === null) {
+          unanswered++;
+          reviewList.innerHTML += `
+            <div class="review-item">
+              <p><strong>No. ${idx + 1} (Asli #${item.id}):</strong> ${item.q}</p>
+              <p style="color: var(--warning); font-size: 0.9rem;">Status: Belum dijawab</p>
+              <p style="color: #34d399; font-size: 0.92rem;"><strong>Kunci Jawaban:</strong> ${correctOpt.text}</p>
+            </div>`;
+        } else if (item.opts[ansIdx].isCorrect) {
+          correct++;
+        } else {
+          wrong++;
+          reviewList.innerHTML += `
+            <div class="review-item">
+              <p><strong>No. ${idx + 1} (Asli #${item.id}):</strong> ${item.q}</p>
+              <p style="color: #f87171; font-size: 0.9rem;"><strong>Jawabanmu:</strong> ${item.opts[ansIdx].text}</p>
+              <p style="color: #34d399; font-size: 0.92rem;"><strong>Kunci Jawaban:</strong> ${correctOpt.text}</p>
+            </div>`;
+        }
+      });
+
+      if (wrong === 0 && unanswered === 0) {
+        reviewList.innerHTML = `<div class="review-item" style="text-align:center; color:#34d399;">Luar biasa! Semua jawaban benar sempurna.</div>`;
+      }
+
+      const pct = Math.round((correct / activeQuestions.length) * 100);
+      document.getElementById('finalPercentage').textContent = `${pct}%`;
+      document.getElementById('statCorrect').textContent = `Benar: ${correct}`;
+      document.getElementById('statWrong').textContent = `Salah: ${wrong}`;
+      document.getElementById('statUnanswered').textContent = `Kosong: ${unanswered}`;
+
+      let msg = "Perlu latihan lagi, yuk ulangi materi yang masih salah!";
+      if (pct >= 85) msg = "Sangat Siap UAS! Penguasaan materi sudah sangat baik.";
+      else if (pct >= 70) msg = "Bagus! Tinggal pertajam beberapa konsep lagi.";
+      document.getElementById('gradeMessage').textContent = msg;
+    }
+
+    function resetToStart() {
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('liveScoreBadge').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
