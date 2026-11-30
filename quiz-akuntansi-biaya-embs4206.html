@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif - Akuntansi Biaya (EMBS4206)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --warning: #f59e0b;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin-top: 6px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    .setup-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .setup-box label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    select, .checkbox-row {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      font-weight: 500;
+      white-space: pre-line;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .option-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-banner {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-bg);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .feedback-banner.err {
+      background: var(--danger-bg);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .palette-toggle {
+      margin-top: 20px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .num-chip {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .num-chip.active {
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .num-chip.answered-ok {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #34d399;
+    }
+
+    .num-chip.answered-err {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #f87171;
+    }
+
+    .score-card {
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+    }
+
+    .score-big {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .review-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .review-item p {
+      margin-bottom: 8px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">MATA KULIAH UT • EMBS4206</span>
+        <h1>Akuntansi Biaya</h1>
+      </div>
+      <div id="liveScoreBadge" class="badge hidden">Skor: 0 / 0</div>
+    </header>
+
+    <!-- SCREEN 1: SETUP -->
+    <section id="startScreen">
+      <p style="color: var(--muted); line-height: 1.6;">
+        Latihan soal interaktif berbasis kisi-kisi <strong>EMBS4206 (120 Soal)</strong>. Pilih jumlah soal dan mode latihan sebelum memulai.
+      </p>
+
+      <div class="setup-grid">
+        <div class="setup-box">
+          <label for="questionCount">Jumlah Soal</label>
+          <select id="questionCount">
+            <option value="15">15 Soal (Latihan Cepat)</option>
+            <option value="30" selected>30 Soal (Standar)</option>
+            <option value="50">50 Soal (Simulasi UAS)</option>
+            <option value="120">Semua 120 Soal</option>
+          </select>
+        </div>
+
+        <div class="setup-box">
+          <label for="orderMode">Urutan Soal</label>
+          <select id="orderMode">
+            <option value="random" selected>Acak (Random)</option>
+            <option value="sequential">Berurutan (No. 1 - 120)</option>
+          </select>
+        </div>
+
+        <div class="setup-box">
+          <label>Opsi Tambahan</label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="shuffleOptions" checked />
+            <span>Acak posisi pilihan A/B/C/D</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn" onclick="startQuiz()">Mulai Kuis Sekarang</button>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-meta">
+        <span id="questionCounter">Soal 1 dari 30</span>
+        <span id="originalNumTag">Asli #1</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback-banner" id="feedbackBanner"></div>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-secondary" onclick="finishQuiz()">Selesai & Lihat Nilai</button>
+          <button class="btn" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <div class="palette-toggle">
+        <div style="font-size: 0.85rem; color: var(--muted); font-weight: 600;">Navigasi Nomor Soal:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT -->
+    <section id="resultScreen" class="hidden">
+      <div class="score-card">
+        <div style="color: var(--muted); font-weight: 600;">HASIL LATIHAN KAMU</div>
+        <div class="score-big" id="finalPercentage">0%</div>
+        <div id="gradeMessage" style="font-size: 1.05rem; font-weight: 600;"></div>
+        <div class="stats-row">
+          <span class="stat-pill" style="background: var(--success-bg); color: #34d399;" id="statCorrect">Benar: 0</span>
+          <span class="stat-pill" style="background: var(--danger-bg); color: #f87171;" id="statWrong">Salah: 0</span>
+          <span class="stat-pill" style="background: var(--card-2); color: var(--muted);" id="statUnanswered">Kosong: 0</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <h3>Pembahasan Jawaban Salah / Kosong</h3>
+        <button class="btn" onclick="resetToStart()">Ulangi Kuis</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "q": "Definisi akuntansi biaya adalah ....", "opts": ["proses pelaporan informasi keuangan perusahaan kepada pihak eksternal", "proses mencatat, mengelompokkan, meringkas, dan mengendalikan biaya yang terkait dengan produksi barang atau jasa", "proses menyusun anggaran untuk operasi masa depan perusahaan", "proses mengevaluasi kinerja keuangan perusahaan untuk tujuan investasi"], "ans": 1}, {"id": 2, "q": "Perbedaan utama antara kos dan biaya adalah ....", "opts": ["kos adalah seluruh pengorbanan sumber daya yang digunakan untuk menghasilkan produk, sedangkan biaya adalah pengeluaran yang berhubungan dengan operasi perusahaan", "kos berkaitan dengan penetapan harga jual produk, sedangkan biaya tidak mempengaruhi harga jual", "kos adalah pengeluaran tunai, sedangkan biaya dapat berupa non-tunai", "kos hanya berlaku untuk perusahaan manufaktur, sedangkan biaya berlaku untuk semua jenis perusahaan"], "ans": 0}, {"id": 3, "q": "Tujuan dari pengendalian biaya adalah untuk ....", "opts": ["memaksimalkan keuntungan perusahaan dengan cara meningkatkan volume produksi", "mengurangi biaya produksi seminimal mungkin tanpa mempengaruhi kualitas produk", "menjaga agar biaya tetap pada tingkat yang sama dengan anggaran yang telah ditentukan", "meningkatkan efisiensi dengan cara mengurangi tenaga kerja dan bahan baku"], "ans": 1}, {"id": 4, "q": "Kos yang telah daluwarsa biasanya diakui sebagai ....", "opts": ["beban yang dapat diperbaiki dalam laporan keuangan", "rugi dalam laporan laba rugi perusahaan", "aktiva yang tidak digunakan lagi dalam proses produksi", "kewajiban yang harus dibayar di masa mendatang"], "ans": 1}, {"id": 5, "q": "Pernyataan berikut ini yang paling tepat menggambarkan sifat informasi dalam akuntansi keuangan adalah ....", "opts": ["informasi yang disajikan bersifat lebih detail dan dapat digunakan untuk perencanaan jangka panjang perusahaan", "informasi yang disajikan bersifat umum dan ditujukan untuk kebutuhan eksternal, seperti investor dan regulator", "informasi yang disajikan hanya berkaitan dengan biaya produksi dan efisiensi operasional perusahaan", "informasi yang disajikan bersifat lebih fleksibel dan dapat disesuaikan dengan kebutuhan manajer internal perusahaan"], "ans": 1}, {"id": 6, "q": "Informasi yang dihasilkan oleh akuntansi manajemen bersifat ....", "opts": ["historis dan digunakan untuk laporan eksternal", "futuristik dan digunakan untuk pengambilan keputusan internal", "rutin dan hanya relevan untuk kepentingan jangka panjang", "tidak relevan untuk manajemen puncak"], "ans": 1}, {"id": 7, "q": "Salah satu metode penelusuran objek kos yang digunakan untuk mengalokasikan biaya secara langsung ke produk atau departemen yang menggunakannya dikenal sebagai metode ....", "opts": ["variabel", "alokasi langsung", "campuran", "tidak langsung"], "ans": 1}, {"id": 8, "q": "Dalam akuntansi kos, objek kos dapat berupa produk, departemen, atau divisi. Salah satu cara penelusuran biaya ke objek kos divisi adalah dengan mengidentifikasi ....", "opts": ["biaya tetap perusahaan", "biaya tidak langsung", "aktivitas yang terkait dengan divisi", "total biaya produksi perusahaan"], "ans": 2}, {"id": 9, "q": "Pernyataan berikut yang paling tepat menggambarkan objek kos berupa aktivitas dalam konteks akuntansi kos ....", "opts": ["aktivitas yang digunakan untuk menentukan jumlah biaya overhead yang dialokasikan ke produk berdasarkan jumlah jam kerja", "aktivitas yang digunakan untuk menghitung biaya bahan baku langsung yang digunakan dalam produksi", "aktivitas yang berhubungan dengan pengeluaran dana yang tidak dapat langsung dikaitkan dengan suatu produk atau layanan tertentu", "aktivitas yang dilakukan untuk mengidentifikasi sumber daya yang digunakan dalam proses produksi, seperti bahan baku dan tenaga kerja"], "ans": 3}, {"id": 10, "q": "Jenis pengeluaran yang akan memberi manfaat pada beberapa periode akuntansi dikenal dengan ....", "opts": ["capital expenditure", "engineered cost", "differential costs", "revenue expenditure"], "ans": 0}, {"id": 11, "q": "Biaya bahan baku langsung, biaya tenaga kerja langsung, dan biaya overhead pabrik adalah contoh dari ....", "opts": ["biaya tetap", "biaya variabel", "biaya produk", "biaya non-produktif"], "ans": 2}, {"id": 12, "q": "Kos prima terdiri dari biaya ....", "opts": ["bahan baku langsung dan biaya tenaga kerja langsung", "overhead pabrik dan biaya tenaga kerja tidak langsung", "bahan baku langsung dan biaya overhead pabrik", "tenaga kerja tidak langsung dan biaya bahan baku tidak langsung"], "ans": 0}, {"id": 13, "q": "Kapasitas aktivitas yang tersedia menentukan berapa banyak sumber daya yang digunakan dalam suatu aktivitas. Hal ini berarti bahwa ....", "opts": ["kos aktivitas selalu sebanding dengan kapasitas sumber daya yang digunakan", "kos tidak bergantung pada jumlah sumber daya yang tersedia", "jumlah sumber daya yang digunakan dapat lebih besar dari kapasitas yang tersedia", "penggunaan sumber daya yang lebih besar dari kapasitas aktivitas menyebabkan ketidakefisienan dan peningkatan kos"], "ans": 3}, {"id": 14, "q": "Kapasitas aktivitas dalam akuntansi biaya mengacu pada hubungan antara sumber daya yang tersedia dan tingkat aktivitas yang dilakukan. Pernyataan berikut yang paling tepat menggambarkan hubungan tersebut adalah ....", "opts": ["semua sumber daya yang digunakan akan menghasilkan biaya variabel", "tingkat aktivitas selalu berbanding lurus dengan biaya tetap", "semakin tinggi tingkat aktivitas, semakin besar sumber daya yang digunakan", "sumber daya selalu digunakan sepenuhnya, terlepas dari tingkat aktivitas"], "ans": 2}, {"id": 15, "q": "Kapasitas teoritis mengacu pada ....", "opts": ["tingkat kapasitas aktual yang digunakan dalam operasi sehari-hari", "kapasitas yang dianggarkan oleh manajemen untuk periode tertentu", "kapasitas maksimum yang bisa dicapai tanpa mempertimbangkan hambatan yang mungkin terjadi dalam produksi", "kapasitas minimum yang diperlukan untuk mempertahankan operasional perusahaan"], "ans": 2}, {"id": 16, "q": "Berikut ini yang bukan merupakan ciri-ciri kos variabel bertahap adalah ....", "opts": ["sulit dibedakan dengan kos tetap bertahap", "rentang perubahan kos relatif pendek", "tidak berubah meskipun ada perubahan tingkat aktivitas", "sifat perubahan kos yang tidak seutuhnya linear"], "ans": 2}, {"id": 17, "q": "Kos variabel bertahap adalah kos yang ....", "opts": ["tidak berubah sama sekali seiring dengan perubahan volume aktivitas", "meningkat secara proporsional dengan setiap unit yang diproduksi", "meningkat secara bertahap setelah mencapai batas volume tertentu", "berkurang seiring dengan penambahan volume produksi"], "ans": 2}, {"id": 18, "q": "Kos tetap bertahap adalah kos yang tetap dalam kisaran kapasitas tertentu dan meningkat secara bertahap ketika kapasitas tersebut terlampaui. Hal ini berarti bahwa ....", "opts": ["kos tetap bertahap berubah setiap kali terjadi perubahan volume produksi sekecil apa pun", "kos tetap bertahap hanya berubah ketika ada peningkatan besar dalam volume aktivitas", "kos tetap bertahap akan selalu naik meskipun tidak ada perubahan dalam aktivitas produksi", "kos tetap bertahap tidak bergantung pada kapasitas yang digunakan"], "ans": 1}, {"id": 19, "q": "Dalam analisis perilaku biaya, metode titik tertinggi - titik terendah digunakan untuk memisahkan biaya tetap dan biaya variabel. Data berikut mencatat biaya produksi untuk berbagai tingkat aktivitas:\n• Tingkat aktivitas tertinggi: 10.000 unit dengan total biaya Rp 200.000.000\n• Tingkat aktivitas terendah: 5.000 unit dengan total biaya Rp 120.000.000\n\nBerapakah biaya tetapnya?", "opts": ["Rp 40.000.000", "Rp 80.000.000", "Rp 60.000.000", "Rp 50.000.000"], "ans": 0}, {"id": 20, "q": "Untuk memisahkan kos tetap dan kos variabel dari kos campuran, salah satu metode yang sering digunakan adalah metode kuadrat terkecil. Metode ini menggunakan data historis untuk memperkirakan kos variabel per unit dan kos tetap. Jika total biaya pada tingkat aktivitas tertentu adalah Rp 80.000.000, dan tingkat aktivitas adalah 500 unit, dengan kos tetap yang diperkirakan sebesar Rp 20.000.000, maka kos variabel per unit adalah ....", "opts": ["Rp 160.000", "Rp 120.000", "Rp 60.000", "Rp 50.000"], "ans": 1}, {"id": 21, "q": "Biaya produksi bulanan untuk sebuah perusahaan adalah sebagai berikut:\n• Pada volume produksi tertinggi (2.000 unit), biaya total adalah Rp 50.000.000.\n• Pada volume produksi terendah (1.000 unit), biaya total adalah Rp 30.000.000.\n\nDengan menggunakan metode titik tertinggi - titik terendah, kos variabel per unit adalah ....", "opts": ["Rp 20.000", "Rp 15.000", "Rp 10.000", "Rp 25.000"], "ans": 0}, {"id": 22, "q": "Berikut ini yang merupakan contoh aktivitas non-value added adalah ....", "opts": ["inspeksi produk yang telah selesai diproduksi", "proses perakitan komponen utama produk", "pengemasan barang yang akan dikirim ke pelanggan", "pelayanan pelanggan setelah pembelian"], "ans": 0}, {"id": 23, "q": "Dalam analisis kos berbasis aktivitas, kos aktivitas adalah ....", "opts": ["kos yang dialokasikan berdasarkan jumlah unit yang diproduksi", "kos yang dialokasikan berdasarkan aktivitas tertentu yang menimbulkan kos dalam produksi", "kos yang dibebankan secara merata kepada semua produk", "kos yang hanya timbul pada akhir proses produksi"], "ans": 1}, {"id": 24, "q": "Aktivitas berikut yang termasuk ke dalam kategori business value-added activities adalah ....", "opts": ["produksi barang sesuai spesifikasi pelanggan", "inspeksi barang jadi untuk mendeteksi cacat", "penanganan ulang produk yang cacat", "penyimpanan barang jadi di gudang"], "ans": 0}, {"id": 25, "q": "Urutan siklus kegiatan usaha dagang yang tepat adalah ....", "opts": ["penerimaan pesanan - pembelian barang - pengiriman barang - penerimaan pembayaran", "pembelian barang - penyimpanan barang - penjualan barang - penerimaan pembayaran", "penjualan barang - pembelian barang - penyimpanan barang - pengiriman barang", "pengiriman barang - penjualan barang - penerimaan pembayaran - pembelian barang"], "ans": 1}, {"id": 26, "q": "Urutan yang benar dalam siklus kegiatan usaha jasa adalah ....", "opts": ["penerimaan order pelanggan -----> penyelesaian jasa -----> penagihan -----> pencatatan pendapatan", "penyelesaian jasa -----> penagihan -----> penerimaan order pelanggan -----> pencatatan pendapatan", "penagihan -----> penerimaan order pelanggan -----> penyelesaian jasa -----> pencatatan pendapatan", "penerimaan order pelanggan -----> pencatatan pendapatan -----> penyelesaian jasa -----> penagihan"], "ans": 0}, {"id": 27, "q": "Urutan yang benar dari siklus kegiatan usaha manufaktur adalah ....", "opts": ["pembelian bahan baku -----> pengolahan produk -----> penyelesaian produk -----> penjualan produk", "pembelian bahan baku -----> produksi -----> penyelesaian produk -----> pembayaran hutang -----> penjualan produk", "pembelian bahan baku -----> proses produksi -----> pembayaran gaji karyawan -----> penjualan produk", "pembelian bahan baku -----> proses produksi -----> penyelesaian produk -----> persediaan barang jadi -----> penjualan produk"], "ans": 3}, {"id": 28, "q": "Tahapan aliran kos produksi yang benar adalah ....", "opts": ["sediaan bahan baku - kos barang terjual - sediaan barang dalam proses - sediaan barang jadi", "sediaan bahan baku - sediaan barang dalam proses - sediaan barang jadi - kos barang terjual", "kos barang terjual - sediaan barang jadi - sediaan bahan baku - sediaan barang dalam proses", "sediaan barang dalam proses - sediaan bahan baku - kos barang terjual - sediaan barang jadi"], "ans": 1}, {"id": 29, "q": "Dalam sistem akuntansi kos, kos yang dibebankan ke barang dalam proses produksi meliputi ....", "opts": ["hanya biaya bahan baku", "hanya biaya tenaga kerja", "biaya bahan baku, biaya tenaga kerja langsung, dan biaya overhead pabrik", "hanya biaya overhead pabrik"], "ans": 2}, {"id": 30, "q": "Berikut ini yang paling tepat menggambarkan integrasi kos dalam laporan laba rugi adalah ....", "opts": ["kos bahan baku, kos tenaga kerja langsung, dan kos overhead pabrik digabung menjadi total kos produksi yang dihitung dalam laporan laba rugi", "kos bahan baku langsung dan kos tenaga kerja langsung dilaporkan sebagai biaya penjualan dalam laporan laba rugi", "hanya kos overhead pabrik yang dihitung dalam laporan laba rugi sebagai beban operasional", "semua jenis kos termasuk biaya distribusi dan biaya administrasi dilaporkan di bagian lain selain laporan laba rugi"], "ans": 0}, {"id": 31, "q": "Sebuah perusahaan memiliki catatan sebagai berikut:\n• Biaya bahan baku langsung sebesar Rp50.000.000\n• Biaya tenaga kerja langsung sebesar Rp30.000.000\n• Overhead variabel sebesar Rp18.000.000\n• Overhead tetap sebesar Rp10.000.000\n\nBerapakah total kos produksi perusahaan tersebut?", "opts": ["Rp95.000.000", "Rp108.000.000", "Rp116.000.000", "Rp125.000.000"], "ans": 1}, {"id": 32, "q": "Jika saldo awal sediaan bahan baku adalah Rp20.000.000, pembelian bahan baku selama periode berjalan sebesar Rp50.000.000, dan retur pembelian bahan baku sebesar Rp5.000.000, maka bahan baku tersedia untuk dipakai adalah ....", "opts": ["Rp65.000.000", "Rp70.000.000", "Rp75.000.000", "Rp80.000.000"], "ans": 0}, {"id": 33, "q": "PT Semangat Jaya memiliki sediaan bahan baku senilai Rp15.000.000. Dua hari yang lalu, perusahaan membeli barang dagang dengan harga Rp10.000.000. Perusahaan juga mengeluarkan ongkos angkut sebesar 10% dari harga barang dagang. Jika sediaan akhir bahan baku adalah sebesar Rp1.500.000, maka bahan baku langsung dipakai selama proses produksi adalah sebesar ....", "opts": ["Rp4.000.000", "Rp2.500.000", "Rp1.000.000", "Rp0"], "ans": 2}, {"id": 34, "q": "Dalam siklus akuntansi kos, kos produksi dihitung menggunakan berbagai sistem kos. Jika sebuah perusahaan menggunakan sistem kos aktual dan mencatat data berikut:\n• Pembelian bahan baku: Rp40.000.000\n• Sediaan bahan baku awal: Rp10.000.000\n• Sediaan bahan baku akhir: Rp5.000.000\n• Biaya tenaga kerja langsung: Rp20.000.000\n• Biaya overhead pabrik: Rp15.000.000\n\nBerapakah total kos produksi perusahaan tersebut?", "opts": ["Rp70.000.000", "Rp80.000.000", "Rp85.000.000", "Rp90.000.000"], "ans": 1}, {"id": 35, "q": "Dalam sistem kos standar, kos produksi dihitung berdasarkan standar yang telah ditetapkan sebelumnya, termasuk kos bahan baku, tenaga kerja, dan overhead. Jika standar kos bahan baku per unit adalah Rp20.000, tenaga kerja per unit Rp10.000, dan overhead Rp15.000 per unit, maka total kos standar untuk memproduksi 1.000 unit adalah ....", "opts": ["Rp35.000.000", "Rp40.000.000", "Rp45.000.000", "Rp50.000.000"], "ans": 2}, {"id": 36, "q": "Pada suatu perusahaan manufaktur, biaya pabrik yang relevan untuk bulan ini adalah sebagai berikut:\n• Biaya bahan baku yang digunakan: Rp120.000.000\n• Biaya tenaga kerja langsung: Rp75.000.000\n• Biaya overhead pabrik yang sesungguhnya: Rp100.000.000\n• Biaya overhead pabrik yang diterapkan (standar): Rp110.000.000\n\nJika total kos produksi dihitung berdasarkan biaya bahan baku, tenaga kerja langsung, dan overhead pabrik yang diterapkan, maka kos produksi yang diterapkan untuk bulan ini adalah ....", "opts": ["Rp305.000.000", "Rp290.000.000", "Rp300.000.000", "Rp320.000.000"], "ans": 0}, {"id": 37, "q": "Salah satu karakteristik utama dari job order costing adalah cara menghitung kos per unit yang dilakukan dengan ....", "opts": ["mengalokasikan biaya langsung dan tidak langsung berdasarkan jam tenaga kerja", "menghitung total biaya produksi dan membaginya dengan jumlah unit yang diproduksi secara massal", "mengumpulkan semua biaya produksi per pesanan dan menghitung biaya per unit", "menggunakan standar biaya tetap yang telah ditetapkan sebelumnya untuk seluruh pesanan"], "ans": 2}, {"id": 38, "q": "Karakteristik utama dari sistem job-order costing adalah ....", "opts": ["setiap pesanan menggunakan alokasi biaya yang sama", "biaya dihitung berdasarkan keseluruhan periode produksi", "biaya langsung dan tidak langsung dialokasikan ke pesanan spesifik", "setiap unit produk atau jasa yang dihasilkan harus sama persis dalam hal biaya"], "ans": 2}, {"id": 39, "q": "Perusahaan yang biasanya menggunakan job-order costing adalah perusahaan yang ....", "opts": ["memproduksi barang dalam jumlah besar dan seragam", "memproduksi barang berdasarkan pesanan khusus pelanggan", "menggunakan proses produksi yang kontinu tanpa interupsi", "menghasilkan produk standar dalam waktu singkat"], "ans": 1}, {"id": 40, "q": "Salah satu contoh akun yang digunakan untuk menampung biaya gaji dan upah tidak langsung dalam job-order costing adalah akun ....", "opts": ["persediaan bahan baku", "biaya produksi langsung", "biaya overhead pabrik", "biaya tenaga kerja langsung"], "ans": 2}, {"id": 41, "q": "Pembebanan komponen kos bahan baku langsung dalam sistem job-order costing dilakukan dengan cara ....", "opts": ["mendistribusikan biaya bahan baku langsung secara merata ke semua pesanan", "menetapkan biaya bahan baku langsung hanya untuk pesanan besar", "mencatat biaya bahan baku langsung ke akun pesanan yang relevan", "mengalokasikan biaya bahan baku langsung berdasarkan perkiraan kasar"], "ans": 2}, {"id": 42, "q": "Jika perusahaan mempekerjakan pekerja dengan upah langsung sebesar Rp10.000.000 untuk pesanan tertentu, maka cara pembebanan biaya tersebut ke dalam akun adalah ....", "opts": ["Bebankan Rp10.000.000 ke akun Biaya Tenaga Kerja Langsung (Direct Labor Expense) untuk pesanan tertentu", "Bebankan Rp10.000.000 ke akun Biaya Overhead Pabrik (Factory Overhead)", "Bebankan Rp10.000.000 ke akun Biaya Bahan Baku (Raw Material Expense)", "Bebankan Rp10.000.000 ke akun Biaya Administrasi dan Umum (Administrative Expenses)"], "ans": 0}, {"id": 43, "q": "Contoh penjurnalan untuk transaksi pembebanan tarif overhead pabrik adalah ....", "opts": ["Debit Akun: Biaya Overhead Pabrik, Kredit: Akun Kas", "Debit: Akun Persediaan Barang Jadi, Kredit: Akun Biaya Overhead Pabrik", "Debit: Akun Biaya Produksi Dalam Proses, Kredit: Akun Biaya Overhead Pabrik", "Debit: Akun Biaya Tenaga Kerja Langsung, Kredit: Akun Gaji dan Upah"], "ans": 2}, {"id": 44, "q": "Perusahaan XYZ menggunakan sistem job-order costing untuk mencatat biaya yang dikeluarkan dalam proses produksi pesanan khusus. Salah satu komponen biaya adalah gaji dan upah langsung yang dibayar kepada pekerja yang terlibat dalam produksi pesanan tertentu. Pada tanggal 15 Januari, perusahaan membayar gaji dan upah langsung sebesar Rp5.000.000 untuk pekerjaan terkait pesanan No. 101. Cara penjurnalan yang tepat untuk mencatat pembebanan biaya gaji dan upah langsung tersebut dalam sistem job-order costing adalah ....", "opts": ["Debit: Biaya Tenaga Kerja Langsung - Pesanan 101 Rp5.000.000; Kredit: Kas Rp5.000.000", "Debit: Biaya Overhead Pabrik Rp5.000.000; Kredit: Kas Rp5.000.000", "Debit: Biaya Bahan Baku Rp5.000.000; Kredit: Kas Rp5.000.000", "Debit: Biaya Tenaga Kerja Langsung - Pesanan 101 Rp5.000.000; Kredit: Hutang Gaji dan Upah Rp5.000.000"], "ans": 0}, {"id": 45, "q": "Penjurnalan yang tepat untuk transaksi pelunasan pembelian bahan baku yang sebelumnya dilakukan secara kredit senilai Rp50.000.000 adalah ....", "opts": ["Debit: Bahan Baku Rp50.000.000; Kredit: Utang Usaha Rp50.000.000", "Debit: Utang Usaha Rp50.000.000; Kredit: Kas Rp50.000.000", "Debit: Biaya Overhead Pabrik Rp50.000.000; Kredit: Utang Usaha Rp50.000.000", "Debit: Bahan Baku Rp50.000.000; Kredit: Kas Rp50.000.000"], "ans": 1}, {"id": 46, "q": "Untuk mencatat biaya tenaga kerja langsung dalam laporan kos produksi pesanan, penjurnalan yang tepat adalah ....", "opts": ["Debit: Akun Biaya Overhead Pabrik, Kredit: Akun Gaji dan Upah", "Debit: Akun Biaya Produksi Dalam Proses, Kredit: Akun Gaji dan Upah", "Debit: Akun Persediaan Barang Jadi, Kredit: Akun Biaya Produksi Dalam Proses", "Debit: Akun Biaya Tenaga Kerja Langsung, Kredit: Akun Kas"], "ans": 1}, {"id": 47, "q": "Perusahaan ABC mengolah pesanan khusus dengan menggunakan metode job-order costing. Berikut adalah rincian biaya untuk pesanan nomor 102 yang sedang diproses:\n• Biaya bahan baku langsung: Rp15.000.000\n• Biaya tenaga kerja langsung: Rp10.000.000\n• Biaya overhead pabrik yang dibebankan: Rp5.000.000\n\nLaporan kos produksi untuk pesanan 102 yang menunjukkan total biaya yang dikeluarkan untuk pesanan adalah ....", "opts": ["Laporan Kos Produksi Pesanan 102: Biaya Bahan Baku Langsung Rp15.000.000; Biaya Tenaga Kerja Langsung Rp10.000.000; Biaya Overhead Pabrik Rp5.000.000; Total Biaya Produksi Rp30.000.000", "Laporan Kos Produksi Pesanan 102: Biaya Bahan Baku Langsung Rp10.000.000; Biaya Tenaga Kerja Langsung Rp5.000.000; Biaya Overhead Pabrik Rp5.000.000; Total Biaya Produksi Rp20.000.000", "Laporan Kos Produksi Pesanan 102: Biaya Bahan Baku Langsung Rp15.000.000; Biaya Tenaga Kerja Langsung Rp10.000.000; Biaya Overhead Pabrik Rp4.000.000; Total Biaya Produksi Rp29.000.000", "Laporan Kos Produksi Pesanan 102: Biaya Bahan Baku Langsung Rp14.000.000; Biaya Tenaga Kerja Langsung Rp11.000.000; Biaya Overhead Pabrik Rp5.000.000; Total Biaya Produksi Rp30.000.000"], "ans": 0}, {"id": 48, "q": "Laporan kos produksi pesanan biasanya mencakup informasi berikut, kecuali ....", "opts": ["biaya bahan baku langsung", "biaya tenaga kerja langsung", "laba yang dihasilkan dari pesanan tersebut", "biaya overhead pabrik yang dibebankan"], "ans": 2}, {"id": 49, "q": "Aliran kos produksi paralel sering digunakan dalam perusahaan yang memproduksi berbagai jenis produk dalam proses yang bersamaan. Contoh perusahaan yang menerapkan aliran kos produksi paralel adalah ....", "opts": ["konsultan manajemen", "manufaktur otomotif yang memproduksi mobil dan truk", "konstruksi gedung bertingkat", "penerbitan buku dengan satu jenis produk"], "ans": 1}, {"id": 50, "q": "Perusahaan yang biasanya menggunakan aliran kos produk selektif dalam proses produksinya adalah perusahaan yang ....", "opts": ["memproduksi pakaian dalam jumlah besar", "memproduksi produk dengan spesifikasi tertentu untuk klien khusus", "memproduksi barang secara massal tanpa variasi", "hanya menjual barang jadi tanpa memproduksinya"], "ans": 1}, {"id": 51, "q": "Salah satu contoh perusahaan yang menggunakan aliran kos produk sekuensial adalah ....", "opts": ["perusahaan jasa konsultasi", "pabrik mobil", "perusahaan ritel", "restoran cepat saji"], "ans": 1}, {"id": 52, "q": "PT. ABC memproduksi komponen elektronik dengan menggunakan sistem produksi berbasis proses. Pada bulan Januari, perusahaan memulai produksi sebanyak 10.000 unit dan menyelesaikan 8.000 unit, sementara 2.000 unit masih dalam proses pada akhir bulan dengan tingkat penyelesaian 40%. Biaya pabrik untuk bulan Januari terdiri dari biaya bahan baku sebesar Rp100.000.000 dan biaya konversi sebesar Rp120.000.000. Unit ekuivalen dengan menggunakan metode rata-rata untuk bahan baku dan biaya konversi adalah ....", "opts": ["unit ekuivalen untuk bahan baku adalah 10.000 unit, dan untuk biaya konversi adalah 8.800 unit", "unit ekuivalen untuk bahan baku adalah 10.000 unit, dan untuk biaya konversi adalah 9.200 unit", "unit ekuivalen untuk bahan baku adalah 8.000 unit, dan untuk biaya konversi adalah 8.000 unit", "unit ekuivalen untuk bahan baku adalah 9.000 unit, dan untuk biaya konversi adalah 8.400 unit"], "ans": 0}, {"id": 53, "q": "Dalam metode rata-rata tertimbang, diketahui data sebagai berikut:\n• Unit yang masih dalam proses pada awal periode: 800 unit\n• Unit yang ditambahkan selama periode: 4.000 unit\n• Unit yang masih dalam proses pada akhir periode: 1.000 unit (50% selesai)\n\nBerdasarkan data di atas, unit ekuivalen untuk bahan baku adalah sebesar ....", "opts": ["4.500 unit", "4.600 unit", "4.800 unit", "5.000 unit"], "ans": 0}, {"id": 54, "q": "Sebuah perusahaan memiliki 2.000 unit produk dalam proses pada awal periode dengan tingkat penyelesaian 50%. Selama periode tersebut, 10.000 unit produk dimulai dan diselesaikan, dan masih ada 1.500 unit dalam proses pada akhir periode dengan tingkat penyelesaian 60%. Berdasarkan metode FIFO, jumlah unit ekuivalen yang dihasilkan perusahaan untuk biaya konversi adalah ....", "opts": ["10.900 unit", "10.500 unit", "11.200 unit", "9.800 unit"], "ans": 0}, {"id": 55, "q": "Proses penilaian sediaan pada laporan kos produksi dilakukan dengan cara menghitung ....", "opts": ["biaya bahan baku yang digunakan dalam produksi dengan metode FIFO (First In, First Out)", "biaya bahan baku yang digunakan dengan metode rata-rata tertimbang (Weighted Average)", "biaya bahan baku yang digunakan dengan metode biaya standar", "sediaan barang jadi berdasarkan harga pasar yang berlaku"], "ans": 1}, {"id": 56, "q": "Jika sebuah perusahaan menggunakan metode rata-rata tertimbang untuk menyusun laporan kos produksinya, maka perusahaan menghitung kos dengan ....", "opts": ["berdasarkan unit yang hanya diselesaikan pada periode tersebut", "membagi seluruh biaya produksi dengan jumlah unit ekuivalen", "berdasarkan unit pertama yang masuk ke produksi", "mengabaikan biaya bahan baku yang tersisa dalam persediaan awal"], "ans": 1}, {"id": 57, "q": "Format standar laporan kos produksi biasanya mencakup ....", "opts": ["hanya total biaya overhead yang digunakan", "hanya biaya bahan baku langsung yang digunakan dalam produksi", "biaya bahan baku langsung, biaya tenaga kerja langsung, dan biaya overhead yang dibebankan", "biaya pemasaran dan distribusi untuk produk jadi"], "ans": 2}, {"id": 58, "q": "Maksud dari penambahan kuantitas setelah departemen pertama dalam proses produksi yang meningkatkan kuantitas produksi adalah ....", "opts": ["penambahan bahan baku tambahan atau unit selama proses produksi di departemen berikutnya setelah departemen pertama, yang menyebabkan peningkatan jumlah unit produksi", "penambahan tenaga kerja setelah proses produksi pertama untuk mempercepat waktu produksi", "pengurangan bahan baku yang dilakukan di departemen selanjutnya untuk meningkatkan efisiensi", "penggabungan dua atau lebih lini produksi untuk memperbesar volume hasil produksi"], "ans": 0}, {"id": 59, "q": "Dalam proses produksi bertahap, penambahan kuantitas setelah departemen pertama sering terjadi karena adanya bahan tambahan atau perubahan bentuk produk. Contoh penambahan kuantitas setelah departemen pertama adalah ....", "opts": ["penambahan bahan baku di departemen pengemasan", "penyelesaian unit akhir dalam proses di departemen pertama", "penyesuaian biaya overhead di departemen kedua", "pengurangan bahan baku karena penyusutan fisik di proses awal"], "ans": 0}, {"id": 60, "q": "Kuantitas produksi dapat bertambah setelah melewati departemen pertama. Penambahan kuantitas tersebut umumnya dicatat dalam laporan ....", "opts": ["kos produksi pada departemen terkait", "laba rugi perusahaan", "perubahan modal", "kas"], "ans": 0}, {"id": 61, "q": "Kos pencegahan dalam konteks kos kualitas adalah ....", "opts": ["biaya yang dikeluarkan untuk mencegah terjadinya cacat produk sebelum proses produksi dimulai, seperti biaya pelatihan dan pemeliharaan peralatan", "biaya yang dikeluarkan untuk memperbaiki produk yang cacat setelah ditemukan dalam proses produksi", "biaya yang dikeluarkan untuk menguji dan mengevaluasi produk guna memastikan kualitas sebelum produk dijual", "biaya yang timbul akibat produk cacat yang harus ditarik kembali dari pelanggan"], "ans": 0}, {"id": 62, "q": "Kos kegagalan eksternal terjadi ketika ....", "opts": ["perusahaan mengeluarkan biaya untuk inspeksi dan pengujian produk sebelum dijual", "perusahaan melatih karyawan untuk menghindari cacat produksi", "biaya dikeluarkan untuk memperbaiki kesalahan selama proses produksi", "produk yang cacat ditemukan setelah produk dikirim ke pelanggan"], "ans": 3}, {"id": 63, "q": "Pernyataan berikut yang paling tepat menggambarkan kos kegagalan internal adalah ....", "opts": ["biaya yang timbul akibat pengujian produk untuk memastikan bahwa produk yang diproduksi sesuai dengan spesifikasi kualitas", "biaya perbaikan dan penggantian produk yang cacat yang ditemukan setelah produk diproduksi, tetapi sebelum sampai ke pelanggan", "biaya yang dikeluarkan untuk menghindari kegagalan produk dengan melakukan pengujian kualitas sebelum produksi dimulai", "biaya yang timbul akibat pengembalian produk dari pelanggan karena produk tersebut rusak atau tidak sesuai standar"], "ans": 1}, {"id": 64, "q": "Jurnal yang tepat untuk mencatat transaksi pengembalian produk rusak yang disebabkan oleh masalah kualitas ....", "opts": ["Debit: Akun Retur Penjualan dan Kredit: Akun Kas", "Debit: Akun Produk Rusak dan Kredit: Akun Persediaan", "Debit: Akun Produk Rusak dan Kredit: Akun Retur Penjualan", "Debit: Akun Retur Penjualan dan Kredit: Akun Produk Rusak"], "ans": 2}, {"id": 65, "q": "Sebuah perusahaan menerima pengembalian produk dari pelanggan karena kualitas produk yang buruk dan memerlukan pengerjaan ulang. Jurnal yang tepat untuk mencatat transaksi pengerjaan kembali adalah ....", "opts": ["Debit: Kas, Kredit: Piutang", "Debit: Persediaan Barang Jadi, Kredit: Biaya Tenaga Kerja", "Debit: Biaya Perbaikan Produk, Kredit: Persediaan Barang Dalam Proses", "Debit: Biaya Overhead, Kredit: Persediaan Barang Jadi"], "ans": 2}, {"id": 66, "q": "Jika biaya perbaikan produk rusak adalah Rp10.000.000, jurnal yang benar untuk mencatat transaksi ini adalah ....", "opts": ["Debit: Biaya Overhead Pabrik Rp10.000.000, Kredit: Kas Rp10.000.000", "Debit: Kos Barang dalam Proses Rp10.000.000, Kredit: Kas Rp10.000.000", "Debit: Biaya Produk Rusak Rp10.000.000, Kredit: Persediaan Bahan Baku Rp10.000.000", "Debit: Kos Barang Jadi Rp10.000.000, Kredit: Kas Rp10.000.000"], "ans": 0}, {"id": 67, "q": "Dalam sistem akuntansi untuk produk cacat atau rusak, perusahaan sebaiknya mencatat hasil penjualan produk cacat tersebut dengan menghitung ....", "opts": ["produk cacat sebagai produk yang terjual dengan pendapatan penuh dan mencatatnya dalam akun Pendapatan", "produk cacat sebagai penjualan biasa dengan diskon yang diberikan dan mencatatnya sebagai penjualan dengan harga jual yang dikurangi", "produk cacat sebagai produk yang tidak terjual dan tidak mencatatkan hasil penjualan ke dalam laporan keuangan", "produk cacat sebagai produk yang tidak terjual dan mencatatnya dalam akun kerugian karena produk cacat"], "ans": 1}, {"id": 68, "q": "Pengaruh dari kerugian produksi akibat produk cacat terhadap perhitungan unit ekuivalen dalam sistem Process Costing adalah ....", "opts": ["menambah jumlah unit ekuivalen yang dihasilkan", "mengurangi jumlah unit ekuivalen yang dihitung", "tidak mempengaruhi perhitungan unit ekuivalen", "menghitung ulang total biaya produksi"], "ans": 1}, {"id": 69, "q": "Dalam akuntansi kos kualitas, perlakuan terhadap biaya yang timbul akibat produk cacat biasanya bergantung pada penyebab cacat tersebut. Jika produk cacat disebabkan oleh kesalahan yang tidak dapat ditelusuri ke pesanan tertentu, maka biaya tersebut dibebankan ke ....", "opts": ["biaya overhead pabrik", "kos barang dalam proses", "persediaan barang jadi", "biaya produksi rusak"], "ans": 0}, {"id": 70, "q": "Dalam metode akuntansi kos produksi untuk produk yang hilang atau menyusut akibat proses alami, perusahaan sebaiknya menangani dan mencatat produk yang hilang ini dengan cara ....", "opts": ["produk hilang dicatat sebagai kerugian langsung dalam laporan laba rugi dan tidak dimasukkan dalam perhitungan kos produksi", "produk hilang dihitung sebagai bagian dari unit ekuivalen dalam perhitungan kos produksi dan didistribusikan ke seluruh unit yang masih ada", "produk hilang dicatat sebagai biaya tambahan yang ditambahkan ke dalam kos produksi dan dibebankan pada departemen yang terlibat", "produk hilang dihitung sebagai biaya yang harus dikembalikan oleh departemen yang mengolahnya dan dicatat sebagai kewajiban jangka pendek"], "ans": 1}, {"id": 71, "q": "Jika terjadi kerugian yang disebabkan produk hilang atau menyusut secara alami selama proses produksi, maka jurnal untuk mencatat kos produksi dengan menggunakan metode rata-rata adalah ....", "opts": ["Debit: Akun Kerugian Penyusutan, Kredit: Akun Kas", "Debit: Akun Biaya Produksi, Kredit: Akun Kerugian Penyusutan", "Debit: Akun Biaya Overhead Pabrik, Kredit: Akun Kerugian Produksi", "Debit: Akun Biaya Produksi, Kredit: Akun Persediaan Barang Dalam Proses"], "ans": 1}, {"id": 72, "q": "Dalam sistem FIFO, produk yang hilang atau menyusut karena proses alami biasanya dihitung dengan cara ....", "opts": ["mengurangi unit yang sudah selesai dari persediaan awal", "meningkatkan jumlah unit yang dihitung dalam produksi akhir", "mengalokasikan kos ke unit yang tersisa berdasarkan proporsi kerugian", "menyisihkan produk yang rusak dan menghitung ulang biaya overhead"], "ans": 2}, {"id": 73, "q": "Produk sampingan biasanya memiliki karakteristik ....", "opts": ["memiliki nilai jual yang sama dengan produk utama", "memerlukan biaya produksi yang lebih besar dibandingkan produk utama", "memiliki nilai jual yang lebih rendah dan tidak memerlukan biaya produksi signifikan", "memerlukan proses produksi tambahan yang rumit"], "ans": 2}, {"id": 74, "q": "Kos bersama dalam konteks akuntansi produk bersama adalah ....", "opts": ["biaya yang timbul dari proses produksi dan langsung dapat diidentifikasi dengan produk tertentu", "biaya yang dialokasikan secara merata ke seluruh produk yang dihasilkan selama periode tertentu", "biaya yang timbul dalam proses produksi hingga titik pemisahan, di mana dua atau lebih produk diproduksi secara bersamaan sebelum mereka dipisahkan menjadi produk individual", "biaya yang hanya berkaitan dengan produk sampingan yang dihasilkan dalam proses produksi"], "ans": 2}, {"id": 75, "q": "Dalam akuntansi kos, kos bergabung (joint cost) adalah biaya yang timbul dalam proses produksi hingga titik pisah (split-off point). Karakteristik utama dari kos bergabung adalah ....", "opts": ["dapat ditelusuri langsung ke masing-masing produk setelah titik pisah", "tidak dapat ditelusuri langsung ke masing-masing produk hingga titik pisah", "dialokasikan sepenuhnya ke produk sampingan", "hanya terjadi dalam proses produksi barang jadi tunggal"], "ans": 1}, {"id": 76, "q": "Sebuah perusahaan menghasilkan dua produk utama (Produk A dan Produk B) dari satu proses produksi dengan total kos bersama sebesar Rp100.000.000. Hasil produksi adalah:\n• Produk A: 1.000 unit dengan nilai pasar Rp150.000 per unit\n• Produk B: 2.000 unit dengan nilai pasar Rp100.000 per unit\n\nJika kos bersama dialokasikan menggunakan metode rata-rata tertimbang berdasarkan nilai pasar masing-masing produk, maka kos yang dialokasikan ke Produk B yaitu ....", "opts": ["Rp33.333.333", "Rp40.000.000", "Rp50.000.000", "Rp66.666.667"], "ans": 3}, {"id": 77, "q": "Cara menghitung pembebanan kos bersama menggunakan harga jual hipotesis adalah ....", "opts": ["kos bersama dibagi antara produk utama dan produk sampingan berdasarkan harga jual aktual setiap produk di pasar", "kos bersama dibagi berdasarkan harga jual hipotesis, yaitu harga jual yang diestimasi untuk produk sampingan jika produk tersebut dijual", "kos bersama dibagi berdasarkan volume produksi yang dihasilkan oleh masing-masing produk", "kos bersama dibebankan sepenuhnya pada produk utama, sementara produk sampingan tidak dibebani kos"], "ans": 1}, {"id": 78, "q": "Sebuah perusahaan memproduksi dua produk bersama, Produk A dan Produk B. Total kos bersama sebesar Rp120.000.000. Data berikut diperoleh untuk masing-masing produk:\n• Produk A: Nilai jual di titik pisah Rp80.000.000\n• Produk B: Nilai jual di titik pisah Rp40.000.000\n\nBerdasarkan metode nilai jual relatif, berapakah kos bersama yang dibebankan ke Produk B?", "opts": ["Rp30.000.000", "Rp40.000.000", "Rp50.000.000", "Rp60.000.000"], "ans": 1}, {"id": 79, "q": "Jika sebuah perusahaan menggunakan metode tanpa kos, pendapatan dari penjualan produk sampingan diperlakukan dengan cara ....", "opts": ["dikurangi dengan semua biaya produksi yang terkait dengan produk utama", "dianggap sebagai pengurangan terhadap kos produksi produk utama", "dibukukan sebagai pendapatan lain-lain yang tidak terkait dengan produk utama", "dibukukan sebagai bagian dari pendapatan penjualan produk utama"], "ans": 1}, {"id": 80, "q": "Dua klasifikasi utama dari metode tanpa kos adalah ....", "opts": ["metode nilai jual relatif dan metode pengurangan kos bersama", "metode pendapatan bersih dan metode pengurangan kos barang jadi", "metode pengakuan pendapatan saat dijual dan metode pengakuan pendapatan saat produksi", "metode nilai pasar saat titik pisah dan metode harga pokok standar"], "ans": 2}, {"id": 81, "q": "Pendapatan dari penjualan produk sampingan dicatat sebagai ....", "opts": ["penurunan kos produk utama", "pendapatan lain-lain", "kenaikan kos produksi", "pengurangan persediaan barang jadi"], "ans": 1}, {"id": 82, "q": "Jika perusahaan menggunakan metode kos pengganti, laba bersih usaha dihitung dengan cara ....", "opts": ["mengurangi kos pengganti dari pendapatan penjualan produk", "membebankan seluruh kos bersama kepada produk utama", "menghitung semua pendapatan tanpa memperhitungkan kos produk sampingan", "mengalokasikan semua kos berdasarkan volume produksi setiap produk"], "ans": 0}, {"id": 83, "q": "Dalam akuntansi produk sampingan, metode kos digunakan untuk mencatat nilai produk sampingan. Perlakuan akuntansi terhadap produk sampingan dengan metode kos adalah ....", "opts": ["tidak mencatat kos produksi dan hanya mencatat hasil penjualan produk sampingan sebagai pendapatan lain-lain", "mengalokasikan sebagian kos bersama ke produk sampingan berdasarkan nilai relatifnya", "mengabaikan kos produksi produk sampingan dan mencatat hasil penjualannya sebagai pengurang kos barang jadi", "mencatat kos produksi produk sampingan dalam akun persediaan terpisah hingga dijual"], "ans": 3}, {"id": 84, "q": "Salah satu cara menghitung taksiran kos produk sampingan saat dipisah adalah dengan ....", "opts": ["mengalokasikan seluruh kos produksi utama ke produk sampingan", "menggunakan harga jual produk utama untuk membagi kos bersama", "menghitung biaya tambahan yang dikeluarkan setelah titik pisah untuk memproses produk sampingan", "menghitung kos berdasarkan persentase keuntungan produk sampingan"], "ans": 2}, {"id": 85, "q": "Urutan yang benar dalam pengadaan dan penggunaan bahan baku dalam proses produksi adalah ....", "opts": ["penggunaan bahan baku - pembelian bahan baku - penyimpanan bahan baku", "penyimpanan bahan baku - penggunaan bahan baku - pembelian bahan baku", "pembelian bahan baku - penyimpanan bahan baku - penggunaan bahan baku dalam produksi", "pembelian bahan baku - penggunaan bahan baku - penyimpanan bahan baku"], "ans": 2}, {"id": 86, "q": "Freight-in dalam akuntansi kos bahan baku biasanya dicatat sebagai ....", "opts": ["beban operasional", "pengurangan pendapatan", "bagian dari kos bahan baku", "kos overhead pabrik"], "ans": 2}, {"id": 87, "q": "Dalam akuntansi biaya, bahan dapat diklasifikasikan berdasarkan perannya dalam proses produksi. Bahan yang dapat ditelusuri langsung ke produk akhir disebut sebagai ....", "opts": ["bahan tidak langsung", "bahan langsung", "bahan penunjang", "bahan pelengkap"], "ans": 1}, {"id": 88, "q": "Metode pengendalian bahan baku yang memastikan persediaan cukup memenuhi kebutuhan produksi dan tidak berlebihan adalah sistem ....", "opts": ["penjatahan bahan baku", "kontrol biaya bahan", "penentuan harga bahan baku langsung", "Economic Order Quantity (EOQ)"], "ans": 3}, {"id": 89, "q": "Cara menghitung Kuantitas Pemesanan Ekonomis (KPE) dengan ukuran produksi optimum adalah dengan ....", "opts": ["mengalikan biaya pemesanan per unit dengan harga bahan baku per unit", "menjumlahkan biaya pemesanan dan biaya penyimpanan, lalu dibagi dengan biaya per unit bahan baku", "menghitung total biaya pembelian bahan baku selama setahun, lalu membagi dengan jumlah pemesanan yang diinginkan", "mengalikan biaya pemesanan dengan jumlah unit yang diproduksi, lalu dikurangi dengan biaya penyimpanan"], "ans": 2}, {"id": 90, "q": "Metode penilaian bahan baku yang paling umum digunakan adalah ....", "opts": ["FIFO, LIFO, dan rata-rata tertimbang", "penentuan kos standar dan aktual", "alokasi biaya tetap dan biaya variabel", "penilaian bahan berdasarkan nilai pasar"], "ans": 0}, {"id": 91, "q": "Salah satu karakteristik utama dari JIT dalam aspek aktivitas organisasi adalah ....", "opts": ["produksi dilakukan jauh sebelum produk dibutuhkan", "pengadaan bahan baku dilakukan tepat pada saat diperlukan untuk produksi", "persediaan bahan baku disimpan dalam jumlah besar untuk menghindari kekurangan", "waktu tunggu untuk pengiriman barang jadi tidak dipertimbangkan"], "ans": 1}, {"id": 92, "q": "Salah satu dampak positif dari penerapan sistem pembelian Just In Time (JIT) adalah ....", "opts": ["persediaan bahan baku selalu tinggi", "pengurangan biaya penyimpanan persediaan", "peningkatan waktu tunggu pelanggan", "peningkatan persediaan di gudang"], "ans": 1}, {"id": 93, "q": "Pokok pikiran utama dalam filosofi manajemen persediaan Just In Time (JIT) adalah ....", "opts": ["memaksimalkan persediaan bahan baku untuk menghindari kekurangan selama proses produksi", "mengurangi jumlah persediaan dengan menerima bahan baku hanya ketika diperlukan untuk produksi, sehingga mengurangi biaya penyimpanan dan pemborosan", "menyimpan bahan baku dalam jumlah besar untuk mendapatkan diskon dari pemasok", "memproduksi barang sebelum ada permintaan pelanggan untuk memastikan ketersediaan produk"], "ans": 1}, {"id": 94, "q": "Salah satu konsep terkait dengan akuntansi backflush adalah post manufacturing deduction, yaitu ....", "opts": ["pengurangan kos produksi setelah produk selesai diproduksi dan dijual", "pencatatan seluruh kos produksi sebelum barang jadi selesai", "pemrosesan bahan baku secara langsung tanpa pencatatan persediaan", "pengurangan biaya overhead setelah bahan baku dikonsumsi"], "ans": 0}, {"id": 95, "q": "Perbedaan utama antara aliran kos manufaktur tradisional dan akuntansi backflush adalah ....", "opts": ["dalam sistem tradisional, biaya dicatat pada setiap tahap produksi, sedangkan akuntansi backflush, biaya dicatat setelah produk selesai diproduksi", "dalam sistem tradisional, biaya dicatat setelah produksi selesai, sedangkan akuntansi backflush mencatat biaya pada setiap tahap produksi", "dalam sistem tradisional, biaya bahan baku tidak dicatat, sedangkan dalam akuntansi backflush biaya bahan baku dicatat setelah produk dikirim ke pelanggan", "dalam akuntansi backflush, biaya overhead tidak pernah dicatat, berbeda dengan sistem tradisional yang mencatat biaya overhead pada setiap tahap produksi"], "ans": 0}, {"id": 96, "q": "Salah satu karakteristik utama dari akuntansi backflush adalah ....", "opts": ["mencatat semua biaya bahan baku secara detail sejak pembelian hingga penyimpanan", "menghilangkan pencatatan rinci untuk setiap tahap produksi dan membebankan biaya langsung ke barang jadi", "mengalokasikan biaya overhead secara proporsional ke semua produk yang sedang diproses", "menggunakan metode rata-rata untuk menilai persediaan bahan baku"], "ans": 1}, {"id": 97, "q": "Penjurnalan yang tepat untuk mencatat premi lembur dalam akuntansi biaya adalah ....", "opts": ["Debit: Akun Tenaga Kerja Langsung, Kredit: Akun Kas", "Debit: Akun Overhead Pabrik, Kredit: Akun Utang Gaji", "Debit: Akun Persediaan Barang Dalam Proses, Kredit: Akun Utang Gaji", "Debit: Akun Tenaga Kerja Tidak Langsung, Kredit: Akun Persediaan Bahan Baku"], "ans": 1}, {"id": 98, "q": "Perusahaan membayar manfaat pensiun sebesar Rp50.000.000 kepada karyawan yang sudah pensiun. Penjurnalan yang tepat untuk mencatat transaksi ini adalah ....", "opts": ["Debit: Utang Pensiun Rp50.000.000, Kredit: Kas Rp50.000.000", "Debit: Beban Pensiun Rp50.000.000, Kredit: Kas Rp50.000.000", "Debit: Kas Rp50.000.000, Kredit: Beban Pensiun Rp50.000.000", "Debit: Beban Gaji Rp50.000.000, Kredit: Utang Pensiun Rp50.000.000"], "ans": 0}, {"id": 99, "q": "Dalam akuntansi biaya, premi lembur untuk tenaga kerja langsung biasanya dicatat sebagai bagian dari biaya produksi. Jika premi lembur sebesar Rp5.000.000, jurnal yang tepat untuk mencatat transaksi ini adalah ....", "opts": ["Debit: Kas Rp5.000.000, Kredit: Biaya Overhead Pabrik Rp5.000.000", "Debit: Biaya Tenaga Kerja Langsung Rp5.000.000, Kredit: Kas Rp5.000.000", "Debit: Biaya Overhead Pabrik Rp5.000.000, Kredit: Kas Rp5.000.000", "Debit: Kos Barang dalam Proses Rp5.000.000, Kredit: Biaya Overhead Pabrik Rp5.000.000"], "ans": 2}, {"id": 100, "q": "Ketika perusahaan membayar gaji dan upah karyawan, transaksi tersebut dicatat dengan ....", "opts": ["Debit: Gaji dan Upah, Kredit: Kas", "Debit: Utang Gaji dan Upah, Kredit: Biaya Gaji dan Upah", "Debit: Beban Gaji dan Upah, Kredit: Utang Gaji dan Upah", "Debit: Biaya Overhead Pabrik, Kredit: Kas"], "ans": 0}, {"id": 101, "q": "Dalam perencanaan produktivitas tenaga kerja, salah satu cara utama untuk meningkatkan produktivitas adalah ....", "opts": ["memberikan lebih banyak jam lembur kepada karyawan", "meningkatkan persediaan bahan baku untuk mengurangi waktu tunggu", "mengidentifikasi dan menghilangkan pemborosan dalam proses kerja", "mengurangi jumlah tenaga kerja untuk menekan biaya"], "ans": 2}, {"id": 102, "q": "Program gaji yang memberikan imbalan atas pencapaian kinerja lebih dikenal sebagai ....", "opts": ["sistem pembayaran gaji tetap bulanan", "sistem komisi berdasarkan penjualan", "pembayaran tunjangan transportasi dan makan", "sistem gaji pokok tanpa insentif"], "ans": 1}, {"id": 103, "q": "Dalam pembebanan kos overhead pabrik, nilai aktual tidak digunakan untuk pembebanan overhead karena ....", "opts": ["nilai aktual terlalu rendah untuk mencerminkan biaya sebenarnya", "nilai aktual hanya mencatat biaya tetap tanpa mempertimbangkan biaya variabel", "nilai aktual tidak tersedia hingga akhir periode, sehingga tidak praktis untuk pengendalian biaya selama periode berjalan", "nilai aktual sulit dihitung karena membutuhkan data historis dari beberapa periode"], "ans": 2}, {"id": 104, "q": "Karakteristik utama dari kos overhead pabrik dalam akuntansi biaya adalah ....", "opts": ["kos overhead pabrik terdiri dari biaya langsung yang mudah diidentifikasi dengan produk tertentu", "kos overhead pabrik hanya mencakup biaya bahan baku langsung dan tenaga kerja langsung", "kos overhead pabrik mencakup biaya tidak langsung yang tidak dapat diidentifikasi langsung dengan produk tertentu, seperti biaya pemeliharaan, listrik, dan penyusutan", "kos overhead pabrik selalu bersifat variabel dan berubah sesuai dengan volume produksi"], "ans": 2}, {"id": 105, "q": "Salah satu metode yang digunakan untuk menghitung tarif overhead pabrik adalah dengan membagi ....", "opts": ["total kos bahan baku dengan total produk yang dihasilkan", "total kos tenaga kerja langsung dengan jam kerja langsung", "total kos overhead yang dianggarkan dengan total aktivitas yang diharapkan", "total kos tenaga kerja tidak langsung dengan biaya bahan baku"], "ans": 2}, {"id": 106, "q": "Selisih antara overhead yang dibebankan dan overhead aktual dikenal dengan ....", "opts": ["overhead variabel", "overhead tetap", "selisih overhead", "beban overhead"], "ans": 2}, {"id": 107, "q": "Dokumen yang menjadi sumber pencatatan overhead pabrik dalam akuntansi biaya yaitu ....", "opts": ["faktur pembelian bahan baku dan catatan pembayaran upah tenaga kerja langsung", "laporan produksi harian dan catatan penerimaan bahan baku di gudang", "faktur utilitas, catatan penyusutan aset tetap, dan laporan pemeliharaan peralatan pabrik", "laporan penjualan dan pengiriman barang ke pelanggan"], "ans": 2}, {"id": 108, "q": "Cara yang benar untuk menjurnal selisih antara overhead pabrik yang dibebankan dengan overhead pabrik yang aktual pada akhir periode adalah ....", "opts": ["Debit: Akun Overhead Dibebankan dan Kredit: Akun Overhead Aktual dengan jumlah selisih", "Debit: Akun Overhead Aktual dan Kredit: Akun Overhead Dibebankan dengan jumlah selisih", "Debit: Akun Biaya Produksi dan Kredit: Akun Overhead Dibebankan dengan jumlah selisih", "Debit: Akun Overhead Dibebankan dan Kredit: Akun Pendapatan dengan jumlah selisih"], "ans": 0}, {"id": 109, "q": "Manfaat utama departementalisasi overhead pabrik dari sudut pandang akuntansi adalah ....", "opts": ["mengurangi total biaya overhead pabrik yang harus dicatat oleh perusahaan", "memungkinkan alokasi overhead yang lebih akurat berdasarkan aktivitas spesifik setiap departemen sehingga menghasilkan pembebanan biaya yang lebih sesuai", "menyederhanakan sistem pembebanan overhead dengan menggunakan satu tarif untuk seluruh departemen", "menghilangkan kebutuhan untuk mencatat overhead pabrik secara terpisah dari biaya bahan baku dan tenaga kerja"], "ans": 1}, {"id": 110, "q": "Prinsip utama dari departementalisasi overhead pabrik adalah ....", "opts": ["membebankan overhead secara langsung ke produk", "mengalokasikan overhead berdasarkan aktivitas atau departemen yang mengonsumsi sumber daya", "membagi overhead secara merata ke semua produk", "mengurangi overhead tetap dengan cara penghematan"], "ans": 1}, {"id": 111, "q": "Hubungan antara departemen jasa dan departemen produksi adalah ....", "opts": ["departemen produksi memberikan jasa kepada departemen jasa", "departemen jasa mendukung aktivitas departemen produksi dengan menyediakan layanan yang diperlukan", "departemen jasa mengalokasikan bahan baku ke departemen produksi", "departemen produksi menghitung tarif overhead untuk departemen jasa"], "ans": 1}, {"id": 112, "q": "Sebuah pabrik memiliki dua departemen, yaitu Departemen A dan Departemen B. Total biaya overhead yang harus dialokasikan adalah Rp50.000.000. Jam kerja langsung untuk Departemen A adalah 2.000 jam dan untuk Departemen B adalah 3.000 jam. Berapakah tarif overhead per jam kerja untuk masing-masing departemen jika overhead dialokasikan berdasarkan jam kerja langsung?", "opts": ["Rp10.000 untuk Departemen A dan Rp15.000 untuk Departemen B", "Rp12.000 untuk Departemen A dan Rp12.000 untuk Departemen B", "Rp10.000 untuk Departemen A dan Rp10.000 untuk Departemen B", "Rp15.000 untuk Departemen A dan Rp10.000 untuk Departemen B"], "ans": 2}, {"id": 113, "q": "Jika kos overhead departemen jasa adalah Rp60.000.000 dan dibagi ke dua departemen produksi berdasarkan jam kerja langsung, dengan Departemen A menggunakan 2.000 jam dan Departemen B menggunakan 3.000 jam, maka berapakah kos yang dibebankan ke Departemen A?", "opts": ["Rp24.000.000", "Rp36.000.000", "Rp40.000.000", "Rp20.000.000"], "ans": 0}, {"id": 114, "q": "Sebuah perusahaan memiliki dua departemen jasa: Departemen A dan Departemen B, dengan total kos overhead masing-masing sebesar Rp300.000.000 dan Rp200.000.000. Departemen A melayani 40% untuk Departemen B dan 60% untuk departemen produksi. Departemen B melayani 30% untuk Departemen A dan 70% untuk departemen produksi. Menggunakan metode simultan, berapa total overhead yang akan dialokasikan ke departemen produksi?", "opts": ["Rp550.000.000", "Rp580.000.000", "Rp500.000.000", "Rp600.000.000"], "ans": 2}, {"id": 115, "q": "Sistem Activity-Based Costing (ABC) paling tepat digunakan ketika ....", "opts": ["produk yang dihasilkan sedikit dan homogen", "overhead pabrik tidak terlalu signifikan dalam biaya produksi", "produk yang dihasilkan beragam dan overhead pabrik merupakan komponen biaya yang signifikan", "produk tidak melalui banyak tahapan produksi"], "ans": 2}, {"id": 116, "q": "Masalah utama yang dihadapi oleh sistem kos konvensional dalam mengalokasikan biaya overhead adalah ....", "opts": ["sistem konvensional terlalu rumit dan membutuhkan terlalu banyak data dari berbagai departemen", "sistem konvensional selalu menghasilkan biaya yang lebih rendah karena tidak mempertimbangkan biaya overhead secara keseluruhan", "sistem konvensional mengalokasikan biaya overhead secara merata ke semua produk tanpa memperhitungkan aktivitas spesifik yang mengonsumsi sumber daya, sehingga tidak mencerminkan penggunaan biaya secara akurat", "sistem konvensional mengalokasikan biaya overhead hanya berdasarkan biaya bahan baku yang digunakan, tanpa mempertimbangkan faktor lain"], "ans": 2}, {"id": 117, "q": "Salah satu kelemahan utama dari sistem akuntansi biaya konvensional adalah kesulitan dalam mengalokasikan biaya overhead pabrik secara tepat. Masalah utama dalam sistem kos konvensional terkait hal ini adalah ....", "opts": ["biaya overhead tidak teralokasi dengan benar ke produk-produk yang menggunakannya", "sistem ini terlalu rumit dan memerlukan banyak waktu untuk perhitungan", "sistem ini hanya cocok untuk produk dengan volume produksi yang tinggi", "tidak dapat menghitung biaya langsung secara efisien"], "ans": 0}, {"id": 118, "q": "Sebuah perusahaan memiliki dua aktivitas utama: pengaturan mesin (dengan biaya Rp100.000.000) dan pengawasan kualitas (dengan biaya Rp50.000.000). Jika Produk A membutuhkan 10 kali pengaturan mesin dan 20 kali pengawasan kualitas, dengan biaya setiap pengaturan mesin adalah Rp10.000.000 dan setiap pengawasan kualitas adalah Rp2.500.000, maka total kos overhead untuk Produk A adalah ....", "opts": ["Rp200.000.000", "Rp250.000.000", "Rp175.000.000", "Rp225.000.000"], "ans": 2}, {"id": 119, "q": "Sebuah perusahaan menggunakan sistem Activity-Based Costing (ABC) untuk menghitung biaya produksinya. Data berikut diberikan:\n• Aktivitas 1 (Pengaturan Mesin): Total biaya Rp40.000.000; penggerak biaya 200 kali pengaturan.\n• Aktivitas 2 (Inspeksi Kualitas): Total biaya Rp20.000.000; penggerak biaya 400 inspeksi.\n• Produk A: 50 pengaturan mesin, 100 inspeksi.\n\nBerapakah total kos overhead yang dialokasikan ke Produk A?", "opts": ["Rp10.000.000", "Rp20.000.000", "Rp15.000.000", "Rp30.000.000"], "ans": 2}, {"id": 120, "q": "Perusahaan X menggunakan sistem biaya berbasis aktivitas (ABC) untuk menghitung kos produksi. Dalam sistem ABC, biaya overhead pabrik dibebankan berdasarkan aktivitas-aktivitas tertentu yang dilakukan dalam proses produksi. Jika total biaya overhead pabrik adalah Rp500.000 dan ada 5 aktivitas utama dengan tarif sebagai berikut:\n• Aktivitas A: Rp100.000\n• Aktivitas B: Rp150.000\n• Aktivitas C: Rp80.000\n• Aktivitas D: Rp70.000\n• Aktivitas E: Rp100.000\n\nJika Produk Y menggunakan aktivitas A sebesar 2 unit, B 3 unit, dan C 1 unit, biaya overhead untuk Produk Y adalah ....", "opts": ["Rp700.000", "Rp330.000", "Rp500.000", "Rp450.000"], "ans": 0}];
+
+    let activeQuestions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const count = parseInt(document.getElementById('questionCount').value, 10);
+      const orderMode = document.getElementById('orderMode').value;
+      const shuffleOpts = document.getElementById('shuffleOptions').checked;
+
+      let pool = orderMode === 'random' ? shuffleArray(RAW_QUESTIONS) : [...RAW_QUESTIONS];
+      pool = pool.slice(0, count);
+
+      activeQuestions = pool.map(item => {
+        const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const finalOpts = shuffleOpts ? shuffleArray(indexedOpts) : indexedOpts;
+        return {
+          id: item.id,
+          q: item.q,
+          opts: finalOpts
+        };
+      });
+
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('liveScoreBadge').classList.remove('hidden');
+
+      buildPalette();
+      renderQuestion();
+    }
+
+    function buildPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+      activeQuestions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'num-chip';
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePalette() {
+      const chips = document.querySelectorAll('.num-chip');
+      chips.forEach((chip, idx) => {
+        chip.classList.remove('active', 'answered-ok', 'answered-err');
+        if (idx === currentIndex) chip.classList.add('active');
+        if (userAnswers[idx] !== null) {
+          const isOk = activeQuestions[idx].opts[userAnswers[idx]].isCorrect;
+          chip.classList.add(isOk ? 'answered-ok' : 'answered-err');
+        }
+      });
+
+      const correctCount = userAnswers.reduce((acc, ansIdx, i) => {
+        if (ansIdx !== null && activeQuestions[i].opts[ansIdx].isCorrect) return acc + 1;
+        return acc;
+      }, 0);
+      document.getElementById('liveScoreBadge').textContent = `Skor: ${correctCount} / ${activeQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      const item = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const chosenIdx = userAnswers[currentIndex];
+
+      document.getElementById('questionCounter').textContent = `Soal ${currentIndex + 1} dari ${total}`;
+      document.getElementById('originalNumTag').textContent = `Nomor Asli PDF: #${item.id}`;
+      document.getElementById('progressFill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById('questionText').textContent = item.q;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+
+        if (chosenIdx !== null) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === chosenIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => selectOption(idx);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const banner = document.getElementById('feedbackBanner');
+      if (chosenIdx !== null) {
+        const isCorrect = item.opts[chosenIdx].isCorrect;
+        const correctOpt = item.opts.find(o => o.isCorrect);
+        banner.className = `feedback-banner show ${isCorrect ? 'ok' : 'err'}`;
+        banner.textContent = isCorrect
+          ? '✓ Jawaban Benar!'
+          : `✗ Kurang Tepat. Jawaban yang benar: ${correctOpt.text}`;
+      } else {
+        banner.className = 'feedback-banner';
+      }
+
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').textContent =
+        currentIndex === total - 1 ? 'Lihat Hasil Akhir →' : 'Selanjutnya →';
+
+      updatePalette();
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIndex] = optIdx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      activeQuestions.forEach((item, idx) => {
+        const ansIdx = userAnswers[idx];
+        const correctOpt = item.opts.find(o => o.isCorrect);
+
+        if (ansIdx === null) {
+          unanswered++;
+          reviewList.innerHTML += `
+            <div class="review-item">
+              <p><strong>No. ${idx + 1} (Asli #${item.id}):</strong> ${item.q}</p>
+              <p style="color: var(--warning); font-size: 0.9rem;">Status: Belum dijawab</p>
+              <p style="color: #34d399; font-size: 0.92rem;"><strong>Kunci Jawaban:</strong> ${correctOpt.text}</p>
+            </div>`;
+        } else if (item.opts[ansIdx].isCorrect) {
+          correct++;
+        } else {
+          wrong++;
+          reviewList.innerHTML += `
+            <div class="review-item">
+              <p><strong>No. ${idx + 1} (Asli #${item.id}):</strong> ${item.q}</p>
+              <p style="color: #f87171; font-size: 0.9rem;"><strong>Jawabanmu:</strong> ${item.opts[ansIdx].text}</p>
+              <p style="color: #34d399; font-size: 0.92rem;"><strong>Kunci Jawaban:</strong> ${correctOpt.text}</p>
+            </div>`;
+        }
+      });
+
+      if (wrong === 0 && unanswered === 0) {
+        reviewList.innerHTML = `<div class="review-item" style="text-align:center; color:#34d399;">Luar biasa! Semua jawaban benar sempurna.</div>`;
+      }
+
+      const pct = Math.round((correct / activeQuestions.length) * 100);
+      document.getElementById('finalPercentage').textContent = `${pct}%`;
+      document.getElementById('statCorrect').textContent = `Benar: ${correct}`;
+      document.getElementById('statWrong').textContent = `Salah: ${wrong}`;
+      document.getElementById('statUnanswered').textContent = `Kosong: ${unanswered}`;
+
+      let msg = "Perlu latihan lagi, yuk ulangi materi yang masih salah!";
+      if (pct >= 85) msg = "Sangat Siap UAS! Penguasaan materi sudah sangat baik.";
+      else if (pct >= 70) msg = "Bagus! Tinggal pertajam beberapa konsep lagi.";
+      document.getElementById('gradeMessage').textContent = msg;
+    }
+
+    function resetToStart() {
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('liveScoreBadge').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
