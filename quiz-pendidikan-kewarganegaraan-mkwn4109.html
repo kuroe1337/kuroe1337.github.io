@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif - Pendidikan Kewarganegaraan (MKWN4109)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --warning: #f59e0b;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin-top: 6px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    .setup-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .setup-box label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    select, .checkbox-row {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      font-weight: 500;
+      white-space: pre-line;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .option-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-banner {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-bg);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .feedback-banner.err {
+      background: var(--danger-bg);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .palette-toggle {
+      margin-top: 20px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 8px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .num-chip {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .num-chip.active {
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .num-chip.answered-ok {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #34d399;
+    }
+
+    .num-chip.answered-err {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #f87171;
+    }
+
+    .score-card {
+      text-align: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+    }
+
+    .score-big {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .review-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .review-item p {
+      margin-bottom: 8px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">MATA KULIAH UT • MKWN4109</span>
+        <h1>Pendidikan Kewarganegaraan</h1>
+      </div>
+      <div id="liveScoreBadge" class="badge hidden">Skor: 0 / 0</div>
+    </header>
+
+    <!-- SCREEN 1: SETUP -->
+    <section id="startScreen">
+      <p style="color: var(--muted); line-height: 1.6;">
+        Latihan soal interaktif berbasis kisi-kisi <strong>MKWN4109 (150 Soal)</strong>. Pilih jumlah soal dan mode latihan sebelum memulai.
+      </p>
+
+      <div class="setup-grid">
+        <div class="setup-box">
+          <label for="questionCount">Jumlah Soal</label>
+          <select id="questionCount">
+            <option value="15">15 Soal (Latihan Cepat)</option>
+            <option value="30" selected>30 Soal (Standar)</option>
+            <option value="50">50 Soal (Simulasi UAS)</option>
+            <option value="150">Semua 150 Soal</option>
+          </select>
+        </div>
+
+        <div class="setup-box">
+          <label for="orderMode">Urutan Soal</label>
+          <select id="orderMode">
+            <option value="random" selected>Acak (Random)</option>
+            <option value="sequential">Berurutan (No. 1 - 150)</option>
+          </select>
+        </div>
+
+        <div class="setup-box">
+          <label>Opsi Tambahan</label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="shuffleOptions" checked />
+            <span>Acak posisi pilihan A/B/C/D</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn" onclick="startQuiz()">Mulai Kuis Sekarang</button>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-meta">
+        <span id="questionCounter">Soal 1 dari 30</span>
+        <span id="originalNumTag">Asli #1</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback-banner" id="feedbackBanner"></div>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">← Sebelumnya</button>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-secondary" onclick="finishQuiz()">Selesai & Lihat Nilai</button>
+          <button class="btn" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <div class="palette-toggle">
+        <div style="font-size: 0.85rem; color: var(--muted); font-weight: 600;">Navigasi Nomor Soal:</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT -->
+    <section id="resultScreen" class="hidden">
+      <div class="score-card">
+        <div style="color: var(--muted); font-weight: 600;">HASIL LATIHAN KAMU</div>
+        <div class="score-big" id="finalPercentage">0%</div>
+        <div id="gradeMessage" style="font-size: 1.05rem; font-weight: 600;"></div>
+        <div class="stats-row">
+          <span class="stat-pill" style="background: var(--success-bg); color: #34d399;" id="statCorrect">Benar: 0</span>
+          <span class="stat-pill" style="background: var(--danger-bg); color: #f87171;" id="statWrong">Salah: 0</span>
+          <span class="stat-pill" style="background: var(--card-2); color: var(--muted);" id="statUnanswered">Kosong: 0</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <h3>Pembahasan Jawaban Salah / Kosong</h3>
+        <button class="btn" onclick="resetToStart()">Ulangi Kuis</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "q": "Fenomena banjir yang sering melanda kawasan perkotaan menunjukkan pentingnya keterlibatan warga negara dalam menjaga lingkungan sesuai nilai kewarganegaraan yang tepat adalah ....", "opts": ["menjaga kebersihan lingkungan dengan membuang sampah pada tempatnya", "meningkatkan kepedulian sosial melalui gotong royong membersihkan saluran air", "menumbuhkan sikap disiplin dengan menaati peraturan lalu lintas di jalan raya", "memperkuat rasa nasionalisme melalui partisipasi upacara bendera di sekolah"], "ans": 0}, {"id": 2, "q": "Dalam proses pembelajaran Pendidikan Kewarganegaraan, mahasiswa dibimbing untuk menginternalisasi nilai-nilai kebangsaan yang tercermin dalam sikap sehari-hari, maka contoh kompetensi yang diharapkan setelah mengikuti mata kuliah ini adalah ....", "opts": ["mampu mengutamakan kepentingan bangsa di atas kepentingan pribadi dalam pengambilan keputusan", "mampu memanfaatkan kebebasan berpendapat untuk memperkuat persatuan bangsa", "mampu berpartisipasi aktif dalam kegiatan masyarakat untuk mendukung pembangunan nasional", "mampu menyelesaikan masalah pribadi tanpa melibatkan orang lain"], "ans": 0}, {"id": 3, "q": "Dalam era globalisasi, perguruan tinggi memiliki peran strategis dalam membentuk karakter mahasiswa melalui Pendidikan Kewarganegaraan yang dapat dipahami sebagai ....", "opts": ["pembelajaran untuk menumbuhkan kesadaran hukum dan tanggung jawab sosial", "pengajaran yang mengutamakan keterampilan praktis sosial mahasiswa", "proses penanaman nilai-nilai kebangsaan dan penguatan identitas nasional", "program akademik yang berfokus pada penanaman daya saing global"], "ans": 2}, {"id": 4, "q": "Ketahanan nasional Indonesia dirumuskan berdasarkan Asta Gatra. Aspek sosial dari Asta Gatra adalah ....", "opts": ["kependudukan", "kekayaan alam", "geografi", "ideologi"], "ans": 0}, {"id": 5, "q": "Hak yang dimiliki oleh setiap manusia perlu dijaga, dihormati, dan dijunjung tinggi oleh siapa pun termasuk juga oleh negara, tujuannya adalah ....", "opts": ["menjaga nama baik Indonesia di mata dunia", "demi penghormatan terhadap harkat dan martabat manusia", "menjunjung tinggi hukum dan aturan perundang-undangan", "melatih moralitas manusia"], "ans": 1}, {"id": 6, "q": "Menurut Ketetapan MPR No. VII/MPR/2001, tujuan nasional negara Indonesia yakni ....", "opts": ["melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia", "terwujudnya masyarakat Indonesia yang religius, manusiawi, bersatu, demokratis, adil, sejahtera, maju, mandiri, serta baik dan bersih dalam penyelenggaraan negara", "memajukan kesejahteraan umum dan mencerdaskan kehidupan bangsa", "mensejahterakan dan mencerdaskan rakyat"], "ans": 1}, {"id": 7, "q": "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 memuat berbagai ketentuan yang menjadi rujukan formal dalam penyelenggaraan Pendidikan Kewarganegaraan di perguruan tinggi, sehingga landasan yuridis yang tepat untuk kegiatan tersebut adalah ....", "opts": ["Pasal 27 ayat (1) UUD NRI Tahun 1945 yang menegaskan setiap warga negara bersamaan kedudukannya di dalam hukum", "Pasal 31 ayat (3) UUD NRI Tahun 1945 yang mengamanatkan pemerintah mengusahakan dan menyelenggarakan satu sistem pendidikan nasional", "Pasal 28E ayat (3) UUD NRI Tahun 1945 yang menjamin kebebasan berserikat, berkumpul, dan mengeluarkan pendapat", "Pasal 34 ayat (1) UUD NRI Tahun 1945 yang menyatakan fakir miskin dan anak terlantar dipelihara oleh negara"], "ans": 1}, {"id": 8, "q": "Pada awal kemerdekaan, pemerintah Indonesia menetapkan mata pelajaran Pendidikan Pancasila dan Kewarganegaraan di sekolah-sekolah untuk memperkuat identitas bangsa. Salah satu landasan historisnya adalah ....", "opts": ["terbentuknya organisasi Budi Utomo sebagai pelopor pergerakan nasional", "diadakannya Kongres Pemuda II yang menghasilkan Sumpah Pemuda", "lahirnya UUD Negara Republik Indonesia Tahun 1945 sebagai konstitusi negara", "penandatanganan Perjanjian Linggarjati antara Indonesia dan Belanda"], "ans": 1}, {"id": 9, "q": "Segala upaya untuk mempertahankan Negara Kesatuan Republik Indonesia dengan cara meningkatkan kesadaran berbangsa dan bernegara, menanamkan kecintaan terhadap tanah air, serta berperan aktif dalam memajukan bangsa dan negara, merupakan pengertian dari bela negara secara ....", "opts": ["fisik", "subjektif", "nonfisik", "objektif"], "ans": 2}, {"id": 10, "q": "Ketika pemerintah desa mengajak masyarakat bergotong royong membersihkan lingkungan, hal tersebut mencerminkan ruang lingkup Pendidikan Kewarganegaraan yang berkaitan dengan ....", "opts": ["pengembangan sikap peduli terhadap kehidupan bersama", "pemahaman pentingnya kebebasan berekspresi pribadi", "peningkatan kesadaran terhadap keberagaman budaya lokal", "penguatan nilai persaingan dalam kehidupan masyarakat"], "ans": 0}, {"id": 11, "q": "Dalam kehidupan masyarakat yang semakin kompleks, penerapan nilai-nilai Pancasila menjadi pedoman penting untuk menjaga keharmonisan sosial, sehingga penerapan ruang lingkup Pendidikan Kewarganegaraan dapat diartikan sebagai ....", "opts": ["usaha menumbuhkan kesadaran warga negara untuk taat hukum dan menghormati hak orang lain", "kegiatan membina sikap kritis terhadap kebijakan pemerintah dan partisipasi dalam pemecahan masalah publik", "upaya mengembangkan rasa tanggung jawab sosial dan kepedulian terhadap lingkungan sekitar", "tindakan mengutamakan kepentingan pribadi di atas kepentingan umum dalam pengambilan keputusan"], "ans": 2}, {"id": 12, "q": "Di sebuah kampus, seorang mahasiswa non-Muslim diberikan kesempatan menggunakan aula untuk merayakan hari raya agamanya. Sikap ini mencerminkan penerapan nilai ....", "opts": ["kesadaran hukum dalam masyarakat", "prinsip musyawarah untuk mufakat", "bela negara dalam kehidupan kampus", "hak asasi manusia, khususnya kebebasan beragama"], "ans": 3}, {"id": 13, "q": "Pada masa Presiden Sukarno, pemerintah menempatkan Pancasila dalam kurikulum Pendidikan Kewarganegaraan untuk memperkuat ideologi negara di tengah situasi politik yang dinamis, sehingga penerapannya dalam pembelajaran dilakukan melalui ....", "opts": ["penanaman nilai-nilai dasar Pancasila dalam setiap materi ajar PKn", "pengintegrasian prinsip-prinsip Pancasila ke dalam pembahasan politik dan ekonomi nasional", "pembiasaan sikap warga negara yang selaras dengan sila-sila Pancasila melalui kegiatan sekolah", "penghapusan materi non-Pancasila untuk memastikan keseragaman ideologi di semua lembaga pendidikan"], "ans": 0}, {"id": 14, "q": "Pada masa pemerintahan Presiden Sukarno, Pancasila digunakan dalam kurikulum Pendidikan Kewarganegaraan untuk menanamkan kesadaran berbangsa dan mendukung semangat perjuangan bangsa. Berdasarkan konteks tersebut, peran Pancasila dalam kurikulum Pendidikan Kewarganegaraan pemerintahan Presiden Sukarno adalah ....", "opts": ["menghapus pengajaran sejarah kemerdekaan Indonesia", "menggantikan seluruh ajaran agama dengan nilai-nilai Pancasila", "untuk membentuk kesadaran sosial dan mempunyai semangat revolusioner", "menjadikan Pancasila sebagai alat legitimasi pemerintahan demokrasi liberal"], "ans": 2}, {"id": 15, "q": "Pada masa pemerintahan Presiden Sukarno, arah kebijakan Pendidikan Kewarganegaraan dipengaruhi oleh sistem politik yang menekankan ideologi tertentu sehingga kebijakan tersebut lebih condong pada ....", "opts": ["penguatan nilai-nilai demokrasi liberal sebagai dasar kehidupan berbangsa", "penerapan ideologi Nasakom sebagai landasan pembinaan kewarganegaraan", "penekanan pada nilai-nilai otonomi daerah sebagai arah pendidikan politik", "pengembangan sistem multipartai yang berorientasi pada persaingan terbuka"], "ans": 1}, {"id": 16, "q": "Dalam geostrategi, sistem politik Indonesia adalah demokrasi Pancasila yang berciri ....", "opts": ["individualis", "kompetisi", "liberal", "kekeluargaan"], "ans": 3}, {"id": 17, "q": "Pada masa Orde Baru, pemerintah menerapkan Pendidikan Kewarganegaraan sebagai bagian dari strategi pembentukan karakter bangsa yang berorientasi pada stabilitas nasional, sehingga fokus utamanya dapat dipahami sebagai ....", "opts": ["menanamkan kesetiaan terhadap Pancasila sebagai ideologi negara", "meningkatkan keterampilan teknis dalam bidang pembangunan ekonomi", "memperkuat komitmen terhadap nilai-nilai demokrasi liberal", "mengembangkan sikap kritis terhadap kebijakan pemerintahan"], "ans": 0}, {"id": 18, "q": "Pada masa Orde Baru, Pancasila dijadikan landasan utama dalam kurikulum Pendidikan Kewarganegaraan untuk membentuk karakter bangsa. Fungsi utama penempatan Pancasila tersebut adalah ....", "opts": ["memperkuat kesadaran berbangsa dan bernegara yang berlandaskan nilai luhur", "menanamkan semangat persatuan dan kesatuan dalam kehidupan bermasyarakat", "membentuk sikap taat hukum dan disiplin sebagai wujud pengamalan nilai dasar", "mengurangi pengaruh nilai-nilai luar yang tidak sesuai dengan budaya nasional"], "ans": 0}, {"id": 19, "q": "Pada era Reformasi, Pendidikan Kewarganegaraan berfungsi sebagai sarana strategis untuk menumbuhkan kesadaran politik warga negara. Peran yang paling tepat dari Pendidikan Kewarganegaraan dalam memperkuat demokrasi di era tersebut adalah ....", "opts": ["menumbuhkan kemampuan warga negara untuk berpartisipasi aktif dalam pengambilan keputusan politik", "mengajarkan keterampilan teknis pemerintahan agar warga mampu mengelola lembaga negara", "memperkuat sikap kritis warga negara terhadap kebijakan pemerintah secara demokratis", "membatasi ruang gerak warga negara agar lebih patuh terhadap peraturan yang ada"], "ans": 0}, {"id": 20, "q": "Pada era Reformasi, penguatan materi Pendidikan Kewarganegaraan diarahkan pada pemahaman nilai-nilai demokrasi dan hak asasi manusia sebagai dasar kehidupan berbangsa, sehingga topik yang perlu diidentifikasi secara prioritas adalah ....", "opts": ["pemantapan kesadaran konstitusional dan supremasi hukum", "peneguhan prinsip persatuan dalam keragaman budaya bangsa", "penguatan etika politik dan tanggung jawab warga negara", "peningkatan keterampilan komunikasi lintas bahasa daerah"], "ans": 0}, {"id": 21, "q": "Pada era reformasi di Indonesia terjadi perubahan paradigma dalam Pendidikan Kewarganegaraan. Salah satu perubahan yang terjadi adalah ....", "opts": ["penekanan pada pengembangan partisipasi aktif, kesadaran hukum, dan penghormatan terhadap hak", "menjadikan PPKn sebagai mata kuliah pilihan tanpa tujuan pembentukan karakter", "meningkatkan kesadaran warga negara akan hak dan kewajiban", "mengutamakan pengembangan digital nilai kebangsaan"], "ans": 0}, {"id": 22, "q": "Dalam kehidupan berbangsa, setiap negara memiliki unsur dan karakteristik tertentu yang membedakannya dari organisasi lainnya, sehingga negara dapat dipahami sebagai ....", "opts": ["kesatuan masyarakat yang mendiami wilayah tertentu dan diatur oleh pemerintah yang berdaulat", "perkumpulan individu yang memiliki kesamaan minat dan tujuan dalam bidang tertentu", "organisasi politik yang memiliki kekuasaan untuk mengatur masyarakat dalam suatu wilayah tetap", "komunitas global yang tidak terikat oleh batas wilayah atau kedaulatan tertentu"], "ans": 0}, {"id": 23, "q": "Definisi negara dapat berbeda-beda sesuai dengan pandangan para ahli. Menurut Hobbes, pengertian negara adalah ....", "opts": ["hasil kontrak sosial ketika individu menyerahkan sebagian hak pribadinya untuk memperoleh perlindungan dan keamanan", "organisasi tertinggi dalam suatu wilayah yang memiliki kekuasaan sah untuk mengatur masyarakat demi kepentingan bersama", "negara merupakan badan politik yang dibentuk oleh masyarakat untuk melindungi hak-hak individu", "kumpulan masyarakat yang tinggal di suatu wilayah tertentu"], "ans": 0}, {"id": 24, "q": "Dalam kehidupan berbangsa, setiap wilayah yang memiliki kedaulatan dan diakui secara hukum internasional disebut sebagai suatu ....", "opts": ["komunitas politik yang memiliki pemerintahan berdaulat atas suatu wilayah tertentu", "kelompok masyarakat yang memiliki kesamaan budaya dan bahasa sebagai identitas utama", "organisasi yang dibentuk untuk mengatur kehidupan bersama di dalam suatu wilayah tertentu", "perserikatan masyarakat yang terbentuk hanya karena adanya kesepakatan sementara antarkelompok"], "ans": 0}, {"id": 25, "q": "Seorang anak lahir dari ayah warga negara Indonesia dan ibu warga negara asing di wilayah Indonesia, kemungkinan status kewarganegaraannya adalah anak ....", "opts": ["memiliki kewarganegaraan ganda terbatas sesuai ketentuan undang-undang", "otomatis berstatus warga negara asing tanpa pengecualian", "hanya dapat memilih kewarganegaraan setelah berusia dewasa", "secara mutlak menjadi warga negara Indonesia tanpa pilihan lain"], "ans": 0}, {"id": 26, "q": "Aspek dalam geostrategi dan geopolitik Indonesia tidak hanya berkaitan dengan kondisi geografis Negara Indonesia tetapi juga mencakup aspek-aspek kehidupan sosial sebagai berikut, kecuali ....", "opts": ["pendidikan", "pertahanan dan keamanan", "ekonomi", "politik"], "ans": 0}, {"id": 27, "q": "Dalam hukum internasional, setiap negara memiliki hak untuk menentukan siapa saja yang dapat menjadi warga negaranya. Salah satu asas yang digunakan untuk menentukan kewarganegaraan berdasarkan garis keturunan adalah ....", "opts": ["ius soli", "naturalisasi", "apatride", "ius sanguinis"], "ans": 3}, {"id": 28, "q": "Seorang anak lahir dari pasangan suami istri berkewarganegaraan berbeda yang tinggal di Indonesia, kondisi tersebut dapat dijadikan contoh asas kewarganegaraan yang menunjukkan asas kewarganegaraan ....", "opts": ["tunggal karena anak hanya mengikuti kewarganegaraan ayahnya", "ganda karena anak dapat memiliki kewarganegaraan ayah dan ibunya sekaligus", "tunggal karena anak secara otomatis mengikuti kewarganegaraan negara tempat lahirnya", "ganda karena anak harus memilih salah satu kewarganegaraan setelah berusia 18 tahun"], "ans": 1}, {"id": 29, "q": "Nares lahir di Indonesia dari ayah berkewarganegaraan Indonesia dan ibu berkewarganegaraan Jerman. Berdasarkan kemungkinan status kewarganegaraan, Nares dapat memiliki status ....", "opts": ["tanpa kewarganegaraan", "bipatrid", "apatride", "ius soli"], "ans": 1}, {"id": 30, "q": "Pengelolaan dan pemanfaatan sumber daya alam Indonesia harus dilaksanakan berdasarkan asas-asas sebagai berikut, kecuali ....", "opts": ["daya saing", "maksimal", "manfaat", "lestari"], "ans": 1}, {"id": 31, "q": "Kewajiban warga negara yang tidak diatur dalam UUD NRI Tahun 1945 Pasal 27, 28, dan 30 yaitu ....", "opts": ["kewajiban dalam usaha-usaha pertahanan dan keamanan negara", "menjunjung tinggi hukum dan segala peraturan yang berlaku", "menghormati hak dan kebebasan orang lain untuk berserikat", "melestarikan budaya bangsa secara berkelanjutan"], "ans": 3}, {"id": 32, "q": "Pancasila sering disebut sebagai way of life, weltanschauung, pandangan dunia, pandangan hidup, pegangan hidup, pedoman hidup, dan petunjuk hidup. Implikasi dari hal ini adalah ....", "opts": ["pemahaman tentang Pancasila sebagai pandangan hidup bangsa Indonesia berarti nilai-nilainya dipergunakan sebagai petunjuk hidup sehari-hari, seperti sebuah agama", "semua tingkah laku dan tindak perbuatan setiap manusia Indonesia harus dijiwai dan merupakan pancaran dari nilai-nilai semua sila Pancasila meskipun secara parsial dan terpisah-pisah", "Pancasila menjadi cita-cita moral bangsa yang memberikan pedoman dan kekuatan rohaniah bagi bangsa untuk berperilaku luhur dalam kehidupan individual saja", "semua tingkah laku dan tindak perbuatan setiap manusia Indonesia harus dijiwai dan merupakan pancaran dari nilai-nilai semua sila Pancasila"], "ans": 3}, {"id": 33, "q": "Seorang warga negara asing yang telah tinggal di Indonesia selama bertahun-tahun memenuhi syarat hukum tertentu dan diterima sebagai WNI merupakan salah satu bentuk dari proses naturalisasi yang dapat dicontohkan sebagai ....", "opts": ["memperoleh kewarganegaraan melalui pengajuan permohonan kepada pemerintah", "mempertahankan kewarganegaraan meskipun tinggal di luar negeri", "memperoleh kewarganegaraan secara otomatis karena kelahiran di wilayah negara", "mendapatkan kewarganegaraan karena pernikahan dengan warga negara"], "ans": 0}, {"id": 34, "q": "Saat mengikuti rapat warga, setiap peserta mendapat kesempatan menyampaikan pendapat serta diminta ikut menjaga kebersihan lingkungan bersama, hal ini merupakan contoh penerapan hak dan kewajiban warga negara dalam kehidupan bermasyarakat sebagai ....", "opts": ["mengemukakan pendapat dan menjaga kelestarian lingkungan", "memilih pemimpin dan menghormati perbedaan pendapat", "mendapatkan perlindungan hukum dan membayar pajak", "memperoleh pendidikan dan mematuhi peraturan lalu lintas"], "ans": 0}, {"id": 35, "q": "Priska rutin membayar pajak, menggunakan hak pilih dalam pemilu, dan menjaga kebersihan lingkungan di sekitar tempat tinggalnya. Perilaku tersebut menunjukkan penerapan ....", "opts": ["hanya hak warga negara", "tidak berkaitan dengan kewarganegaraan", "hanya kewajiban warga negara", "hak dan kewajiban warga negara"], "ans": 3}, {"id": 36, "q": "Seorang warga mengikuti kerja bakti membersihkan lingkungan bersama tetangga, hal tersebut mencerminkan penerapan hak dan kewajiban warga negara berupa ....", "opts": ["menjaga kebersihan lingkungan agar tercipta kenyamanan bersama", "melindungi warga lain dari ancaman bahaya di sekitar tempat tinggal", "mematuhi peraturan lalu lintas untuk keselamatan pengguna jalan", "menghargai perbedaan agama yang dianut oleh sesama masyarakat"], "ans": 0}, {"id": 37, "q": "Pancasila menekankan keseimbangan antara hak dan kewajiban warga negara. Dalam kehidupan sehari-hari, penerapan landasan filosofis tersebut tampak pada sikap ....", "opts": ["menuntut kebebasan berbicara", "memanfaatkan fasilitas umum", "menolak kewajiban membayar pajak karena merasa tidak menikmati hasilnya", "menggunakan hak untuk berpendapat sekaligus menghormati aturan yang berlaku"], "ans": 3}, {"id": 38, "q": "Seorang warga negara aktif mengikuti musyawarah desa untuk merumuskan peraturan lokal, kemudian mengajak tetangganya menaati hasil keputusan bersama tersebut; dalam konteks landasan filosofis hak dan kewajiban warga negara, tindakan tersebut mencerminkan ....", "opts": ["pemenuhan kewajiban moral tanpa memperhatikan hak pribadi", "pelaksanaan hak politik yang terintegrasi dengan etika sosial", "keselarasan antara kebebasan berpendapat dan tanggung jawab kolektif", "penerapan sikap patuh terhadap aturan tanpa keterlibatan partisipatif"], "ans": 2}, {"id": 39, "q": "Seorang remaja yang aktif menggunakan media sosial sering menemukan informasi yang belum tentu benar lalu memilih sikap yang mencerminkan kesadaran akan hak kebebasan berpendapat sekaligus kewajiban menjaga ketertiban masyarakat dapat ditunjukkan dengan ....", "opts": ["menyampaikan pendapat secara santun dengan menyertakan data yang valid", "mengajak teman-temannya menyebarkan semua informasi agar cepat diketahui banyak orang", "menggunakan kebebasan berbicara untuk mengkritisi isu dengan argumentasi yang logis", "memberikan komentar yang membangun dan menghargai pendapat berbeda orang lain"], "ans": 0}, {"id": 40, "q": "Landasan filosofis hak dan kewajiban warga negara Indonesia bersumber dari nilai-nilai dasar bangsa. Landasan tersebut adalah ....", "opts": ["Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional", "Peraturan Menteri Dalam Negeri tentang administrasi kependudukan", "Pancasila sebagai dasar negara dan pandangan hidup bangsa", "Keputusan Presiden tentang bela negara"], "ans": 2}, {"id": 41, "q": "Rasa keadilan dalam kehidupan berbangsa menuntut setiap orang memahami hubungan antara hak dan kewajiban warga negara, maka landasan filosofis yang mendasari hak dan kewajiban warga negara dapat dipahami sebagai ....", "opts": ["pengakuan bahwa setiap manusia memiliki martabat yang sama sebagai makhluk ciptaan Tuhan", "penegasan bahwa aturan hukum harus ditegakkan tanpa pandang bulu kepada seluruh warga negara", "pemahaman bahwa partisipasi warga negara dalam kehidupan bernegara bersifat sukarela tanpa paksaan", "keyakinan bahwa kebebasan individu hanya diatur oleh kepentingan kelompok mayoritas semata"], "ans": 0}, {"id": 42, "q": "Dalam Pembukaan UUD NRI Tahun 1945 terdapat gagasan yang menjadi dasar hubungan timbal balik antara negara dan warga negara; hal ini menunjukkan bahwa landasan filosofis hak dan kewajiban warga negara adalah ....", "opts": ["penghormatan terhadap martabat manusia sebagai dasar kehidupan bernegara", "pengakuan bahwa setiap warga negara memiliki peran dalam mencapai tujuan negara", "keyakinan bahwa negara wajib memenuhi kebutuhan rakyatnya secara adil", "kesadaran bahwa warga negara bebas bertindak tanpa batas dari negara"], "ans": 1}, {"id": 43, "q": "Berikut yang bukan termasuk personal rights yaitu hak kebebasan untuk ....", "opts": ["bergerak, bepergian, atau berpindah-pindah tempat", "mengeluarkan atau menyatakan pendapat", "memilih dan aktif di organisasi atau perkumpulan", "mengadakan perjanjian kontrak"], "ans": 3}, {"id": 44, "q": "Dalam kajian Pendidikan Kewarganegaraan, pemahaman tentang identitas nasional menjadi landasan penting untuk membentuk persatuan; identitas nasional dapat diuraikan sebagai ....", "opts": ["simbol-simbol negara yang digunakan dalam upacara resmi kenegaraan", "ciri khas suatu bangsa yang membedakannya dari bangsa lain", "kesamaan bahasa, budaya, dan sejarah yang dimiliki seluruh warga negara", "nilai-nilai yang hanya berlaku pada sebagian kelompok masyarakat tertentu"], "ans": 1}, {"id": 45, "q": "Setiap bangsa memiliki unsur-unsur tertentu yang membuatnya berbeda dari bangsa lain, seperti bahasa, budaya, sejarah, dan simbol kebangsaan. Unsur-unsur tersebut berkaitan dengan pengertian identitas nasional yaitu ....", "opts": ["ciri khas suatu bangsa yang mencerminkan kepribadian dan kebudayaannya", "nilai-nilai pribadi yang dianut oleh setiap warga negara", "sifat individu yang menonjol dalam kehidupan masyarakat", "aturan hukum yang berlaku dalam suatu negara"], "ans": 0}, {"id": 46, "q": "Perdebatan publik mengenai upaya memperkuat jati diri bangsa sering dikaitkan dengan kemampuan membedakan unsur-unsur pembentuk identitas nasional, maka bentuk identitas nasional yang tepat untuk dijadikan dasar penguatan karakter bangsa Indonesia adalah ....", "opts": ["bahasa Indonesia sebagai bahasa persatuan yang menjadi pemersatu seluruh suku bangsa", "tari tradisional daerah yang menjadi ekspresi estetika masyarakat lokal", "batik sebagai karya budaya yang diakui dunia internasional", "permainan rakyat tradisional yang diwariskan secara turun-temurun"], "ans": 0}, {"id": 47, "q": "Saat mengkaji Pendidikan Kewarganegaraan, muncul perdebatan di kelas terkait perbedaan simbol negara dan identitas nasional yang mencakup nilai, norma, dan budaya bersama seluruh warga, sehingga bentuk-bentuk identitas nasional dapat dirinci sebagai ....", "opts": ["simbol-simbol negara yang mencerminkan kedaulatan dan persatuan bangsa", "bahasa persatuan yang menjadi sarana komunikasi lintas suku dan daerah", "konstitusi negara yang memuat landasan hukum kehidupan berbangsa dan bernegara", "sejarah perjuangan bangsa yang menjadi sumber inspirasi semangat kebangsaan"], "ans": 0}, {"id": 48, "q": "Dalam kehidupan berbangsa, identitas nasional tidak hanya tampak dalam unsur budaya, tetapi juga dalam simbol, dasar negara, dan semboyan yang diterima sebagai penanda resmi bangsa Indonesia. Berdasarkan hal tersebut, manakah kelompok unsur berikut yang paling tepat menunjukkan bentuk-bentuk identitas nasional Indonesia?", "opts": ["kebijakan pemerintah, hubungan diplomatik, dan keputusan politik luar negeri", "Bendera Merah Putih, Pancasila, dan semboyan Bhinneka Tunggal Ika", "lagu daerah, pakaian adat, dan kebiasaan individu dalam keluarga", "bahasa asing, teknologi modern, dan sistem ekonomi global"], "ans": 1}, {"id": 49, "q": "Pancasila berperan penting dalam membentuk jati diri bangsa Indonesia di tengah keragaman budaya dan etnis, sehingga sebagai identitas nasional Pancasila dapat dipahami sebagai ....", "opts": ["landasan persatuan bangsa yang mengikat seluruh elemen masyarakat", "pedoman moral yang memandu perilaku warga negara dalam kehidupan sehari-hari", "simbol pemersatu yang mencerminkan nilai dan cita-cita bangsa Indonesia", "alat kekuasaan yang digunakan untuk menekan perbedaan pendapat di masyarakat"], "ans": 2}, {"id": 50, "q": "Ketika bangsa Indonesia menghadapi tantangan globalisasi, Pancasila berfungsi sebagai identitas nasional yang tercermin melalui ....", "opts": ["pengakuan terhadap kebinekaan yang dipersatukan dalam nilai persatuan", "penerimaan terhadap budaya asing tanpa mempertahankan budaya bangsa", "penguatan rasa cinta tanah air yang diwujudkan dalam sikap nasionalisme", "penghormatan terhadap kemanusiaan dengan menjunjung tinggi nilai keadilan"], "ans": 0}, {"id": 51, "q": "Pancasila disebut sebagai identitas nasional Indonesia karena ....", "opts": ["membedakan bangsa Indonesia dengan bangsa lain melalui nilai-nilai luhur yang dimilikinya", "sama dengan ideologi negara-negara Asia Tenggara", "menjadi dasar hukum tertulis negara", "hanya berlaku bagi generasi muda"], "ans": 0}, {"id": 52, "q": "Dalam kehidupan bermasyarakat, masih sering dijumpai perilaku intoleransi terhadap perbedaan agama dan budaya. Padahal, bangsa Indonesia menjunjung tinggi prinsip Bhinneka Tunggal Ika. Jika dilihat dari perspektif Pancasila sebagai identitas nasional, sikap intoleransi tersebut menunjukkan ....", "opts": ["adanya kesenjangan antara nilai ideal Pancasila dan praktik sosial di masyarakat", "identitas nasional tidak lagi relevan untuk masyarakat modern", "Pancasila hanya berlaku pada aspek politik saja", "Pancasila sudah dilaksanakan dengan baik"], "ans": 0}, {"id": 53, "q": "Gerakan digitalisasi pelayanan publik di Indonesia semakin menuntut penerapan nilai Pancasila agar tetap mencerminkan jati diri bangsa, penerapan yang paling tepat untuk mencerminkan identitas Indonesia ditunjukkan melalui ....", "opts": ["pengembangan layanan digital yang menekankan musyawarah warga secara daring sebelum kebijakan diluncurkan", "penerapan sistem keamanan data berbasis teknologi yang menumbuhkan rasa percaya masyarakat terhadap pemerintah", "penguatan literasi digital masyarakat dengan menanamkan nilai gotong royong dalam penggunaan teknologi", "penerapan regulasi digital yang menekankan kepentingan individu dibandingkan kepentingan bersama"], "ans": 2}, {"id": 54, "q": "Pelaksanaan musyawarah dalam pengambilan keputusan bersama pada tingkat desa sering mencerminkan penerapan sila keempat Pancasila; kondisi tersebut menunjukkan bahwa pelaksanaan Pancasila sebagai identitas bangsa Indonesia berarti ....", "opts": ["menempatkan kepentingan bersama di atas kepentingan pribadi dengan semangat demokrasi", "memaksakan pendapat mayoritas tanpa mempertimbangkan suara minoritas", "menghargai setiap perbedaan pandangan sebagai bagian dari kesatuan bangsa", "mengedepankan kebebasan individu di atas kesepakatan bersama"], "ans": 0}, {"id": 55, "q": "Dalam konteks pembangunan desa yang mengedepankan musyawarah warga untuk menentukan prioritas program, penerapan Pancasila sebagai identitas nasional Indonesia dalam kehidupan sehari-hari tercermin melalui ....", "opts": ["mengutamakan keputusan bersama demi kepentingan seluruh warga desa", "memberikan ruang seluas-luasnya bagi pendapat yang bermanfaat bagi mayoritas", "menyelaraskan keputusan desa dengan prinsip persatuan dan keadilan sosial", "mengedepankan program desa yang menguntungkan kelompok tertentu saja"], "ans": 0}, {"id": 56, "q": "Di era globalisasi, banyak generasi muda lebih menggemari budaya asing dibandingkan budaya lokal. Hal ini berpotensi melemahkan jati diri bangsa Indonesia. Jika Anda diminta memberikan solusi berdasarkan Pancasila sebagai identitas nasional, langkah strategis yang paling tepat adalah ....", "opts": ["melarang masuknya semua budaya asing ke Indonesia", "membiarkan budaya asing berkembang bebas tanpa batas", "menggantikan budaya lokal dengan budaya asing agar lebih modern", "mengembangkan budaya lokal yang sesuai dengan nilai Pancasila sambil menyaring budaya asing yang positif"], "ans": 3}, {"id": 57, "q": "Kondisi maraknya ujaran kebencian di media sosial menuntut penerapan Pancasila sebagai identitas nasional Indonesia untuk menguatkan harmoni sosial yang tepat adalah ....", "opts": ["menumbuhkan budaya menghargai perbedaan dengan mengedepankan dialog yang beradab", "memperkuat sikap acuh terhadap pendapat orang lain agar tidak menimbulkan konflik terbuka", "membangun kesadaran kolektif menjaga persatuan dengan menyaring informasi sebelum dibagikan", "mengutamakan loyalitas kepada kelompok sendiri untuk mempertahankan identitas yang homogen"], "ans": 0}, {"id": 58, "q": "Sistem politik modern memandang demokrasi sebagai mekanisme untuk menyalurkan aspirasi rakyat sekaligus menjaga keteraturan kehidupan bernegara, sehingga demokrasi dapat dipahami sebagai sistem pemerintahan yang ....", "opts": ["menjamin partisipasi rakyat dalam pengambilan keputusan", "menempatkan kekuasaan sepenuhnya pada kepala negara", "menjunjung kesetaraan hak dan kebebasan warga negara", "mengutamakan musyawarah dalam setiap kebijakan publik"], "ans": 0}, {"id": 59, "q": "Dalam sistem politik modern, demokrasi memiliki sejumlah prinsip dasar yang menjadi landasan pelaksanaannya; prinsip umum demokrasi dapat dipahami sebagai ....", "opts": ["pembatasan kekuasaan pemerintah melalui mekanisme hukum yang jelas", "keterlibatan aktif warga negara dalam proses pengambilan keputusan publik", "penolakan terhadap partisipasi warga dalam proses politik yang berlangsung", "penghormatan terhadap hak asasi manusia dalam setiap pengambilan kebijakan"], "ans": 1}, {"id": 60, "q": "Dalam sistem demokrasi, prinsip rule of law menegaskan bahwa penyelenggaraan negara harus tunduk pada hukum. Makna prinsip rule of law adalah ....", "opts": ["semua tindakan negara harus berdasarkan hukum", "hukum hanya berlaku bagi warga negara biasa", "pemimpin berwenang membuat aturan tanpa batas", "pejabat negara dapat dikecualikan dari ketentuan hukum"], "ans": 0}, {"id": 61, "q": "Meningkatnya partisipasi masyarakat dalam proses politik menjadi indikator penting praktik demokrasi, sehingga prinsip yang paling tepat mencerminkan kondisi tersebut adalah ....", "opts": ["kedaulatan rakyat yang menjamin kekuasaan berada di tangan masyarakat", "persamaan hukum yang menekankan keadilan di hadapan aturan negara", "pemisahan kekuasaan yang memastikan fungsi pemerintahan berjalan seimbang", "kebebasan berpendapat yang memberikan ruang menyampaikan aspirasi politik"], "ans": 0}, {"id": 62, "q": "Pada suatu negara yang menganut sistem demokrasi modern, berbagai prinsip perlu dijalankan agar kekuasaan tidak disalahgunakan; prinsip yang paling tepat untuk menjaga akuntabilitas kekuasaan adalah adanya ....", "opts": ["pembatasan kekuasaan melalui konstitusi yang disepakati bersama", "partisipasi aktif warga negara dalam proses pengambilan keputusan", "penghormatan terhadap hak asasi manusia tanpa diskriminasi", "pengawasan kekuasaan oleh kelompok oposisi yang tidak diakui negara"], "ans": 0}, {"id": 63, "q": "Sebuah negara menyelenggarakan pemilihan umum secara langsung. Namun, setelah pemilu berlangsung, masyarakat jarang dilibatkan dalam pembahasan kebijakan, akses informasi publik terbatas, dan aspirasi warga kurang diperhatikan dalam proses pemerintahan. Berdasarkan uraian tersebut, prinsip demokrasi yang belum sepenuhnya diterapkan adalah ....", "opts": ["supremasi hukum dan independensi yudikatif", "kedaulatan rakyat dan partisipasi aktif dalam pemerintahan", "pemisahan kekuasaan antara lembaga legislatif dan eksekutif", "persamaan hak dan kewajiban warga negara di hadapan hukum"], "ans": 1}, {"id": 64, "q": "Beberapa negara di dunia mengadopsi model demokrasi yang berbeda sesuai konteks sosial-budayanya; prinsip universal demokrasi yang dapat diterapkan untuk menjaga legitimasi pemerintahan adalah ....", "opts": ["menegakkan partisipasi aktif warga dalam pengambilan keputusan", "menjamin kebebasan berpendapat tanpa diskriminasi", "memastikan pemilu berlangsung bebas, jujur, dan adil", "menghapuskan sistem perwakilan untuk memperkuat kontrol rakyat"], "ans": 2}, {"id": 65, "q": "Berikut ini yang bukan termasuk tiga kelompok etnis di Belgia yang saling berebut pengaruh dan dominasi dalam aspek budaya adalah suku ....", "opts": ["Vlaam", "Vallon", "minoritas Belgia berbahasa Jerman", "Viking"], "ans": 3}, {"id": 66, "q": "Beberapa negara menerapkan sistem demokrasi dengan berbagai karakteristik. Di Amerika Serikat, kebebasan sipil dijamin secara luas, namun partisipasi pemilih dalam pemilu nasional cenderung rendah. Di Swedia, pemerintah menjamin transparansi informasi publik dan partisipasi masyarakat dalam pengambilan kebijakan sangat tinggi. Di Turki, pemilu tetap berlangsung secara reguler, tetapi kebebasan pers dan oposisi politik mengalami pembatasan. Berdasarkan uraian tersebut, manakah pernyataan yang paling tepat dalam menelaah pelaksanaan prinsip-prinsip demokrasi di negara-negara tersebut?", "opts": ["Setiap negara menerapkan semua prinsip demokrasi secara utuh sesuai standar internasional", "Demokrasi di berbagai negara selalu identik dengan sistem multipartai dan pemilihan langsung", "Negara-negara demokrasi modern tidak mengalami kendala dalam menjamin hak sipil dan politik warganya", "Pelaksanaan demokrasi di berbagai negara dipengaruhi oleh konteks sosial-politik, sehingga penerapan prinsip-prinsipnya bisa berbeda-beda"], "ans": 3}, {"id": 67, "q": "Pada masa reformasi, berbagai bentuk demokrasi di Indonesia mengalami perkembangan seiring dengan perubahan sistem pemerintahan; bentuk demokrasi yang berlaku di Indonesia saat ini adalah demokrasi ....", "opts": ["berdasarkan kedaulatan rakyat dengan prinsip perwakilan", "terpimpin yang mengutamakan peran sentral pemimpin negara", "berdasarkan musyawarah untuk mencapai mufakat", "parlementer dengan supremasi parlemen atas eksekutif"], "ans": 0}, {"id": 68, "q": "Sistem demokrasi di Indonesia sejak kemerdekaan mengalami beberapa perubahan, penerapan demokrasi terpimpin pada masa Presiden Soekarno menunjukkan bentuk demokrasi yang berorientasi pada kepemimpinan pusat, maka bentuk demokrasi yang dimaksud adalah demokrasi ....", "opts": ["liberal dengan dominasi parlemen", "terpimpin dengan kekuasaan presiden kuat", "parlementer dengan pengaruh partai politik", "Pancasila dengan asas musyawarah mufakat"], "ans": 1}, {"id": 69, "q": "Integrasi nasional merupakan penyatuan bagian-bagian yang berbeda dari suatu masyarakat menjadi suatu keseluruhan yang lebih utuh atau memadukan masyarakat-masyarakat kecil yang banyak jumlahnya menjadi suatu bangsa. Hal ini merupakan pengertian integrasi nasional menurut ....", "opts": ["Undang-Undang Dasar Negara Republik Indonesia Tahun 1945", "GBHN", "Taniredja dkk. (2009)", "Kamus Besar Bahasa Indonesia"], "ans": 3}, {"id": 70, "q": "Sistem pemerintahan Indonesia pada masa berlakunya UUD 1945 sebelum amandemen menempatkan kedaulatan rakyat sepenuhnya di tangan Majelis Permusyawaratan Rakyat, kondisi tersebut mencerminkan sistem demokrasi yang berlaku di Indonesia yaitu demokrasi ....", "opts": ["liberal", "terpimpin", "parlementer", "Pancasila"], "ans": 3}, {"id": 71, "q": "Negara disebut juga sebagai lembaga sosial karena ....", "opts": ["bekerja tanpa pamrih dengan sukarela", "berperan dalam melayani masyarakat dalam berbagai bentuk kegiatan", "tidak mencari keuntungan untuk memperkaya pemegang kekuasaan negara", "semua kehidupan bermasyarakat diatur"], "ans": 1}, {"id": 72, "q": "Indonesia telah mengalami beberapa perubahan sistem demokrasi sejak proklamasi kemerdekaan tahun 1945. Pada masa awal kemerdekaan, sistem pemerintahan dijalankan sesuai UUD 1945, namun kemudian mengalami perubahan menjadi sistem parlementer ketika UUDS 1950 diberlakukan. Setelah Dekret Presiden 5 Juli 1959, Indonesia memasuki masa demokrasi terpimpin yang berlangsung hingga tahun 1965. Berdasarkan pemahaman tersebut, sistem demokrasi yang berlaku di Indonesia pada masa berlakunya UUDS 1950 adalah demokrasi ....", "opts": ["liberal dengan sistem presidensial yang stabil dan efektif", "parlementer yang memberikan kekuasaan besar kepada presiden", "terpimpin yang dikendalikan oleh presiden sebagai pusat kekuasaan", "parlementer dengan kekuasaan eksekutif berada di bawah pengawasan legislatif"], "ans": 3}, {"id": 73, "q": "Sejak reformasi 1998, Indonesia menjalankan sistem demokrasi Pancasila dengan berbagai perbaikan kelembagaan. Pemilu dilaksanakan secara langsung, partisipasi masyarakat meningkat, kebebasan pers dijamin, dan adanya otonomi daerah memberikan ruang bagi masyarakat untuk ikut serta dalam proses pemerintahan. Namun, di sisi lain, praktik politik uang, rendahnya kualitas representasi wakil rakyat, serta munculnya konflik kepentingan masih menjadi masalah serius dalam pelaksanaan demokrasi. Berdasarkan uraian tersebut, analisis yang paling tepat terkait pelaksanaan demokrasi di Indonesia adalah demokrasi di Indonesia ....", "opts": ["bersifat otoriter karena pemerintah masih membatasi kebebasan masyarakat untuk berpartisipasi", "telah berhasil dijalankan tanpa adanya hambatan karena semua prinsip demokrasi sudah dipenuhi", "identik dengan sistem liberal yang menekankan kebebasan individu tanpa memperhatikan nilai-nilai Pancasila", "berjalan sesuai prinsip kedaulatan rakyat, tetapi masih menghadapi tantangan serius dalam hal praktik politik dan representasi"], "ans": 3}, {"id": 74, "q": "Masa ketika pemikiran modern yang meletakkan akal budi atau rasio sebagai instrumen epistemologis yang utama hadir menggantikan masa kegelapan di Eropa disebut masa ....", "opts": ["Renaissance", "feodalisme", "post-modern", "kejayaan"], "ans": 0}, {"id": 75, "q": "Integrasi nasional berasal dari situasi dan kondisi masyarakat Indonesia yang ....", "opts": ["individualis", "sosialis", "liberalis", "majemuk"], "ans": 3}, {"id": 76, "q": "Indonesia pernah menerapkan beberapa sistem demokrasi sesuai dengan konstitusi yang berlaku pada setiap periode. Pada salah satu periode, pemerintahan dijalankan dengan menempatkan perdana menteri sebagai kepala pemerintahan yang bertanggung jawab kepada DPR. Sistem demokrasi tersebut diterapkan Indonesia pada masa demokrasi ....", "opts": ["parlementer berdasarkan UUDS 1950", "presidensial berdasarkan UUD 1945 periode awal kemerdekaan", "terpimpin setelah Dekret Presiden 5 Juli 1959", "Pancasila pada masa setelah reformasi"], "ans": 0}, {"id": 77, "q": "Integrasi nasional bagi bangsa Indonesia mutlak diperlukan karena karakteristik masyarakat Indonesia terdiri atas berbagai hal sebagai berikut, kecuali ....", "opts": ["keberagaman etnis", "kondisi sosial yang berbeda", "sumber daya alam yang beragam", "keanekaragaman budaya"], "ans": 2}, {"id": 78, "q": "Sistem pemerintahan di Indonesia menempatkan rakyat sebagai pemegang kedaulatan tertinggi melalui mekanisme pemilu yang dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil, bentuk demokrasi yang tercermin dari pernyataan tersebut yaitu demokrasi ....", "opts": ["Pancasila", "parlementer", "terpimpin", "liberal"], "ans": 0}, {"id": 79, "q": "Dalam kehidupan bernegara, setiap manusia memiliki hak dasar yang harus dihormati dan dilindungi tanpa membedakan latar belakangnya. Berdasarkan konsep Hak Asasi Manusia, pernyataan yang paling tepat adalah hak ....", "opts": ["yang melekat pada setiap individu sebagai anugerah Tuhan yang wajib dihormati, dijunjung tinggi, dan dilindungi oleh negara maupun masyarakat", "yang hanya berlaku bagi warga negara tertentu sesuai dengan aturan hukum yang berlaku di negaranya", "yang dapat dicabut sewaktu-waktu apabila bertentangan dengan kebijakan pemerintah", "yang diberikan oleh negara kepada warga negaranya untuk kepentingan politik semata"], "ans": 0}, {"id": 80, "q": "Hak Asasi Manusia merupakan hak dasar yang melekat pada diri setiap individu sejak lahir dan tidak dapat diganggu gugat oleh siapa pun, berdasarkan konsep ini maka sifat Hak Asasi Manusia yaitu ....", "opts": ["bersifat universal dan berlaku bagi seluruh umat manusia tanpa pengecualian", "diberikan oleh negara kepada warga negara yang taat pada aturan hukum", "dapat dicabut sementara oleh penguasa untuk kepentingan politik tertentu", "hanya berlaku pada masyarakat yang menjunjung tinggi nilai demokrasi"], "ans": 0}, {"id": 81, "q": "Dalam Pembukaan UUD 1945 termuat nilai-nilai yang menjadi dasar pengakuan martabat manusia; hal ini mencerminkan bahwa Hak Asasi Manusia dapat dipahami sebagai hak yang ....", "opts": ["berlaku karena adanya pengakuan dari pemerintah", "dimiliki setiap orang sejak lahir tanpa memandang perbedaan", "melekat pada setiap individu dan tidak dapat dicabut", "berlaku khusus bagi warga negara yang taat hukum"], "ans": 2}, {"id": 82, "q": "Dalam ajaran Islam, manusia dipandang sebagai makhluk yang memiliki martabat dan tanggung jawab moral. Oleh karena itu, perlindungan terhadap kehidupan, keadilan, kebebasan beragama, dan kehormatan manusia menjadi bagian penting dalam kehidupan sosial. Berdasarkan cara pandang Islam, Hak Asasi Manusia dipahami sebagai hak ....", "opts": ["dasar yang diberikan Allah SWT kepada semua manusia tanpa membedakan agama, ras, maupun kedudukannya", "sementara yang dapat dicabut apabila bertentangan dengan kepentingan politik suatu negara", "yang diberikan pemerintah kepada warga negara untuk kepentingan tertentu", "yang hanya berlaku bagi umat Islam yang taat menjalankan syariat agama"], "ans": 0}, {"id": 83, "q": "Dalam berbagai forum internasional, isu Hak Asasi Manusia sering dibahas dari perspektif beragam budaya dan agama, termasuk Islam yang memiliki pandangan tersendiri; pandangan Islam terhadap Hak Asasi Manusia dapat dipahami sebagai ....", "opts": ["penghormatan terhadap hak dasar manusia yang bersumber dari wahyu dan bersifat universal", "pengakuan atas kebebasan mutlak individu tanpa batas berdasarkan kesepakatan sosial", "penegasan hak-hak manusia yang dibatasi oleh kewajiban moral dan hukum syariah", "pembelaan terhadap hak individu yang hanya berlaku bagi kelompok tertentu dalam masyarakat"], "ans": 0}, {"id": 84, "q": "Pengakuan Hak Asasi Manusia dalam Islam bersumber dari wahyu Allah sedangkan The Universal Declaration of Human Rights (UDHR) lahir dari kesepakatan internasional, perbedaan dasar antara keduanya terletak pada ....", "opts": ["landasan normatif bersifat transendental dan rasional", "tujuan utama menegakkan keadilan dan persamaan", "ruang lingkup penerapan mencakup seluruh umat manusia", "orientasi penghargaan terhadap martabat individu"], "ans": 0}, {"id": 85, "q": "Berikut adalah contoh semangat rela berkorban untuk kepentingan bangsa dan negara, kecuali ....", "opts": ["gotong royong", "kerja mandiri", "kerja bakti", "kerja sosial"], "ans": 1}, {"id": 86, "q": "Kasus penembakan warga sipil di suatu daerah menimbulkan sorotan publik terhadap penerapan prinsip non-diskriminasi dalam penegakan hukum di Indonesia; langkah yang paling tepat untuk menganalisis kasus tersebut adalah ....", "opts": ["mengidentifikasi peran lembaga negara dalam memastikan proses hukum berjalan adil", "membandingkan penanganan kasus serupa di daerah lain untuk melihat konsistensi penegakan hukum", "menilai kesesuaian tindakan aparat dengan peraturan nasional dan instrumen HAM internasional", "mengkaji dampak sosial-ekonomi terhadap korban sebagai faktor utama penegakan hukum"], "ans": 2}, {"id": 87, "q": "Kasus penggusuran paksa warga di suatu daerah yang dilakukan tanpa prosedur hukum yang jelas dianggap bertentangan dengan prinsip hak atas tempat tinggal yang layak, berdasarkan situasi tersebut bentuk pelanggaran HAM yang terjadi yaitu ....", "opts": ["pembatasan hak politik melalui intervensi negara", "pelanggaran hak ekonomi, sosial, dan budaya masyarakat", "penyalahgunaan kewenangan aparat dalam menjaga keamanan", "pengabaian hak sipil berupa kebebasan menyampaikan pendapat"], "ans": 1}, {"id": 88, "q": "Dalam kajian ilmu politik, pengertian negara adalah ....", "opts": ["organisasi kekuasaan yang memiliki wilayah, rakyat, dan pemerintahan untuk mencapai tujuan bersama", "lembaga ekonomi yang memiliki kewenangan utama untuk mengatur perdagangan antarwarga", "kelompok masyarakat yang tinggal dalam suatu wilayah tertentu tanpa pemerintahan yang sah", "kesatuan masyarakat adat yang dipimpin oleh kepala suku berdasarkan tradisi setempat"], "ans": 0}, {"id": 89, "q": "Dalam diskusi kelas, dosen menampilkan peta dunia dan membahas peran organisasi internasional, kemudian meminta penjelasan tentang konsep negara; pengertian negara adalah ....", "opts": ["wilayah yang memiliki pemerintahan berdaulat dan diakui secara internasional", "kelompok masyarakat yang menetap di suatu wilayah tanpa sistem pemerintahan", "kesatuan politik yang memiliki penduduk tetap dan aturan yang berlaku", "komunitas yang hidup bersama tanpa batas wilayah yang jelas"], "ans": 0}, {"id": 90, "q": "Negara merupakan organisasi tertinggi yang memiliki kekuasaan mengatur masyarakat dalam suatu wilayah tertentu, berdasarkan pengertian tersebut maka yang dimaksud dengan negara yaitu ....", "opts": ["organisasi yang memiliki kedaulatan penuh dalam mengatur kehidupan masyarakat", "lembaga sosial yang hanya berfungsi memberikan perlindungan kepada rakyat", "perkumpulan individu yang bertujuan mencapai kepentingan pribadi bersama", "kelompok masyarakat yang terikat karena adanya kesamaan adat dan budaya"], "ans": 0}, {"id": 91, "q": "Negara berperan penting dalam menciptakan ketertiban masyarakat, menjaga keamanan, serta melindungi hak warga negaranya. Fungsi negara yang tampak dari uraian tersebut yaitu fungsi ....", "opts": ["pertahanan dan keamanan", "politik dan pemerintahan", "ekonomi dan pembangunan", "sosial dan budaya"], "ans": 0}, {"id": 92, "q": "Berikut yang bukan alasan mengapa pemilihan dalam negara demokrasi harus bersifat jujur, yaitu ....", "opts": ["transparansi di dalam semua prosesnya", "kepercayaan publik terhadap lembaga penyelenggara pemilu", "kepercayaan calon pemimpin terhadap publik", "legitimasi kekuasaan yang dipegang oleh pihak pemenang"], "ans": 2}, {"id": 93, "q": "Pada masa awal kemerdekaan, pembentukan Negara Indonesia dipengaruhi oleh berbagai faktor historis dan politis yang terjadi sebelumnya; berdasarkan hal tersebut, asal usul berdirinya Negara Indonesia dapat diuraikan sebagai ....", "opts": ["konsekuensi langsung dari perjanjian internasional yang sepenuhnya mengatur batas wilayah Indonesia", "perwujudan cita-cita kemerdekaan yang telah dirumuskan dalam berbagai kongres dan organisasi pergerakan nasional", "hasil perjuangan bangsa Indonesia melawan penjajahan yang dipadukan dengan kesepakatan politik para pendiri bangsa", "penetapan sepihak oleh pemerintah kolonial untuk memberikan kedaulatan penuh kepada rakyat Indonesia"], "ans": 2}, {"id": 94, "q": "Dalam suatu negara, konstitusi menjadi hukum dasar yang mengatur penyelenggaraan negara, pembagian kekuasaan, serta hubungan antara negara dan warga negara. Di Indonesia, bentuk konstitusi tertulis yang berlaku adalah ....", "opts": ["Ketetapan MPR", "Peraturan Menteri", "Keputusan Presiden", "UUD NRI Tahun 1945"], "ans": 3}, {"id": 95, "q": "Konstitusi menjadi dasar dalam mengatur penyelenggaraan negara serta menjamin hak-hak warga negara, pengertian konstitusi yang tepat yaitu ....", "opts": ["hukum dasar yang memuat aturan pokok mengenai organisasi negara", "peraturan pemerintah yang bersumber dari undang-undang dasar", "keputusan politik yang ditetapkan melalui kesepakatan antarpartai", "ketentuan adat yang dipertahankan sebagai pedoman kehidupan masyarakat"], "ans": 0}, {"id": 96, "q": "Sistem demokrasi yang membebankan tanggung jawab pelaksanaan pemerintahan kepada parlemen disebut demokrasi dengan sistem ....", "opts": ["parlementer", "presidensial", "demokrasi", "kekuasaan"], "ans": 0}, {"id": 97, "q": "Berikut yang bukan merupakan ciri-ciri sistem demokrasi yang dianut Negara Indonesia adalah ....", "opts": ["sistem demokrasi perwakilan", "mengedepankan musyawarah dalam mengambil keputusan", "penggunaan sistem pemisahan kekuasaan", "dijiwai oleh nilai-nilai Pancasila"], "ans": 2}, {"id": 98, "q": "Dalam negara demokratis, konstitusi tidak hanya memuat aturan dasar penyelenggaraan negara, tetapi juga mengatur hubungan antara pemerintah dan warga negara. Hakikat konstitusi dalam konteks tersebut adalah ....", "opts": ["alat politik yang digunakan sementara sesuai kepentingan penguasa", "peraturan khusus yang hanya mengatur keberadaan partai politik", "pedoman yang berlaku terbatas pada masa transisi pemerintahan", "dasar hukum yang menjamin hak warga negara dan membatasi kekuasaan pemerintah"], "ans": 3}, {"id": 99, "q": "Konstitusi merupakan kumpulan norma dasar yang mengatur penyelenggaraan negara dan menjamin hak-hak warga negara, sifat dari konstitusi yaitu ....", "opts": ["pedoman tertulis yang mengikat seluruh lembaga negara", "dokumen tidak resmi yang hanya bersifat pedoman moral", "aturan tambahan yang dapat diabaikan oleh pemerintah", "himpunan kebiasaan yang tidak memiliki sanksi hukum"], "ans": 0}, {"id": 100, "q": "Dalam negara demokratis, konstitusi berfungsi sebagai dasar pembatasan kekuasaan negara sekaligus jaminan perlindungan hak warga negara. Suatu kebijakan pemerintah dinilai sesuai dengan fungsi konstitusi apabila kebijakan tersebut ....", "opts": ["memberikan kebebasan pembentukan partai politik tanpa ketentuan hukum", "menjamin kebebasan warga negara untuk menyampaikan pendapat secara bertanggung jawab sesuai UUD 1945", "memberikan kewenangan kepada pemerintah untuk menetapkan keadaan darurat tanpa mekanisme hukum", "membatasi akses media massa agar kritik terhadap pemerintah dapat dikendalikan"], "ans": 1}, {"id": 101, "q": "Konstitusi negara tidak hanya menjadi sumber hukum tertinggi tetapi juga menjadi pedoman implementasi kebijakan publik yang memastikan hak dan kewajiban warga negara terlindungi, maka fungsi konstitusi yang paling mencerminkan hubungan ini yaitu ....", "opts": ["menetapkan struktur lembaga negara secara formal", "menjamin hak asasi warga negara dalam praktik hukum", "memberikan landasan historis bagi pembentukan undang-undang", "mengatur tata cara pemilihan umum secara administratif"], "ans": 1}, {"id": 102, "q": "Berdasarkan pengamatan terhadap peran konstitusi dalam menjaga stabilitas sistem politik, implementasi fungsi konstitusi yang mencerminkan pengendalian kekuasaan negara adalah ....", "opts": ["menjamin pembatasan kewenangan lembaga negara agar tidak melampaui mandat konstitusional", "memastikan proses legislasi berjalan sesuai dengan prosedur yang telah ditetapkan konstitusi", "mengarahkan kebijakan publik agar sejalan dengan nilai-nilai yang tercantum dalam pembukaan konstitusi", "memberikan ruang bagi pemerintah untuk mengambil keputusan tanpa memperhatikan ketentuan konstitusional"], "ans": 0}, {"id": 103, "q": "Tujuan dari dibentuknya suatu negara adalah sebagai berikut, kecuali ....", "opts": ["membangun tatanan kehidupan masyarakat agar teratur dan berjalan lebih baik", "menciptakan kehidupan yang serasi, selaras, dan seimbang antarkebutuhan manusia", "menciptakan kesatuan di antara orang-orang yang saling merasa setia kawan", "menjamin hak warga negara, perlindungan keamanan, dan perlakuan yang sama di depan hukum"], "ans": 2}, {"id": 104, "q": "Menurut Max Weber, salah satu ciri negara adalah adanya kewenangan yang sah untuk menggunakan kekuasaan memaksa dalam wilayah tertentu. Berdasarkan pandangan tersebut, negara dapat dipahami sebagai ....", "opts": ["lembaga yang memberikan kekuasaan mutlak kepada raja", "pemerintahan yang dijalankan tanpa aturan tertulis", "organisasi yang memiliki monopoli atas penggunaan kekerasan yang sah", "sistem pemerintahan yang hanya berfokus pada perlindungan kebebasan warga negara"], "ans": 2}, {"id": 105, "q": "Negara hukum menekankan bahwa setiap tindakan pemerintah harus sesuai dengan hukum yang berlaku. Menurut beberapa ahli, negara hukum juga memiliki ciri-ciri tertentu, maka pengertian negara hukum menurut ahli yang tepat adalah negara yang ....", "opts": ["mengutamakan supremasi hukum dan menjamin hak warga negara", "memberi kebebasan penuh kepada pemerintah untuk bertindak sewenang-wenang", "hanya mementingkan kepentingan ekonomi dibanding hak individu", "membatasi peran hukum hanya pada pengaturan administratif"], "ans": 0}, {"id": 106, "q": "Persatuan bangsa yang dibangun di atas keberagaman suku, budaya, dan bahasa memerlukan pemahaman tentang konsep penyatuan tersebut, maka integrasi nasional dapat diartikan sebagai ....", "opts": ["proses mempersatukan berbagai perbedaan dalam masyarakat menjadi satu kesatuan yang utuh", "usaha mempertahankan keberagaman budaya tanpa adanya penyatuan antarkelompok", "upaya menyatukan seluruh elemen bangsa untuk mencapai tujuan bersama", "tindakan menjaga identitas kelompok agar terpisah dari identitas nasional"], "ans": 0}, {"id": 107, "q": "Dalam kehidupan masyarakat Indonesia yang majemuk, integrasi nasional tampak ketika perbedaan suku, agama, budaya, dan daerah tidak menghalangi warga negara untuk bekerja sama sebagai satu bangsa. Contoh yang paling tepat menggambarkan pengertian integrasi nasional adalah ....", "opts": ["masyarakat dari berbagai suku bekerja sama dalam kegiatan warga untuk kepentingan bersama", "satu budaya daerah ditetapkan sebagai satu-satunya budaya yang diakui dalam kehidupan berbangsa", "setiap kelompok masyarakat hanya menjalankan tradisinya tanpa berinteraksi dengan kelompok lain", "warga memakai batik dalam setiap acara tanpa memahami nilai persatuan di dalamnya"], "ans": 0}, {"id": 108, "q": "Pada diskusi kelas mengenai persatuan bangsa, mahasiswa diminta menjelaskan konsep dasar yang menjadi landasan terbentuknya integrasi nasional; integrasi nasional dapat diartikan sebagai ....", "opts": ["proses mempersatukan berbagai perbedaan suku, budaya, dan wilayah dalam satu kesatuan bangsa", "upaya menjaga identitas kelompok tanpa mengutamakan kesatuan bangsa", "usaha membangun keselarasan antarwarga negara demi mencapai tujuan bersama", "tindakan mengurangi perbedaan daerah untuk menciptakan kebersamaan nasional"], "ans": 0}, {"id": 109, "q": "Indonesia memiliki masyarakat yang beragam dari segi suku, agama, budaya, dan daerah. Dalam kondisi tersebut, integrasi nasional menjadi penting karena berfungsi untuk ....", "opts": ["menghilangkan seluruh perbedaan budaya agar masyarakat menjadi seragam", "membatasi hubungan antarkelompok agar tidak terjadi perubahan sosial", "mengutamakan kepentingan daerah masing-masing dalam kehidupan berbangsa", "menjaga persatuan dan mencegah terjadinya disintegrasi atau perpecahan bangsa"], "ans": 3}, {"id": 110, "q": "Pentingnya integrasi nasional terlihat dari kemampuan suatu bangsa menjaga persatuan di tengah keberagaman budaya. Dalam hal ini, integrasi nasional dapat diartikan sebagai ....", "opts": ["proses menyatukan perbedaan agar tercipta kesamaan tujuan bersama", "upaya membangun kerja sama antarwarga negara untuk kepentingan bersama", "cara menjaga stabilitas sosial dan politik demi kelangsungan pembangunan", "penerapan sikap individualistis untuk mengutamakan kepentingan pribadi"], "ans": 0}, {"id": 111, "q": "Kesadaran masyarakat akan keberagaman suku, agama, dan budaya menjadi landasan penting bagi terciptanya persatuan bangsa yang berkelanjutan, sehingga integrasi nasional berarti ....", "opts": ["upaya menyatukan perbedaan menjadi kekuatan bersama untuk mencapai tujuan nasional", "proses menghilangkan seluruh perbedaan agar tercipta kesamaan dalam kehidupan berbangsa", "usaha membangun persatuan melalui penghargaan terhadap keragaman yang dimiliki bangsa", "strategi mempertahankan keutuhan negara dengan menekan pengaruh luar secara total"], "ans": 0}, {"id": 112, "q": "Tata kelola pemerintahan yang baik dan bersih merupakan konsep dari ....", "opts": ["desentralisasi", "good and clean governance", "demokrasi", "dekonsentrasi"], "ans": 1}, {"id": 113, "q": "Globalisasi membawa arus budaya asing yang masuk ke Indonesia. Jika masyarakat tidak selektif dalam menyaring budaya asing tersebut, maka ancaman yang muncul terhadap integrasi nasional adalah ....", "opts": ["runtuhnya identitas nasional dan melemahnya persatuan bangsa", "meningkatnya rasa cinta budaya lokal", "semakin kokohnya kepribadian bangsa", "terciptanya solidaritas antarwarga"], "ans": 0}, {"id": 114, "q": "Ketegangan politik di kawasan Asia Tenggara dapat memunculkan ancaman terhadap kedaulatan negara, kondisi tersebut berpotensi memengaruhi integrasi nasional karena ....", "opts": ["meningkatkan potensi konflik antarwarga yang berbeda latar belakang budaya", "mendorong semangat persatuan masyarakat dalam menghadapi tantangan eksternal", "memperkuat sikap eksklusif antarwilayah yang merasa terancam oleh luar negeri", "melemahkan koordinasi pemerintah pusat dengan daerah dalam menjaga stabilitas"], "ans": 0}, {"id": 115, "q": "Korupsi yang merajalela di berbagai sektor berpotensi mengganggu integrasi nasional karena ....", "opts": ["tingginya sikap intoleransi antarumat beragama", "memecah belah persatuan dan menimbulkan disintegrasi", "menurunkan kepercayaan publik dan menimbulkan ketidakadilan sosial", "kesenjangan ekonomi menimbulkan kecemburuan sosial dan tuntutan separatisme"], "ans": 2}, {"id": 116, "q": "Kedudukan Pembukaan UUD 1945 bagi bangsa Indonesia bersifat tetap dan tidak dapat diubah, hal ini dikarenakan ....", "opts": ["pasal-pasal UUD 1945 telah diubah", "sebagai wujud penghormatan terhadap hasil perjuangan bangsa", "merupakan kaidah yang fundamental terbentuknya negara", "telah disepakati oleh MPR RI tidak akan berubah"], "ans": 2}, {"id": 117, "q": "Konsep good governance tidak dapat dipisahkan dengan konsep reformasi secara keseluruhan karena ....", "opts": ["reformasi merupakan semangat dari good governance", "reformasi merupakan manifestasi semangat dari demokrasi", "good governance merupakan semangat yang diadopsi dari reformasi", "reformasi membawa semangat untuk merombak tata pemerintahan lama yang korup"], "ans": 3}, {"id": 118, "q": "Kesenjangan pembangunan antardaerah dapat menimbulkan rasa ketidakadilan dan melemahkan integrasi nasional. Upaya yang paling tepat untuk mengatasi ancaman tersebut adalah ....", "opts": ["meningkatkan literasi digital dan kemampuan berpikir kritis masyarakat", "melaksanakan pembangunan secara adil dan merata di seluruh daerah", "meningkatkan transparansi, penegakan hukum, dan akuntabilitas pejabat publik", "membangun dialog, meningkatkan kesejahteraan, dan mengedepankan pendekatan persuasif"], "ans": 1}, {"id": 119, "q": "Pendidikan Kewarganegaraan di era globalisasi menuntut warga negara memahami cara menjaga keutuhan bangsa dapat dipahami sebagai ....", "opts": ["menguatkan pendidikan karakter dan nasionalisme di lingkungan keluarga dan sekolah", "meningkatkan partisipasi masyarakat dalam kegiatan sosial dan politik secara aktif", "memperkuat kerja sama antardaerah dan komunitas dalam kegiatan ekonomi dan budaya", "mengabaikan konflik horizontal karena tidak berpengaruh terhadap persatuan bangsa"], "ans": 0}, {"id": 120, "q": "Ruang lingkup Pendidikan Kewarganegaraan terdiri atas 9 aspek. Berikut ini yang tidak termasuk aspek-aspek tersebut yaitu ....", "opts": ["wawasan nusantara", "demokrasi", "ketahanan nasional", "entrepreneurship"], "ans": 3}, {"id": 121, "q": "Berikut ini yang merupakan alasan otonomi daerah diterapkan adalah ....", "opts": ["banyaknya korupsi yang terjadi di Indonesia baik di tingkat pusat maupun daerah", "masyarakat kurang puas dengan kebijakan pemerintah pusat", "pemerintahan yang tidak terintegrasi dapat membawa pemerataan pembangunan sampai ke wilayah terluar Indonesia", "pemerintahan yang sentralistik tidak dapat membawa pemerataan pembangunan sampai ke wilayah-wilayah terluar Indonesia"], "ans": 3}, {"id": 122, "q": "Objek formal Pendidikan Kewarganegaraan berhubungan dengan ....", "opts": ["dimensi sistem ketatanegaraan yang menekankan pada hubungan antara warga negara dan negara", "manfaat yang didapat", "bersifat universal", "bidang sasaran atau bahan yang dikaji"], "ans": 0}, {"id": 123, "q": "Negara Kesatuan Republik Indonesia memiliki wilayah yang luas dan beragam budaya, maka Wawasan Nusantara dapat dipahami sebagai ....", "opts": ["pandangan yang menekankan kesatuan wilayah, bangsa, dan budaya Indonesia", "sikap yang mendorong persatuan antarwarga negara dalam keragaman wilayah", "konsep yang mengutamakan integrasi politik, ekonomi, dan sosial di seluruh nusantara", "pandangan yang menekankan kepentingan satu daerah di atas kepentingan nasional"], "ans": 0}, {"id": 124, "q": "Berdasarkan perkembangan sejarah bangsa, pemahaman tentang Wawasan Nusantara terbentuk melalui proses yang melibatkan berbagai pandangan terhadap kesatuan wilayah dan kehidupan berbangsa, sehingga dasar pemikirannya mencakup ....", "opts": ["kesadaran akan persatuan dan kesatuan seluruh wilayah Indonesia", "keinginan untuk memperkuat kerja sama antarnegara di kawasan Asia Tenggara", "tekad untuk mempertahankan identitas nasional di tengah keragaman daerah", "upaya memperluas wilayah kedaulatan di luar batas yang diakui secara internasional"], "ans": 0}, {"id": 125, "q": "Indonesia memiliki keragaman budaya, suku dan wilayah yang luas sehingga memerlukan pandangan yang menyatukan bangsa. Berdasarkan hal tersebut, Wawasan Nusantara bertujuan untuk ....", "opts": ["memelihara persatuan dan kesatuan bangsa melalui pemahaman keragaman", "mengintegrasikan kepentingan nasional dengan memperhatikan kondisi wilayah", "menegaskan identitas nasional sebagai bangsa yang majemuk", "menekankan dominasi satu kelompok tertentu dalam pengambilan keputusan"], "ans": 0}, {"id": 126, "q": "Wawasan Nusantara lahir dari kesepakatan politik bangsa Indonesia yang menekankan kesatuan wilayah dan kebhinekaan budaya sebagai modal persatuan, hakikat dasar pemikiran Wawasan Nusantara tercermin pada ....", "opts": ["pandangan geopolitik bangsa Indonesia terhadap diri dan lingkungannya", "sikap keterbukaan bangsa Indonesia dalam menerima seluruh kebudayaan asing", "prinsip pembangunan ekonomi nasional berdasarkan sistem pasar bebas global", "orientasi politik luar negeri Indonesia yang berpihak pada blok tertentu"], "ans": 0}, {"id": 127, "q": "Berikut ini yang bukan termasuk ruang lingkup materi dalam Pendidikan Kewarganegaraan adalah ....", "opts": ["demokrasi Indonesia", "konsep negara dan konstitusi", "asal usul Bahasa Indonesia", "otonomi daerah dan good and clean governance"], "ans": 2}, {"id": 128, "q": "Penerapan Wawasan Nusantara menekankan persatuan bangsa di tengah keberagaman, kondisi ini menunjukkan kaitannya dengan terciptanya kerukunan antarumat beragama yaitu ....", "opts": ["menjaga stabilitas sosial melalui sikap saling menghargai antarpemeluk agama", "membatasi pengaruh budaya asing agar tidak merusak tradisi keagamaan masyarakat", "memperkuat perbedaan identitas kelompok dengan menonjolkan ciri khas keagamaan tertentu", "mengedepankan kepentingan golongan mayoritas dalam menentukan kehidupan beragama"], "ans": 0}, {"id": 129, "q": "Dalam diskusi tentang peran Wawasan Nusantara, terlihat bagaimana kesadaran persatuan bangsa menjadi landasan sikap saling menghargai di tengah perbedaan keyakinan yang ada di masyarakat untuk membangun kerukunan antarumat beragama. Berdasarkan situasi tersebut, penerapan Wawasan Nusantara yang tepat dalam konteks kerukunan antarumat beragama tercermin melalui ....", "opts": ["menghormati semua tradisi keagamaan sebagai bagian dari kekayaan bangsa", "mengutamakan persaingan antarkelompok untuk menunjukkan keunggulan budaya", "membangun komunikasi lintas iman dengan semangat persaudaraan kebangsaan", "memperkuat identitas nasional melalui keterbukaan terhadap perbedaan kepercayaan"], "ans": 2}, {"id": 130, "q": "Pendidikan Kewarganegaraan di perguruan tinggi merupakan sumber nilai dan pedoman dalam pengembangan dan penyelenggaraan program studi serta berguna dalam mengantarkan mahasiswa memantapkan kepribadiannya sebagai manusia seutuhnya, hal ini merupakan .... Pendidikan Kewarganegaraan.", "opts": ["visi", "moto", "misi", "amanat"], "ans": 0}, {"id": 131, "q": "Konsep Wawasan Nusantara mengajarkan bahwa kepentingan bangsa harus ditempatkan di atas kepentingan pribadi dan golongan, penerapan prinsip ini terhadap integrasi nasional tercermin pada ....", "opts": ["perumusan kebijakan daerah yang berpihak hanya pada masyarakat lokal", "pembentukan sikap gotong royong dalam kehidupan bermasyarakat", "pelaksanaan kegiatan sosial yang mengutamakan kelompok tertentu", "penguatan solidaritas yang hanya berlaku pada lingkup keluarga"], "ans": 1}, {"id": 132, "q": "Di suatu daerah yang masyarakatnya beragam suku, agama, dan budaya, muncul ketegangan sosial akibat perbedaan kepentingan antarkelompok. Jika dianalisis berdasarkan Wawasan Nusantara, langkah yang paling tepat untuk memperkuat kerukunan dan integrasi nasional adalah ....", "opts": ["mengutamakan budaya kelompok mayoritas agar kehidupan masyarakat menjadi seragam", "memperbanyak aturan hukum untuk membatasi perbedaan dalam kehidupan masyarakat", "menyerahkan sepenuhnya penyelesaian konflik kepada aparat keamanan tanpa melibatkan masyarakat", "menanamkan kesadaran bahwa keberagaman merupakan kekayaan bangsa yang harus dijaga dalam bingkai persatuan"], "ans": 3}, {"id": 133, "q": "Perkembangan teknologi komunikasi dan transportasi memudahkan interaksi antarnegara. Berdasarkan fenomena tersebut, pengertian globalisasi dapat diuraikan sebagai ....", "opts": ["proses integrasi dunia melalui pertukaran budaya, ekonomi, dan informasi", "proses penyebaran ide, produk, dan inovasi secara internasional", "kondisi meningkatnya ketergantungan negara-negara dalam berbagai bidang", "keadaan di mana suatu negara menutup diri dari pengaruh luar"], "ans": 0}, {"id": 134, "q": "Globalisasi ditandai oleh semakin terbukanya hubungan antarnegara dalam berbagai bidang, seperti ekonomi, pendidikan, budaya, teknologi, dan lingkungan. Fenomena yang paling tepat menggambarkan proses globalisasi adalah ....", "opts": ["masyarakat Indonesia menikmati produk makanan cepat saji dari luar negeri", "mahasiswa Indonesia mengikuti perkuliahan daring dari universitas luar negeri", "pemerintah Indonesia menjalin kerja sama internasional di bidang lingkungan", "budaya lokal Indonesia dipromosikan melalui media sosial hingga dikenal masyarakat dunia"], "ans": 1}, {"id": 135, "q": "Globalisasi sering dipahami sebagai suatu proses yang menjadikan dunia semakin tanpa batas melalui perkembangan teknologi, komunikasi, dan interaksi antarnegara, pengertian yang tepat dari globalisasi yaitu ....", "opts": ["proses hubungan antarbangsa yang makin terbuka dalam berbagai bidang kehidupan", "upaya suatu negara menutup diri dari pengaruh budaya luar demi menjaga identitas nasional", "gerakan sosial untuk mengurangi kesenjangan antara kelompok masyarakat di dalam negeri", "kebijakan pemerintah dalam membatasi perdagangan internasional agar ekonomi lokal berkembang"], "ans": 0}, {"id": 136, "q": "Perkembangan teknologi informasi yang semakin cepat telah mempengaruhi pola komunikasi antarnegara sehingga globalisasi semakin intensif, kondisi tersebut menunjukkan bahwa salah satu dampak globalisasi adalah ....", "opts": ["meningkatnya arus pertukaran budaya antarbangsa secara luas", "berkembangnya kerja sama ekonomi internasional yang lebih terbuka", "bertambahnya peluang kerja lintas negara bagi tenaga terampil", "menurunnya interaksi masyarakat dunia akibat hambatan teknologi"], "ans": 0}, {"id": 137, "q": "Minat generasi muda terhadap budaya populer asing semakin meningkat, sedangkan ketertarikan mereka terhadap seni tradisional daerah cenderung menurun. Jika dianalisis dari perspektif globalisasi, dampak yang paling tepat dari fenomena tersebut adalah globalisasi ....", "opts": ["hanya berdampak positif karena generasi muda menjadi lebih terbuka terhadap budaya asing", "hanya berdampak negatif karena seluruh budaya asing pasti menghilangkan budaya lokal", "tidak berpengaruh terhadap budaya karena pilihan hiburan sepenuhnya merupakan selera pribadi", "membawa dampak ganda, yaitu memperluas akses terhadap budaya asing sekaligus menjadi tantangan dalam melestarikan budaya lokal"], "ans": 3}, {"id": 138, "q": "Globalisasi mempengaruhi pola produksi dan konsumsi masyarakat di berbagai negara, sehingga menuntut adaptasi strategi ekonomi yang tepat. Berdasarkan kondisi tersebut, strategi yang paling efektif untuk memanfaatkan globalisasi adalah ....", "opts": ["meningkatkan kualitas produk lokal agar mampu bersaing di pasar internasional", "memperluas jaringan bisnis melalui kerja sama dengan perusahaan asing", "memanfaatkan teknologi informasi untuk mempercepat distribusi dan pemasaran", "mengurangi interaksi dengan pasar global untuk menjaga kemandirian ekonomi"], "ans": 0}, {"id": 139, "q": "Ketahanan nasional sering dipahami secara sempit sebagai kekuatan militer. Padahal, ketahanan nasional berkaitan dengan kemampuan bangsa menghadapi berbagai ancaman, tantangan, hambatan, dan gangguan dalam seluruh aspek kehidupan nasional. Berdasarkan pengertian tersebut, ketahanan nasional adalah ....", "opts": ["kondisi dinamis bangsa yang mencakup ketahanan ideologi, politik, ekonomi, sosial budaya, pertahanan, dan keamanan secara menyeluruh", "kemampuan negara menjaga kedaulatan wilayah hanya melalui penguatan kekuatan militer dan pertahanan", "kebijakan pemerintah yang tidak berkaitan dengan aspek pertahanan dan keamanan negara", "kekuatan militer sebagai satu-satunya unsur utama dalam menjaga keberlangsungan bangsa"], "ans": 0}, {"id": 140, "q": "Ketahanan nasional mencerminkan kemampuan suatu negara untuk menghadapi berbagai ancaman dan tantangan yang datang dari dalam maupun luar negeri. Konsep ketahanan nasional yang utuh dapat dipahami sebagai ....", "opts": ["kemampuan negara untuk menjaga stabilitas politik, ekonomi, sosial, dan budaya agar tetap kokoh menghadapi berbagai ancaman", "kapasitas masyarakat dalam mendukung pembangunan nasional melalui partisipasi aktif di berbagai sektor kehidupan", "kesanggupan pemerintah dan masyarakat dalam memanfaatkan sumber daya nasional secara bijaksana untuk kepentingan bangsa", "kelemahan negara dalam menghadapi tekanan eksternal dan internal yang mengancam persatuan dan keamanan"], "ans": 0}, {"id": 141, "q": "Ketahanan nasional dipahami sebagai kondisi dinamis bangsa dalam menghadapi ancaman, tantangan, hambatan, serta gangguan. Pengertian tersebut menunjukkan bahwa ketahanan nasional adalah ....", "opts": ["kemampuan bangsa menjaga eksistensi dengan mengandalkan kekuatan militer semata", "upaya bangsa mewujudkan keuletan dan ketangguhan dalam mempertahankan kelangsungan hidup", "cara bangsa menolak intervensi asing tanpa memperhatikan faktor internal", "strategi bangsa meningkatkan kemakmuran ekonomi tanpa memperhatikan stabilitas politik"], "ans": 1}, {"id": 142, "q": "Kekayaan wilayah Nusantara baik potensial maupun efektif adalah modal dan milik bersama bangsa dan keperluan hidup sehari-hari harus tersedia merata di seluruh wilayah tanah air, merupakan makna Wawasan Nusantara dilihat sebagai kesatuan ....", "opts": ["politik", "sosial", "budaya", "ekonomi"], "ans": 3}, {"id": 143, "q": "Konsepsi ketahanan nasional di Indonesia pada awalnya berorientasi pada keamanan fisik negara, kemudian berkembang menjadi konsep menyeluruh yang mencakup aspek ideologi, politik, ekonomi, sosial, budaya, dan pertahanan keamanan. Perkembangan tersebut menunjukkan bahwa ketahanan nasional bersifat ....", "opts": ["statis dan berfokus pada kepentingan militer", "dinamis serta menyesuaikan dengan tantangan zaman", "pragmatis dan hanya menekankan aspek ekonomi", "normatif tanpa memperhatikan kondisi masyarakat"], "ans": 1}, {"id": 144, "q": "Pada masa awal kemerdekaan, ketahanan nasional Indonesia lebih banyak dipahami sebagai upaya mempertahankan negara dari ancaman fisik dan militer. Seiring perkembangan kehidupan berbangsa, konsep tersebut berkembang menjadi lebih luas dan mencakup berbagai aspek kehidupan nasional. Berdasarkan uraian tersebut, perkembangan konsepsi ketahanan nasional menunjukkan bahwa ketahanan nasional ....", "opts": ["berkembang menjadi konsep yang hanya menekankan aspek ekonomi dan politik", "berkembang tanpa mempertimbangkan aspek sosial budaya dalam kehidupan bangsa", "berubah hanya pada bidang pertahanan, sedangkan aspek lain tidak ikut berkembang", "bergeser dari fokus militer menuju pendekatan menyeluruh yang mencakup ipoleksosbudhankam"], "ans": 3}, {"id": 145, "q": "Geopolitik merupakan sistem politik terkait dengan demopolitik, ekonomi politik, sosiopolitik, dan kratopolitik. Pengertian ini disampaikan oleh ....", "opts": ["Friedrich Ratzel", "Rudolf Kjellen", "Karl Haushofer", "Hasan Habib"], "ans": 1}, {"id": 146, "q": "Berdasarkan perkembangan ancaman nonmiliter di wilayah perbatasan, analisis hubungan ketahanan nasional dengan Wawasan Nusantara yang tepat ditunjukkan melalui ....", "opts": ["peningkatan patroli keamanan laut oleh aparat untuk mengurangi penyelundupan lintas batas secara efektif", "pembentukan forum kerja sama antarprovinsi perbatasan guna mempererat integrasi sosial dan budaya masyarakat setempat", "pelaksanaan sosialisasi peraturan perundang-undangan oleh pemerintah daerah untuk meningkatkan kesadaran hukum masyarakat", "penerapan kebijakan pembangunan ekonomi daerah perbatasan secara terpadu untuk memperkuat kemandirian nasional"], "ans": 3}, {"id": 147, "q": "Indonesia menghadapi berbagai tantangan, seperti isu SARA dan ketimpangan pembangunan antardaerah. Dalam kondisi tersebut, Wawasan Nusantara diperlukan sebagai cara pandang kebangsaan untuk menjaga persatuan, sedangkan ketahanan nasional diperlukan untuk memperkuat kemampuan bangsa menghadapi ancaman. Berdasarkan uraian tersebut, hubungan antara Wawasan Nusantara dan ketahanan nasional adalah ....", "opts": ["Wawasan Nusantara hanya berkaitan dengan budaya sehingga tidak berpengaruh terhadap ketahanan nasional", "ketahanan nasional berdiri sendiri tanpa dipengaruhi cara pandang bangsa terhadap persatuan nasional", "Wawasan Nusantara menjadi landasan dalam memperkuat ketahanan nasional karena menumbuhkan persatuan dan kesatuan bangsa", "ketahanan nasional dan Wawasan Nusantara merupakan dua konsep terpisah sehingga tidak saling berkaitan dalam menjaga integrasi bangsa"], "ans": 2}, {"id": 148, "q": "Ketahanan nasional dalam perspektif Asta Gatra dipahami melalui delapan aspek kehidupan nasional. Berdasarkan konsep tersebut, pernyataan yang paling tepat tentang ketahanan nasional dalam perspektif Asta Gatra adalah ketahanan nasional ....", "opts": ["hanya ditentukan oleh aspek alamiah karena kondisi geografis dan sumber daya alam lebih dominan", "mencakup gabungan aspek alamiah atau Tri Gatra dan aspek sosial atau Panca Gatra yang saling memengaruhi", "hanya berlandaskan aspek sosial, seperti ideologi, politik, ekonomi, dan sosial budaya", "dalam Asta Gatra sama dengan kekuatan militer karena semua aspek diarahkan pada pertahanan negara"], "ans": 1}, {"id": 149, "q": "Indonesia sebagai negara kepulauan memiliki tantangan dalam menjaga integrasi wilayah yang memerlukan pendekatan ketahanan nasional berdasarkan Asta Gatra untuk memastikan keamanan dan kesejahteraan bangsa. Penerapan konsep ketahanan nasional yang memperhatikan ....", "opts": ["keseimbangan antara kondisi geografis dan kekuatan pertahanan negara", "hubungan harmonis antara sistem politik dan budaya masyarakat", "keterpaduan antara sumber daya alam dan ketahanan ekonomi", "dominasi faktor militer dibandingkan aspek sosial budaya"], "ans": 0}, {"id": 150, "q": "Mereka yang menguasai lautan akan menguasai perdagangan, dan mereka yang menguasai perdagangan akan menguasai dunia. Hal ini merupakan konsep dari wawasan ....", "opts": ["benua", "bahari", "dirgantara", "kombinasi"], "ans": 1}];
+
+    let activeQuestions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const count = parseInt(document.getElementById('questionCount').value, 10);
+      const orderMode = document.getElementById('orderMode').value;
+      const shuffleOpts = document.getElementById('shuffleOptions').checked;
+
+      let pool = orderMode === 'random' ? shuffleArray(RAW_QUESTIONS) : [...RAW_QUESTIONS];
+      pool = pool.slice(0, count);
+
+      activeQuestions = pool.map(item => {
+        const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const finalOpts = shuffleOpts ? shuffleArray(indexedOpts) : indexedOpts;
+        return {
+          id: item.id,
+          q: item.q,
+          opts: finalOpts
+        };
+      });
+
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('liveScoreBadge').classList.remove('hidden');
+
+      buildPalette();
+      renderQuestion();
+    }
+
+    function buildPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+      activeQuestions.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'num-chip';
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePalette() {
+      const chips = document.querySelectorAll('.num-chip');
+      chips.forEach((chip, idx) => {
+        chip.classList.remove('active', 'answered-ok', 'answered-err');
+        if (idx === currentIndex) chip.classList.add('active');
+        if (userAnswers[idx] !== null) {
+          const isOk = activeQuestions[idx].opts[userAnswers[idx]].isCorrect;
+          chip.classList.add(isOk ? 'answered-ok' : 'answered-err');
+        }
+      });
+
+      const correctCount = userAnswers.reduce((acc, ansIdx, i) => {
+        if (ansIdx !== null && activeQuestions[i].opts[ansIdx].isCorrect) return acc + 1;
+        return acc;
+      }, 0);
+      document.getElementById('liveScoreBadge').textContent = `Skor: ${correctCount} / ${activeQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      const item = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const chosenIdx = userAnswers[currentIndex];
+
+      document.getElementById('questionCounter').textContent = `Soal ${currentIndex + 1} dari ${total}`;
+      document.getElementById('originalNumTag').textContent = `Nomor Asli PDF: #${item.id}`;
+      document.getElementById('progressFill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById('questionText').textContent = item.q;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.text}</span>`;
+
+        if (chosenIdx !== null) {
+          btn.disabled = true;
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (idx === chosenIdx) btn.classList.add('wrong');
+        } else {
+          btn.onclick = () => selectOption(idx);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const banner = document.getElementById('feedbackBanner');
+      if (chosenIdx !== null) {
+        const isCorrect = item.opts[chosenIdx].isCorrect;
+        const correctOpt = item.opts.find(o => o.isCorrect);
+        banner.className = `feedback-banner show ${isCorrect ? 'ok' : 'err'}`;
+        banner.textContent = isCorrect
+          ? '✓ Jawaban Benar!'
+          : `✗ Kurang Tepat. Jawaban yang benar: ${correctOpt.text}`;
+      } else {
+        banner.className = 'feedback-banner';
+      }
+
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').textContent =
+        currentIndex === total - 1 ? 'Lihat Hasil Akhir →' : 'Selanjutnya →';
+
+      updatePalette();
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIndex] = optIdx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      activeQuestions.forEach((item, idx) => {
+        const ansIdx = userAnswers[idx];
+        const correctOpt = item.opts.find(o => o.isCorrect);
+
+        if (ansIdx === null) {
+          unanswered++;
+          reviewList.innerHTML += `
+            <div class="review-item">
+              <p><strong>No. ${idx + 1} (Asli #${item.id}):</strong> ${item.q}</p>
+              <p style="color: var(--warning); font-size: 0.9rem;">Status: Belum dijawab</p>
+              <p style="color: #34d399; font-size: 0.92rem;"><strong>Kunci Jawaban:</strong> ${correctOpt.text}</p>
+            </div>`;
+        } else if (item.opts[ansIdx].isCorrect) {
+          correct++;
+        } else {
+          wrong++;
+          reviewList.innerHTML += `
+            <div class="review-item">
+              <p><strong>No. ${idx + 1} (Asli #${item.id}):</strong> ${item.q}</p>
+              <p style="color: #f87171; font-size: 0.9rem;"><strong>Jawabanmu:</strong> ${item.opts[ansIdx].text}</p>
+              <p style="color: #34d399; font-size: 0.92rem;"><strong>Kunci Jawaban:</strong> ${correctOpt.text}</p>
+            </div>`;
+        }
+      });
+
+      if (wrong === 0 && unanswered === 0) {
+        reviewList.innerHTML = `<div class="review-item" style="text-align:center; color:#34d399;">Luar biasa! Semua jawaban benar sempurna.</div>`;
+      }
+
+      const pct = Math.round((correct / activeQuestions.length) * 100);
+      document.getElementById('finalPercentage').textContent = `${pct}%`;
+      document.getElementById('statCorrect').textContent = `Benar: ${correct}`;
+      document.getElementById('statWrong').textContent = `Salah: ${wrong}`;
+      document.getElementById('statUnanswered').textContent = `Kosong: ${unanswered}`;
+
+      let msg = "Perlu latihan lagi, yuk ulangi materi yang masih salah!";
+      if (pct >= 85) msg = "Sangat Siap UAS! Penguasaan materi sudah sangat baik.";
+      else if (pct >= 70) msg = "Bagus! Tinggal pertajam beberapa konsep lagi.";
+      document.getElementById('gradeMessage').textContent = msg;
+    }
+
+    function resetToStart() {
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('liveScoreBadge').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
