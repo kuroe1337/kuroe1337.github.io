@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Latihan ECON4101 - Pengantar Ekonomi Makro (44 Soal)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --accent: #0f766e;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .stats {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stats span {
+      color: var(--primary);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #115e59;
+    }
+
+    .score-banner {
+      display: none;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 18px 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .score-banner.show {
+      display: block;
+    }
+
+    .score-banner h2 {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      transition: border-color 0.2s;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      background: #e0e7ff;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .q-status.correct {
+      color: var(--correct-text);
+    }
+
+    .q-status.wrong {
+      color: var(--wrong-text);
+    }
+
+    .question-text {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #111827;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+
+    .option-item:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-item.correct {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .option-item.wrong {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+
+    .option-letter {
+      font-weight: 700;
+      min-width: 22px;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 28px;
+      padding-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      header { padding: 18px; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .controls { justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Latihan Ujian ECON4101 — Pengantar Ekonomi Makro</h1>
+      <p>Kumpulan 44 Soal Pilihan Ganda Lengkap dengan Koreksi Otomatis &amp; Pembahasan</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="stats">
+        Terjawab: <span id="answeredCount">0</span> / <span id="totalCount">44</span>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn-secondary" onclick="toggleShuffle()">Acak Urutan Soal</button>
+        <button type="button" class="btn-accent" onclick="toggleAllExplanations()">Tampilkan Semua Pembahasan</button>
+        <button type="button" class="btn-primary" onclick="submitQuiz()">Periksa Semua Jawaban</button>
+        <button type="button" class="btn-secondary" onclick="resetQuiz()">Ulangi Kuis</button>
+      </div>
+    </div>
+
+    <div id="scoreBanner" class="score-banner">
+      <h2 id="scoreText">Skor Anda: 0 / 44 (0%)</h2>
+      <p id="scoreDetail">Silakan tinjau pembahasan pada masing-masing nomor di bawah ini.</p>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <footer>
+      Bank Soal Latihan ECON4101 • Universitas Terbuka
+    </footer>
+  </div>
+
+  <script>
+    const originalQuestions = [
+  {
+    "id": 1,
+    "q": "Kebijakan yang mempengaruhi jumlah tabungan nasional adalah kebijakan....",
+    "options": [
+      "menstabilkan nilai tukar rupiah",
+      "penciptaan lapangan pekerjaan",
+      "anggaran defisit",
+      "mengurangi pembelanjaan"
+    ],
+    "answer": 2,
+    "explanation": "Tabungan nasional merupakan gabungan dari tabungan swasta dan tabungan pemerintah. Kebijakan fiskal berupa anggaran defisit (belanja pemerintah melebihi penerimaan pajak) secara langsung menurunkan tabungan pemerintah sehingga mengurangi jumlah tabungan nasional."
+  },
+  {
+    "id": 2,
+    "q": "Kebijakan memindahkan perbelanjaan adalah kebijakan yang diambil pemerintah untuk mengatasi masalah....",
+    "options": [
+      "menstabilkan nilai tukar rupiah",
+      "penciptaan lapangan pekerjaan",
+      "pengangguran dan defisit dalam neraca pembayaran",
+      "mengurangi pengeluaran"
+    ],
+    "answer": 2,
+    "explanation": "Kebijakan memindahkan perbelanjaan (expenditure-switching policy), seperti devaluasi atau pembatasan impor, bertujuan mengalihkan belanja masyarakat dari barang impor ke produk dalam negeri guna mengatasi defisit neraca pembayaran sekaligus mengurangi pengangguran."
+  },
+  {
+    "id": 3,
+    "q": "Bentuk dari aliran modal keuangan swasta adalah....",
+    "options": [
+      "aliran uang dan modal yang masuk",
+      "nilai mata uang dan tingkat bunga",
+      "cadangan valuta asing dan keseimbangan dalam neraca berjalan",
+      "tabungan atau investasi keuangan"
+    ],
+    "answer": 3,
+    "explanation": "Aliran modal keuangan swasta (private financial capital flows) mencakup pergerakan dana lintas negara yang berasal dari sektor swasta dalam bentuk tabungan maupun investasi keuangan (seperti saham, obligasi, dan investasi portofolio/langsung)."
+  },
+  {
+    "id": 4,
+    "q": "Dalam perekonomian terbuka, kondisi keseimbangan makro ditunjukkan oleh hubungan antara....",
+    "options": [
+      "tabungan nasional sama dengan konsumsi (S = C)",
+      "tabungan nasional sama dengan investasi ditambah aliran modal keluar neto (S = I + NCO)",
+      "investasi sama dengan konsumsi (I = C)",
+      "ekspor sama dengan impor tanpa memperhatikan variabel lain (X = M)"
+    ],
+    "answer": 1,
+    "explanation": "Dalam identitas akuntansi pendapatan nasional perekonomian terbuka, tabungan nasional (S) dialokasikan untuk membiayai investasi domestik (I) dan aliran modal keluar neto (NCO), sehingga S = I + NCO."
+  },
+  {
+    "id": 5,
+    "q": "Dalam konsep nilai tukar suatu negara, dikenal konsep....",
+    "options": [
+      "nilai tukar nominal dan riil",
+      "apresiasi dan depresiasi nilai tukar",
+      "depresiasi dan mata uang riil",
+      "nominal dan apresiasi mata uang"
+    ],
+    "answer": 0,
+    "explanation": "Dalam ekonomi makro internasional, nilai tukar dibagi menjadi dua konsep utama, yakni nilai tukar nominal (harga relatif mata uang dua negara) dan nilai tukar riil (harga relatif barang dan jasa antarnegara setelah disesuaikan dengan tingkat harga)."
+  },
+  {
+    "id": 6,
+    "q": "Aliran dana masuk dapat terjadi karena adanya....",
+    "options": [
+      "penanaman modal bagi pengusaha dalam negeri",
+      "pembelian aset dalam negeri oleh warga asing",
+      "pembayaran utang luar negeri",
+      "pemberian dana pinjaman oleh Bank Dunia"
+    ],
+    "answer": 1,
+    "explanation": "Aliran modal masuk (capital inflow) terjadi ketika pihak asing menanamkan modalnya ke dalam negeri, misalnya melalui pembelian saham, obligasi, properti, atau aset domestik lainnya."
+  },
+  {
+    "id": 7,
+    "q": "Rumus untuk menghitung tingkat pengangguran adalah....",
+    "options": [
+      "(Σ pengangguran / Σ angkatan kerja) × 100%",
+      "(Σ masyarakat / Σ pengangguran) × 100%",
+      "(Σ masyarakat / Σ angka kerja) × 100%",
+      "(Σ masa kerja / Σ angkatan kerja) × 100%"
+    ],
+    "answer": 0,
+    "explanation": "Tingkat pengangguran diukur dengan membagi jumlah penduduk yang menganggur dengan total angkatan kerja (penduduk bekerja ditambah pengangguran), lalu dikalikan 100%."
+  },
+  {
+    "id": 8,
+    "q": "Tujuan pemerintah menaikkan suku bunga adalah....",
+    "options": [
+      "mendorong masyarakat menabung sehingga likuiditas uang di masyarakat berkurang",
+      "menekan permintaan akan uang",
+      "fluktuasi PDB riil karena tekanan permintaan dan dorongan biaya tidak akan terjadi",
+      "resiko kondisi hiperinflasi dapat ditekan"
+    ],
+    "answer": 0,
+    "explanation": "Kenaikan suku bunga (kebijakan moneter kontraktif) membuat imbal hasil tabungan lebih menarik sehingga masyarakat terdorong menyimpan uang di bank dan jumlah uang beredar (likuiditas) berkurang."
+  },
+  {
+    "id": 9,
+    "q": "Tingkat harga dalam perekonomian dapat dipandang dalam dua sisi yaitu....",
+    "options": [
+      "penentu tingkat suku bunga dan kesejahteraan penduduk",
+      "penimbun kekayaan dan alat ukur nilai uang",
+      "tingkat harga sekarang dan alat ukur nilai uang",
+      "pengontrol inflasi dan penimbunan kekayaan"
+    ],
+    "answer": 2,
+    "explanation": "Tingkat harga (P) dalam teori moneter dipandang dari dua sisi: sebagai harga sekeranjang barang dan jasa saat ini, serta sebagai ukuran nilai uang (1/P mencerminkan daya beli uang)."
+  },
+  {
+    "id": 10,
+    "q": "Ketidakpastian terhadap tingkat inflasi yang akan terjadi dalam suatu perekonomian akan berakibat pada....",
+    "options": [
+      "terjadinya krisis ekonomi",
+      "penurunan suku bunga",
+      "pengurangan tingkat pendapatan masyarakat",
+      "hilangnya kepercayaan masyarakat terhadap mata uang sebagai alat penyimpan nilai"
+    ],
+    "answer": 3,
+    "explanation": "Inflasi yang tidak pasti dan sulit diprediksi menyebabkan daya beli mata uang menjadi tidak stabil, sehingga masyarakat kehilangan kepercayaan untuk menyimpan kekayaannya dalam bentuk mata uang tersebut (store of value)."
+  },
+  {
+    "id": 11,
+    "q": "Kebijakan fiskal diskresioner yang perlu dilakukan pemerintah adalah....",
+    "options": [
+      "perubahan tarif dan pengeluaran untuk mengurangi kesenjangan yang ada",
+      "berutang kepada luar negeri untuk menutup besaran anggaran belanja negara",
+      "menaikkan suku bunga deposito untuk menambah cadangan uang di bank",
+      "menerbitkan SBI untuk menstabilkan rupiah"
+    ],
+    "answer": 0,
+    "explanation": "Kebijakan fiskal diskresioner adalah tindakan sadar pemerintah untuk mengubah tarif pajak dan/atau pengeluaran pemerintah guna memengaruhi permintaan agregat serta mengatasi kesenjangan resesi maupun inflasi."
+  },
+  {
+    "id": 12,
+    "q": "Dalam pendekatan pengelolaan anggaran, pengeluaran pemerintah, perpajakan, dan pinjaman dimaksudkan untuk....",
+    "options": [
+      "menambah pengeluaran pemerintah pada proyek pekerjaan umum",
+      "meningkatkan pendapatan dari sektor pajak",
+      "menurunkan pengeluaran pemerintah",
+      "mencapai kestabilan ekonomi yang lebih mantap"
+    ],
+    "answer": 3,
+    "explanation": "Dalam pendekatan pengelolaan anggaran (managed budget approach), instrumen belanja pemerintah, pajak, dan pinjaman dikelola secara fleksibel dengan tujuan utama menstabilkan perekonomian dan meredam fluktuasi siklus bisnis."
+  },
+  {
+    "id": 13,
+    "q": "Bentuk ketidakstabilan makro ekonomi yang membuat munculnya intervensi pemerintah adalah....",
+    "options": [
+      "banjir dan kemacetan",
+      "tingkat pengangguran dan stabilitas harga",
+      "resesi ekonomi dan krisis global",
+      "melemahnya nilai tukar rupiah dan kemacetan"
+    ],
+    "answer": 1,
+    "explanation": "Masalah makroekonomi utama yang memicu intervensi kebijakan stabilisasi pemerintah (fiskal dan moneter) adalah tingginya tingkat pengangguran serta ketidakstabilan tingkat harga (inflasi)."
+  },
+  {
+    "id": 14,
+    "q": "Ahli ekonomi tradisional membagi teori keuangan menjadi dua, yaitu teori....",
+    "options": [
+      "kesinambungan uang dan ketahanan tunai",
+      "kuantitas dan keseimbangan tunai",
+      "kebekuan uang dan kuantitas nilai uang",
+      "keseimbangan tunai dan ketahanan tunai"
+    ],
+    "answer": 1,
+    "explanation": "Dalam literatur ekonomi moneter tradisional, teori keuangan dibagi menjadi dua pendekatan utama: teori kuantitas uang (Irving Fisher) dan teori keseimbangan tunai / sisa tunai (mazhab Cambridge)."
+  },
+  {
+    "id": 15,
+    "q": "Faktor yang memengaruhi tindakan penggunaan uang untuk tujuan spekulasi adalah....",
+    "options": [
+      "pendapatan yang semakin tinggi",
+      "tinggi rendahnya tingkat suku bunga",
+      "masa depan yang tidak bisa diprediksi",
+      "nilai uang yang tidak tahan lama"
+    ],
+    "answer": 1,
+    "explanation": "Menurut teori preferensi likuiditas Keynes, permintaan uang untuk motif spekulasi dipengaruhi secara negatif oleh tingkat suku bunga."
+  },
+  {
+    "id": 16,
+    "q": "Jika terdapat penawaran terhadap rupiah maka akan mendorong terjadinya....",
+    "options": [
+      "permintaan investasi",
+      "depresiasi nilai tukar rupiah",
+      "peningkatan nilai ekspor",
+      "impor barang dari luar negeri"
+    ],
+    "answer": 1,
+    "explanation": "Peningkatan penawaran rupiah di pasar valuta asing (karena penduduk domestik menukarkan rupiah ke mata uang asing) menyebabkan nilai tukar rupiah melemah atau terdepresiasi."
+  },
+  {
+    "id": 17,
+    "q": "Karakteristik pertumbuhan ekonomi modern menurut Kuznets adalah....",
+    "options": [
+      "penurunan produktivitas faktor produksi dalam jangka panjang",
+      "pertumbuhan ekonomi hanya dipengaruhi oleh faktor alam semata",
+      "tidak adanya perubahan struktur ekonomi dalam proses pembangunan",
+      "tingkat pertumbuhan output per kapita dan pertumbuhan penduduk yang tinggi"
+    ],
+    "answer": 3,
+    "explanation": "Simon Kuznets merumuskan bahwa karakteristik pertama pertumbuhan ekonomi modern adalah tingginya laju pertumbuhan output per kapita dan pertumbuhan penduduk."
+  },
+  {
+    "id": 18,
+    "q": "Faktor penentu dalam pertumbuhan ekonomi suatu negara adalah....",
+    "options": [
+      "tingkat pertumbuhan ekonomi",
+      "tanah dan kekayaan alam",
+      "tingkat kesehatan dan pendidikan",
+      "penerimaan negara"
+    ],
+    "answer": 1,
+    "explanation": "Faktor-faktor produksi utama yang menentukan pertumbuhan ekonomi meliputi sumber daya alam (tanah dan kekayaan alam), sumber daya manusia, akumulasi modal, dan teknologi."
+  },
+  {
+    "id": 19,
+    "q": "Pemerintah sering menggunakan kemampuan memengaruhi kurva permintaan agregat melalui....",
+    "options": [
+      "mengurangi jumlah pengangguran",
+      "meningkatkan pendapatan nasional riil kestabilan ekonomi",
+      "menambah utang luar negeri Indonesia",
+      "kebijakan fiskal dan moneter"
+    ],
+    "answer": 3,
+    "explanation": "Kurva permintaan agregat (AD) dikendalikan dan digeser oleh pembuat kebijakan melalui dua instrumen utama pengelolaan permintaan: kebijakan fiskal dan kebijakan moneter."
+  },
+  {
+    "id": 20,
+    "q": "Faktor yang memengaruhi penawaran agregat dalam jangka pendek adalah....",
+    "options": [
+      "ekspektasi tingkat harga",
+      "perubahan tenaga kerja",
+      "pemakaian teknologi",
+      "perubahan sumber daya modal"
+    ],
+    "answer": 0,
+    "explanation": "Dalam jangka pendek, kurva penawaran agregat (SRAS) bergeser akibat perubahan ekspektasi tingkat harga, sedangkan tenaga kerja, teknologi, dan modal memengaruhi penawaran agregat jangka panjang (LRAS)."
+  },
+  {
+    "id": 21,
+    "q": "Uang dikatakan sebagai alat tukar yang dapat diterima secara umum, adalah pengertian uang secara....",
+    "options": [
+      "tradisional",
+      "umum",
+      "modern",
+      "hirarki"
+    ],
+    "answer": 0,
+    "explanation": "Pengertian uang secara tradisional mendefinisikan uang berdasarkan fungsi utamanya sebagai alat tukar (medium of exchange) yang dapat diterima secara umum."
+  },
+  {
+    "id": 22,
+    "q": "Dalam perekonomian diketahui data sebagai berikut: MPC = 2/3, perubahan pengeluaran pemerintah = 100 juta, maka perubahan konsumsi yang terjadi adalah sebesar....",
+    "options": [
+      "44,4 juta",
+      "33,3 juta",
+      "55,5 juta",
+      "66,6 juta"
+    ],
+    "answer": 3,
+    "explanation": "Berdasarkan perhitungan langsung putaran pertama pada soal ini: ΔC = MPC × ΔG = (2/3) × 100 juta = 66,67 juta (dibulatkan 66,6 juta)."
+  },
+  {
+    "id": 23,
+    "q": "Peningkatan PDB dalam perekonomian akibat dari peningkatan investasi disebabkan oleh adanya....",
+    "options": [
+      "efek pengganda dalam perekonomian",
+      "barang substitusi",
+      "monopoli yang dilakukan oleh produsen",
+      "penggabungan industri oleh pemerintah"
+    ],
+    "answer": 0,
+    "explanation": "Peningkatan investasi (ΔI) mendorong peningkatan PDB yang berlipat ganda melalui efek pengganda (multiplier effect) karena pengeluaran satu pihak menjadi pendapatan bagi pihak lain secara berantai."
+  },
+  {
+    "id": 24,
+    "q": "Penyebab dari defisit yang dialami oleh suatu negara adalah....",
+    "options": [
+      "surplus ekspor dibandingkan dengan impor",
+      "krisis ekonomi",
+      "penurunan tingkat impor",
+      "konsumsi lebih besar daripada anggaran perekonomian"
+    ],
+    "answer": 3,
+    "explanation": "Defisit terjadi apabila pengeluaran atau konsumsi melebihi pendapatan maupun anggaran yang tersedia dalam perekonomian."
+  },
+  {
+    "id": 25,
+    "q": "Salah satu penyebab pergeseran kurva permintaan agregat adalah....",
+    "options": [
+      "pengeluaran pemerintah yang semakin besar",
+      "membengkaknya hutang luar negeri",
+      "perubahan tingkat ekspor netto",
+      "terapresiasinya nilai tukar rupiah"
+    ],
+    "answer": 0,
+    "explanation": "Kurva permintaan agregat (AD = C + I + G + NX) bergeser ke kanan ketika komponen belanja otonom seperti pengeluaran pemerintah (G) meningkat."
+  },
+  {
+    "id": 26,
+    "q": "Faktor yang menunjukkan kemampuan daya beli dari masyarakat adalah....",
+    "options": [
+      "tersedianya barang kebutuhan pokok",
+      "jumlah likuiditas tinggi yang tercermin dari jumlah kekayaan",
+      "berkembangnya supermarket",
+      "perputaran uang yang tinggi"
+    ],
+    "answer": 1,
+    "explanation": "Kemampuan daya beli masyarakat tercermin dari tingkat likuiditas dan nilai riil kekayaan yang dapat segera dibelanjakan untuk memperoleh barang dan jasa."
+  },
+  {
+    "id": 27,
+    "q": "Komponen utama yang berpengaruh terhadap naiknya uang kuasi adalah....",
+    "options": [
+      "peningkatan ekspor",
+      "tabungan dalam rupiah",
+      "situasi politik dan keamanan yang membaik",
+      "penerimaan migas dan penarikan hutang luar negeri lebih besar dari pembayaran hutang"
+    ],
+    "answer": 1,
+    "explanation": "Uang kuasi (quasi money) mencakup simpanan berjangka (deposito), tabungan dalam rupiah maupun valas, serta giro valas milik sektor swasta domestik."
+  },
+  {
+    "id": 28,
+    "q": "Pengertian uang beredar dapat ditunjukkan dengan dua pengertian yaitu secara....",
+    "options": [
+      "tetap dan nominal",
+      "terbuka dan tetap",
+      "terbatas dan luas",
+      "luas dan terbuka"
+    ],
+    "answer": 2,
+    "explanation": "Jumlah uang beredar dibedakan menjadi uang beredar dalam arti sempit/terbatas (M1) dan uang beredar dalam arti luas (M2)."
+  },
+  {
+    "id": 29,
+    "q": "Untuk saat sekarang ini, kartu kredit juga bisa digunakan sebagai alat pembayaran karena mempunyai sifat....",
+    "options": [
+      "alat satuan hitung",
+      "penyimpanan nilai",
+      "penimbun kekayaan",
+      "alat pembayaran yang tertunda"
+    ],
+    "answer": 3,
+    "explanation": "Kartu kredit berfungsi sebagai instrumen pembayaran yang menunda kewajiban pelunasan tunai hingga tanggal jatuh tempo tagihan (standard of deferred payment)."
+  },
+  {
+    "id": 30,
+    "q": "Dalam fungsi uang sebagai satuan hitung, dalam perbandingan antara barang dan jasa dapat memanfaatkan uang untuk....",
+    "options": [
+      "alat penunjuk harga",
+      "mempermudah pertukaran barang",
+      "menaksir nilai uang barang",
+      "mengetahui kualitas suatu barang"
+    ],
+    "answer": 0,
+    "explanation": "Sebagai satuan hitung (unit of account), uang berfungsi sebagai alat penunjuk harga untuk mengukur dan membandingkan nilai berbagai barang dan jasa."
+  },
+  {
+    "id": 31,
+    "q": "Akibat yang ditimbulkan nilai tambah dapat dinikmati oleh pengusaha dalam negeri adalah....",
+    "options": [
+      "penciptaan lapangan pekerjaan baru",
+      "upah pegawai meningkat",
+      "bunga modal menurun",
+      "ekspor meningkat"
+    ],
+    "answer": 0,
+    "explanation": "Peningkatan nilai tambah dari aktivitas produksi domestik mendorong ekspansi kapasitas usaha sehingga menciptakan lapangan pekerjaan baru."
+  },
+  {
+    "id": 32,
+    "q": "Perhitungan Produk Domestik Bruto (PDB) dengan pendekatan pendapatan dilakukan dengan cara....",
+    "options": [
+      "mengurangi pendapatan dengan pengeluaran dalam perekonomian",
+      "menjumlahkan seluruh komponen produksi dengan pendapatan perekonomian",
+      "mengurangi komponen pendapatan yang terdapat dalam perekonomian",
+      "menjumlahkan seluruh komponen pendapatan yang terdapat dalam perekonomian"
+    ],
+    "answer": 3,
+    "explanation": "Pendekatan pendapatan menghitung PDB dengan menjumlahkan seluruh balas jasa faktor produksi (upah, sewa, bunga, dan laba) dalam perekonomian."
+  },
+  {
+    "id": 33,
+    "q": "Diketahui data perekonomian suatu negara sebagai berikut (dalam triliun rupiah): Konsumsi (C) = 500; Investasi (I) = 200; Pengeluaran Pemerintah (G) = 150; Ekspor (X) = 100; dan Impor (M) = 50. Berdasarkan pendekatan pengeluaran, besarnya Produk Domestik Bruto (PDB) adalah....",
+    "options": [
+      "1.000",
+      "950",
+      "900",
+      "850"
+    ],
+    "answer": 2,
+    "explanation": "PDB = C + I + G + (X - M) = 500 + 200 + 150 + (100 - 50) = 900 triliun rupiah."
+  },
+  {
+    "id": 34,
+    "q": "Melalui pendekatan pendapatan, PDB dapat dipandang sebagai....",
+    "options": [
+      "total pengeluaran yang dilakukan dalam perekonomian untuk memperoleh barang/jasa",
+      "permintaan akan tenaga kerja dan jumlah output yang dihasilkan",
+      "total pendapatan yang diperoleh setiap individu di dalam perekonomian",
+      "total biaya yang dihasilkan dibandingkan dengan total pendapatan"
+    ],
+    "answer": 2,
+    "explanation": "Dalam aliran melingkar pendapatan, setiap pengeluaran atas barang dan jasa merupakan pendapatan bagi seluruh pemilik faktor produksi di dalam perekonomian."
+  },
+  {
+    "id": 35,
+    "q": "Frase \"barang dan jasa\" menunjukkan bahwa PDB dihitung dengan memasukkan....",
+    "options": [
+      "barang nyata dan tidak nyata",
+      "barang jadi dan setengah jadi",
+      "total produksi dan bahan baku",
+      "total produksi dan barang tidak nyata"
+    ],
+    "answer": 0,
+    "explanation": "Frase \"barang dan jasa\" dalam definisi PDB mencakup barang berwujud fisik/nyata (tangible) maupun jasa yang tidak berwujud/tidak nyata (intangible)."
+  },
+  {
+    "id": 36,
+    "q": "Kebijakan yang termasuk dalam komponen kebijakan moneter adalah....",
+    "options": [
+      "menaikkan suku bunga",
+      "memberlakukan bea masuk",
+      "melakukan politik dumping",
+      "mengeluarkan SBI"
+    ],
+    "answer": 0,
+    "explanation": "Menaikkan suku bunga (kebijakan diskonto) merupakan salah satu instrumen utama kebijakan moneter oleh bank sentral untuk mengendalikan jumlah uang beredar."
+  },
+  {
+    "id": 37,
+    "q": "Faktor yang mempunyai pengaruh besar terhadap MPC (Marginal Propensity to Consume) adalah....",
+    "options": [
+      "penghargaan masyarakat akan guncangan pendapatan",
+      "tingkat utang",
+      "jumlah tabungan yang dimiliki masyarakat",
+      "tingkat gaji"
+    ],
+    "answer": 0,
+    "explanation": "Besar kecilnya MPC sangat dipengaruhi oleh pandangan/ekspektasi masyarakat terhadap guncangan pendapatan (apakah perubahan pendapatan bersifat sementara atau permanen)."
+  },
+  {
+    "id": 38,
+    "q": "Setiap tambahan rupiah dari pendapatan tambahan akan dibagi menjadi....",
+    "options": [
+      "konsumsi tambahan dan tabungan tambahan",
+      "nilai tambah dan tabungan",
+      "modal awal dengan total keuntungan",
+      "net saving dan konsumsi"
+    ],
+    "answer": 0,
+    "explanation": "Sesuai identitas ΔY = ΔC + ΔS (atau MPC + MPS = 1), setiap tambahan pendapatan akan dibagi menjadi tambahan konsumsi dan tambahan tabungan."
+  },
+  {
+    "id": 39,
+    "q": "Kondisi Break Even Point (BEP) terjadi dalam keadaan....",
+    "options": [
+      "hutang = total produksi",
+      "pengeluaran = pendapatan",
+      "laba = modal",
+      "impor = ekspor"
+    ],
+    "answer": 1,
+    "explanation": "Titik impas (Break Even Point) dalam fungsi konsumsi makro terjadi saat seluruh pendapatan habis dikonsumsi (pengeluaran = pendapatan), sehingga tabungan sama dengan nol."
+  },
+  {
+    "id": 40,
+    "q": "Peletak dasar konsep analisis marjinal Heinrich Gossen, menjelaskan konsep marjinal tentang....",
+    "options": [
+      "keputusan konsumen dalam mengkonsumsi suatu barang",
+      "tingkat disparitas suatu wilayah dan tingkat upah",
+      "jumlah pengangguran dalam suatu wilayah",
+      "alokasi anggaran pemerintah"
+    ],
+    "answer": 0,
+    "explanation": "Hukum Gossen I dan II membahas prinsip utilitas marjinal dalam keputusan konsumen saat mengonsumsi barang untuk mencapai kepuasan maksimum."
+  },
+  {
+    "id": 41,
+    "q": "Yang mempengaruhi tingkat output nasional selain jumlah tenaga kerja adalah....",
+    "options": [
+      "jumlah penduduk",
+      "tingkat disparitas suatu wilayah",
+      "jumlah pengangguran",
+      "alokasi anggaran pemerintah"
+    ],
+    "answer": 3,
+    "explanation": "Dalam penentuan output nasional makroekonomi, alokasi anggaran/belanja pemerintah menjadi salah satu komponen pendorong utama output di luar jumlah tenaga kerja."
+  },
+  {
+    "id": 42,
+    "q": "Hal dalam suatu proses ekonomi, yang tidak dipengaruhi oleh kondisi ekonomi yang terjadi adalah....",
+    "options": [
+      "profit",
+      "jumlah produksi",
+      "distribusi hasil produksi",
+      "selera masyarakat"
+    ],
+    "answer": 3,
+    "explanation": "Selera atau preferensi masyarakat dianggap sebagai faktor eksogen/non-ekonomi yang tidak ditentukan langsung oleh kondisi ekonomi."
+  },
+  {
+    "id": 43,
+    "q": "Pernyataan normatif didasarkan pada nilai yang diyakini mengenai keadaan....",
+    "options": [
+      "maju dan mundur",
+      "benar dan salah",
+      "objektif dan subjektif",
+      "ilmiah dan non ilmiah"
+    ],
+    "answer": 1,
+    "explanation": "Ilmu ekonomi normatif berisi pertimbangan nilai (value judgment) mengenai apa yang seharusnya terjadi berdasarkan keyakinan tentang benar dan salah."
+  },
+  {
+    "id": 44,
+    "q": "Manusia memenuhi kebutuhannya dalam keadaan....",
+    "options": [
+      "kebutuhan hidup yang tidak terbatas dengan sumber daya terbatas",
+      "memenuhi kebutuhan hidup untuk memperoleh kenikmatan sementara",
+      "keputusan rasional manusia untuk memenuhi kebutuhannya",
+      "pemenuhan hak dalam kehidupannya"
+    ],
+    "answer": 0,
+    "explanation": "Masalah pokok ilmu ekonomi timbul karena kelangkaan (scarcity), yaitu kebutuhan manusia yang tidak terbatas berhadapan dengan sumber daya yang terbatas."
+  }
+];
+
+    let questions = [...originalQuestions];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let showAllExp = false;
+
+    const letters = ["A", "B", "C", "D"];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      document.getElementById("totalCount").textContent = questions.length;
+      container.innerHTML = "";
+
+      questions.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const selectedIdx = userAnswers[item.id];
+        let statusHTML = "";
+        if (isSubmitted) {
+          if (selectedIdx === item.answer) {
+            statusHTML = `<span class="q-status correct">&#10003; Benar</span>`;
+          } else {
+            statusHTML = `<span class="q-status wrong">&#10007; Salah (Kunci: ${letters[item.answer]})</span>`;
+          }
+        }
+
+        let optionsHTML = "";
+        item.options.forEach((opt, optIdx) => {
+          let cls = "option-item";
+          if (!isSubmitted) {
+            if (selectedIdx === optIdx) cls += " selected";
+          } else {
+            if (optIdx === item.answer) {
+              cls += " correct";
+            } else if (selectedIdx === optIdx && selectedIdx !== item.answer) {
+              cls += " wrong";
+            }
+          }
+
+          optionsHTML += `
+            <div class="${cls}" onclick="selectOption(${item.id}, ${optIdx})">
+              <span class="option-letter">${letters[optIdx]}.</span>
+              <span>${escapeHtml(opt)}</span>
+            </div>
+          `;
+        });
+
+        const expVisible = isSubmitted || showAllExp ? "show" : "";
+
+        card.innerHTML = `
+          <div class="question-header">
+            <span class="q-badge">Soal ${index + 1}</span>
+            ${statusHTML}
+          </div>
+          <div class="question-text">${escapeHtml(item.q)}</div>
+          <div class="options">${optionsHTML}</div>
+          <div class="explanation ${expVisible}">
+            <strong>Kunci Jawaban: ${letters[item.answer]}</strong><br>
+            ${escapeHtml(item.explanation)}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateStats();
+    }
+
+    function selectOption(questionId, optionIndex) {
+      if (isSubmitted) return;
+      userAnswers[questionId] = optionIndex;
+      renderQuiz();
+    }
+
+    function updateStats() {
+      const answered = Object.keys(userAnswers).length;
+      document.getElementById("answeredCount").textContent = answered;
+    }
+
+    function submitQuiz() {
+      isSubmitted = true;
+      let correct = 0;
+      questions.forEach(item => {
+        if (userAnswers[item.id] === item.answer) correct++;
+      });
+      const pct = Math.round((correct / questions.length) * 100);
+      const banner = document.getElementById("scoreBanner");
+      document.getElementById("scoreText").textContent = `Skor Anda: ${correct} / ${questions.length} (${pct}%)`;
+      banner.classList.add("show");
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      isSubmitted = false;
+      showAllExp = false;
+      document.getElementById("scoreBanner").classList.remove("show");
+      renderQuiz();
+    }
+
+    function toggleShuffle() {
+      for (let i = questions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [questions[i], questions[j]] = [questions[j], questions[i]];
+      }
+      resetQuiz();
+    }
+
+    function toggleAllExplanations() {
+      showAllExp = !showAllExp;
+      renderQuiz();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderQuiz);
+    if (document.readyState !== "loading") {
+      renderQuiz();
+    }
+  </script>
+</body>
+</html>
