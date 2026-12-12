@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Latihan Perilaku Organisasi (EMBS4207) — 58 Soal</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #162032;
+      --muted: #556278;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --border: #dce3ee;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: #a7f3d0;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 22px auto 64px;
+      padding: 0 18px;
+    }
+
+    .controls-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-group, .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 9px;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    button.active, button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    button.danger {
+      color: var(--bad-text);
+      border-color: #fecaca;
+      background: #fff;
+    }
+
+    button.danger:hover {
+      background: var(--bad-bg);
+    }
+
+    .progress-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    .nav-grid {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-grid-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .q-dots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 6px;
+    }
+
+    .q-dot {
+      padding: 6px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 7px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+    }
+
+    .q-dot.answered {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .q-dot.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .q-dot.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-src {
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-dup {
+      font-size: 0.75rem;
+      color: var(--warn-text);
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 14px;
+      white-space: pre-line;
+    }
+
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .option-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .option-btn.correct-ans {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong-ans {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+      font-weight: 600;
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--ink);
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 0.87rem;
+      color: #334155;
+      display: none;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .explanation strong {
+      color: var(--ink);
+    }
+
+    .summary-modal {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .summary-modal.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+
+    @media (max-width: 640px) {
+      .question-card { padding: 16px; }
+      .q-text { font-size: 0.93rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Kuis Latihan: Perilaku Organisasi (EMBS4207)</h1>
+        <p>Kumpulan lengkap 58 soal dari seluruh foto yang dibahas (termasuk soal berulang)</p>
+      </div>
+      <div class="stats-bar">
+        <span class="pill" id="answeredPill">Terjawab: 0 / 58</span>
+        <span class="pill ok" id="scorePill">Skor: 0 / 58 (0%)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-card">
+      <div class="filter-group">
+        <button type="button" class="filter-btn active" data-filter="all">Semua Soal (58)</button>
+        <button type="button" class="filter-btn" data-filter="unique">Soal Unik Saja (45)</button>
+        <button type="button" class="filter-btn" data-filter="unanswered">Belum Dijawab</button>
+        <button type="button" class="filter-btn" data-filter="wrong">Jawaban Salah</button>
+      </div>
+      <div class="action-group">
+        <button type="button" id="toggleInstantBtn" class="active">Umpan Balik Instan: ON</button>
+        <button type="button" id="gradeAllBtn" class="primary">Periksa Semua &amp; Tampilkan Skor</button>
+        <button type="button" id="resetBtn" class="danger">Ulangi Kuis</button>
+      </div>
+    </section>
+
+    <section class="summary-modal" id="summaryBox">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:0.82rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Hasil Evaluasi Kuis</div>
+          <div class="score-big" id="finalScoreText">0 / 58</div>
+          <div id="finalDetailText" style="font-size:0.9rem; color:var(--muted);"></div>
+        </div>
+        <button type="button" id="closeSummaryBtn">Tutup Ringkasan</button>
+      </div>
+    </section>
+
+    <section class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressLabel">Progres Pengerjaan: 0%</span>
+        <span id="batchInfo">Batch 1–3: 30 soal · Batch 4–6: 28 soal</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <section class="nav-grid">
+      <div class="nav-grid-title">Navigasi Nomor Soal (Klik untuk melompat)</div>
+      <div class="q-dots" id="navDots"></div>
+    </section>
+
+    <section id="quizContainer"></section>
+  </main>
+
+  <script>
+    const QUESTIONS = [{"num": 1, "img": "IMG_0253", "batch": "Batch 1", "dupOf": null, "q": "Gareth Jones mendefinisikan organisasi sebagai alat yang digunakan orang untuk mengoordinasikan tindakan mereka demi memperoleh sesuatu yang mereka inginkan atau hargai. Sementara, Richard Daft menyebut organisasi sebagai entitas sosial yang berorientasi pada tujuan, dirancang sebagai sistem kegiatan yang terstruktur dan terkoordinasi, serta terhubung dengan lingkungan eksternal. Berdasarkan kedua definisi tersebut, simpulan yang paling tepat mengenai inti organisasi adalah ....", "opts": {"A": "kumpulan individu yang berinteraksi secara spontan dan tidak terikat aturan untuk memenuhi kepentingan masing-masing anggota", "B": "badan usaha yang dibentuk terutama untuk memperoleh keuntungan finansial bagi pemilik dan para pemegang saham", "C": "entitas sosial yang terstruktur, tempat orang-orang mengoordinasikan kegiatan secara sadar untuk mencapai tujuan bersama", "D": "sistem fisik berupa gedung, peralatan, dan teknologi yang digunakan untuk menjalankan proses produksi secara efisien"}, "ans": "C", "exp": "Jones menekankan koordinasi tindakan untuk memperoleh sesuatu yang diinginkan/dihargai, sedangkan Daft menekankan entitas sosial berorientasi tujuan dengan kegiatan terstruktur dan terkoordinasi yang berinteraksi dengan lingkungan eksternal. Intinya adalah koordinasi sadar dalam wadah sosial terstruktur demi tujuan bersama."}, {"num": 2, "img": "IMG_0254", "batch": "Batch 1", "dupOf": null, "q": "Sebuah perusahaan manufaktur sedang menyusun kebijakan baru. Manajer menyadari bahwa keputusan yang diambil tidak hanya memengaruhi pemilik perusahaan, tetapi juga karyawan, pelanggan, pemasok, pemerintah, dan masyarakat sekitar. Karena itu, manajer berusaha mengenali kepentingan masing-masing pihak tersebut dalam proses pengelolaan organisasi. Dari perspektif manajemen organisasi, peran stakeholders dalam situasi tersebut paling tepat dijelaskan sebagai pihak ....", "opts": {"A": "eksternal yang hanya perlu diberi informasi setelah keputusan ditetapkan oleh manajemen puncak", "B": "yang memiliki kepentingan dan dapat memengaruhi atau dipengaruhi oleh pencapaian tujuan organisasi sehingga perlu dipertimbangkan manajer", "C": "yang bertanggung jawab penuh atas perencanaan, pengorganisasian, pengarahan, dan pengendalian dalam organisasi", "D": "penyedia modal utama sehingga kepentingannya selalu diutamakan di atas kepentingan pihak lain"}, "ans": "B", "exp": "Stakeholders (pemangku kepentingan) mencakup pihak internal maupun eksternal—seperti pemilik, karyawan, pelanggan, pemasok, pemerintah, dan masyarakat—yang terdampak atau dapat memengaruhi keputusan serta tujuan organisasi."}, {"num": 3, "img": "IMG_0255", "batch": "Batch 1", "dupOf": null, "q": "Strategi yang paling efektif untuk mencegah munculnya perilaku free riders dalam tim adalah....", "opts": {"A": "memperbesar jumlah anggota dalam satu kelompok kerja", "B": "menetapkan indikator penilaian kinerja untuk masing-masing individu", "C": "memberikan apresiasi hanya dalam bentuk bonus kelompok", "D": "menghilangkan pembagian tugas yang spesifik dalam proyek"}, "ans": "B", "exp": "Free rider (penumpang gratis) muncul ketika kontribusi individu tidak terlihat atau terlalu disamaratakan. Penilaian kinerja individual dan akuntabilitas yang jelas membantu mendorong tiap anggota berkontribusi adil."}, {"num": 4, "img": "IMG_0256", "batch": "Batch 1", "dupOf": null, "q": "Teori pengambilan keputusan yang secara historis berakar dari studi matematika mengenai konflik dan interaksi strategis, di mana hasil keputusan kita bergantung pada tindakan pihak lawan adalah teori....", "opts": {"A": "game", "B": "probability", "C": "linear programming", "D": "sampling"}, "ans": "A", "exp": "Game theory (teori permainan) menganalisis interaksi strategis antar-pengambil keputusan (pemain) di mana hasil (payoff) setiap pihak bergantung pada pilihan strategis pihak lain."}, {"num": 5, "img": "IMG_0257", "batch": "Batch 1", "dupOf": null, "q": "Pernyataan yang paling tepat mengenai konsep kepribadian karyawan adalah....", "opts": {"A": "kecenderungan respon emosional dan suasana hati sesaat yang dipicu oleh interaksi harian di tempat kerja", "B": "kapasitas intelektual dasar serta tingkat penguasaan kompetensi teknis dalam menyelesaikan tugas operasional", "C": "pola karakteristik psikologis yang relatif stabil dan menentukan cara unik individu berpikir, merasa, serta berperilaku", "D": "kumpulan nilai-nilai moral dan persepsi etis individu yang mendasari proses pengambilan keputusan bisnis"}, "ans": "C", "exp": "Dalam perilaku organisasi, kepribadian (personality) merujuk pada pola pikir, perasaan, dan perilaku yang relatif konsisten/stabil pada diri seseorang, berbeda dari mood (suasana hati sesaat), kemampuan teknis/intelektual, atau nilai/etika semata."}, {"num": 6, "img": "IMG_0258", "batch": "Batch 1", "dupOf": null, "q": "Seorang karyawan yang merasa kurang cakap dalam keterampilan teknis, memilih untuk menonjolkan kemampuan komunikasi dan kerja sama tim demi menutupi kekurangannya tersebut di tempat kerja. Mekanisme pertahanan diri yang tepat sesuai ilustrasi tersebut adalah....", "opts": {"A": "kompensasi", "B": "identifikasi", "C": "reaksi formasi", "D": "sublimasi"}, "ans": "A", "exp": "Kompensasi (compensation) adalah upaya menutupi kelemahan atau kekurangan di satu bidang dengan menonjolkan keunggulan di bidang lain."}, {"num": 7, "img": "IMG_0259", "batch": "Batch 1", "dupOf": null, "q": "Dua saudara kembar identik dibesarkan di kota yang berbeda dan menempuh pendidikan serta karier yang berbeda. Meski demikian, keduanya sama-sama tergolong pribadi yang periang, mudah bergaul, dan cenderung impulsif. Seorang peneliti menyimpulkan bahwa kemiripan tersebut sebagian besar berasal dari faktor keturunan.\n\nPernyataan yang paling tepat untuk menjelaskan peran faktor keturunan terhadap kepribadian adalah ....", "opts": {"A": "pembentukan kepribadian dalam keluarga berdasarkan pengalaman hidup orang tua", "B": "pengaruh norma budaya dan nilai-nilai keluarga yang ditanamkan sejak masa kanak-kanak", "C": "pengaruh bawaan orang tua berupa faktor biologis, fisik, temperamen, dan genetik yang mendasari pembentukan kepribadian.", "D": "dampak situasi kerja tertentu yang memunculkan pola perilaku berbeda pada setiap individu"}, "ans": "C", "exp": "Faktor keturunan (heredity) berkaitan dengan aspek biologis/genetik yang diwariskan sejak lahir (seperti susunan gen dan kecenderungan temperamen dasar), berbeda dari pengaruh lingkungan keluarga, budaya, atau situasi kerja."}, {"num": 8, "img": "IMG_0260", "batch": "Batch 1", "dupOf": null, "q": "Raka berwatak tegas, kompetitif, dan tak segan berdebat demi hasil akhir tanpa cemas menyenangkan orang lain. Dalam model Big Five Personality, pola sifat ini menandakan tingkat agreeableness yang rendah. Berdasarkan karakteristik tersebut, pekerjaan yang paling cocok untuk Raka adalah ....", "opts": {"A": "negosiator bisnis atau pengacara litigasi yang menuntut ketegasan dan sikap kritis", "B": "perawat atau pekerja sosial yang menuntut empati dan kepedulian tinggi", "C": "konselor yang menuntut kesabaran dan kemampuan menenangkan orang lain", "D": "petugas layanan pelanggan yang harus selalu ramah dan mengalah"}, "ans": "A", "exp": "Individu dengan agreeableness rendah cenderung lebih tegas, skeptis/kritis, dan tidak terlalu mengutamakan keselarasan semu saat memperjuangkan posisi—karakter yang relevan pada peran negosiasi atau litigasi."}, {"num": 9, "img": "IMG_0261", "batch": "Batch 1", "dupOf": null, "q": "Konsep machiavellianism dalam studi perilaku keorganisasian sering dikaitkan dengan seorang tokoh dari Italia abad ke-16 yang menulis buku tentang cara memperoleh dan mempertahankan kekuasaan. Dalam perkembangannya, konsep ini diangkat menjadi salah satu sifat kepribadian yang diteliti dalam konteks perilaku individu di organisasi.\n\nBerdasarkan sejarahnya, machiavellianism paling tepat dijelaskan sebagai sifat kepribadian yang ....", "opts": {"A": "menekankan pengabdian dan pengorbanan demi kepentingan orang banyak", "B": "menggambarkan individu pragmatis, menjaga jarak emosional, agar dapat memperoleh dan mempertahankan kekuasaan", "C": "mempertahankan diri terhadap kecemasan", "D": "mempengaruhi perhatian atasan terhadap produktivitas karyawan"}, "ans": "B", "exp": "Istilah ini merujuk pada pemikiran Niccolò Machiavelli (abad ke-16); dalam perilaku organisasi, individu dengan Machiavellianism tinggi bersifat pragmatis, menjaga jarak emosional, dan fokus pada pencapaian serta pemeliharaan kekuasaan/tujuan."}, {"num": 10, "img": "IMG_0262", "batch": "Batch 1", "dupOf": null, "q": "Robin Williams berpandangan bahwa nilai memiliki sejumlah fungsi, antara lain sebagai standar, rencana, dan sistem pemecahan konflik. Fungsi nilai yang paling tepat dijelaskan di sini adalah sebagai ....", "opts": {"A": "alat ukur yang digunakan manajemen untuk menilai kinerja karyawan secara kuantitatif", "B": "sarana untuk memperoleh imbalan finansial dan kenaikan jabatan secara cepat", "C": "aturan tertulis yang bersifat memaksa dan hanya berlaku bagi karyawan pada level operasional", "D": "standar yang mengarahkan tindakan, sikap dan sistem memecahkan konflik dalam pengambilan keputusan"}, "ans": "D", "exp": "Robin Williams menguraikan bahwa nilai berfungsi sebagai standar atau kriteria (pedoman sikap, evaluasi, dan tindakan), rencana/arah, serta acuan/sistem dalam menyelesaikan konflik dan membuat keputusan."}, {"num": 11, "img": "IMG_0263", "batch": "Batch 2", "dupOf": null, "q": "Situasi di mana terjadi benturan standar moral antara satu individu dengan individu lainnya di tempat kerja dinamakan....", "opts": {"A": "intrapersonal value conflict", "B": "interpersonal value conflict", "C": "person–organization value conflict", "D": "social-environment value conflict"}, "ans": "B", "exp": "Interpersonal berarti antarpribadi (antara satu individu dan individu lain). Intrapersonal terjadi di dalam diri sendiri, person–organization antara individu dan nilai organisasi, sedangkan social-environment terkait lingkungan sosial yang lebih luas."}, {"num": 12, "img": "IMG_0264", "batch": "Batch 2", "dupOf": null, "q": "Stimulus yang sering muncul secara berulang di lingkungan kerja cenderung....", "opts": {"A": "sulit diperhatikan", "B": "lebih mudah menarik perhatian", "C": "tidak memengaruhi persepsi", "D": "hanya menimbulkan respons emosional"}, "ans": "B", "exp": "Dalam prinsip persepsi/atensi (seperti familiarity atau pengulangan yang cukup untuk dikenali), stimulus yang muncul berulang cenderung lebih mudah dikenali dan diperhatikan."}, {"num": 13, "img": "IMG_0265", "batch": "Batch 2", "dupOf": null, "q": "Kecenderungan seseorang dalam menerima dan memahami informasi berdasarkan minat, pengalaman, serta pandangan pribadinya disebut ....", "opts": {"A": "halo effect", "B": "contrast effect", "C": "selective perception", "D": "stereotyping"}, "ans": "C", "exp": "Selective perception (persepsi selektif) adalah kecenderungan individu menyaring dan menafsirkan informasi secara selektif sesuai latar belakang, pengalaman, minat, dan sikap/pandangan pribadinya."}, {"num": 14, "img": "IMG_0266", "batch": "Batch 2", "dupOf": null, "q": "Pernyataan yang paling tepat dalam menguraikan esensi self-fulfilling prophecy dalam konteks persepsi organisasi adalah....", "opts": {"A": "upaya sengaja individu mengendalikan perilaku demi membentuk kesan positif di mata orang lain", "B": "proses menyimpulkan penyebab perilaku individu berdasarkan faktor internal dibanding faktor lingkungan", "C": "ekspektasi awal seseorang terhadap pihak lain yang memicu perilaku hingga membuat ekspektasi tersebut terbukti nyata", "D": "proses menyaring informasi lingkungan agar sesuai dengan keyakinan yang sudah dimiliki sebelumnya"}, "ans": "C", "exp": "Self-fulfilling prophecy (ramalan yang terpenuhi dengan sendirinya) terjadi ketika ekspektasi awal seseorang memengaruhi perilakunya terhadap orang lain, yang pada akhirnya mendorong orang lain berperilaku sesuai ekspektasi tersebut."}, {"num": 15, "img": "IMG_0267", "batch": "Batch 2", "dupOf": null, "q": "Narasi di bawah ini yang paling tepat tentang definisi operasional stres menurut Ivancevich dan Matteson, adalah ....", "opts": {"A": "respons adaptif yang dimediasi oleh perbedaan individu dan/atau proses psikologis, sebagai akibat dari tindakan, situasi, atau peristiwa eksternal yang menuntut secara fisik maupun psikologis terhadap seseorang", "B": "kondisi yang selalu muncul ketika seseorang menerima beban kerja yang tinggi, tanpa dipengaruhi oleh penilaian atau karakteristik individu", "C": "reaksi emosional negatif yang hanya bersumber dari konflik dengan atasan atau rekan kerja di lingkungan organisasi", "D": "gangguan kesehatan fisik yang disebabkan oleh kelelahan akibat jam kerja yang panjang dan kurangnya waktu istirahat"}, "ans": "A", "exp": "Ivancevich dan Matteson mendefinisikan stres sebagai respons adaptif yang dimediasi oleh perbedaan individual dan/atau proses psikologis akibat tuntutan eksternal yang memberikan tuntutan fisik maupun psikologis pada individu."}, {"num": 16, "img": "IMG_0268", "batch": "Batch 2", "dupOf": null, "q": "Pengelompokan stresor yang paling tepat jika stres muncul di tempat kerja yang diakibatkan: tuntutan tugas dan peran kerja, hubungan antarpribadi, struktur dan iklim organisasi, serta adanya masalah keluarga dan keuangan, adalah stresor ....", "opts": {"A": "lingkungan fisik (extraorganizational), individual, kelompok, dan organisasional", "B": "ekonomi, politik, teknologi, dan sosial budaya", "C": "fisiologis, emosional, perilaku, dan kognitif", "D": "jangka pendek, jangka panjang, ringan, dan berat"}, "ans": "A", "exp": "Tuntutan tugas/peran berkaitan dengan individual/pekerjaan, hubungan antarpribadi dengan kelompok, struktur dan iklim dengan organisasional, serta masalah keluarga dan keuangan dengan faktor di luar organisasi (extraorganizational)."}, {"num": 17, "img": "IMG_0269", "batch": "Batch 2", "dupOf": null, "q": "Hasil analisis matriks manajemen waktu menunjukkan bahwa fokus pada aktivitas mendesak tetapi tidak penting akan mengakibatkan....", "opts": {"A": "stagnasi kompetensi akibat penolakan agenda interupsi", "B": "penurunan kinerja jangka panjang akibat ilusi produktivitas", "C": "bias kognitif dalam adaptasi skala prioritas", "D": "defisit efisiensi akibat kegagalan eliminasi aktivitas"}, "ans": "B", "exp": "Aktivitas mendesak tetapi tidak penting (Kuadran III) sering terasa sibuk/produktif sesaat, tetapi menyita waktu dari aktivitas penting sehingga menurunkan kinerja jangka panjang."}, {"num": 18, "img": "IMG_0270", "batch": "Batch 2", "dupOf": null, "q": "Seorang manajer ingin memahami mengapa dua karyawan dengan kemampuan setara menunjukkan tingkat usaha yang berbeda dalam menyelesaikan tugas. Karyawan pertama bekerja sangat gigih dan tetap bertahan menghadapi hambatan, sedangkan karyawan kedua mudah menyerah dan bekerja seperlunya. Manajer kemudian mempelajari berbagai teori motivasi untuk merangkum inti konsep motivasi.\n\nRangkuman yang paling tepat mengenai inti konsep motivasi dalam organisasi adalah ....", "opts": {"A": "sifat bawaan yang melekat pada diri seseorang sejak lahir sehingga tidak dapat dipengaruhi oleh faktor dari luar individu", "B": "proses yang menjelaskan intensitas, arah, dan ketekunan usaha seseorang dalam mencapai suatu tujuan", "C": "kemampuan teknis dan intelektual yang dimiliki individu untuk menyelesaikan tugas pekerjaan secara efektif", "D": "imbalan finansial yang diberikan organisasi agar karyawan bersedia menyelesaikan pekerjaan sesuai standar"}, "ans": "B", "exp": "Dalam perilaku organisasi, motivasi secara klasik dirumuskan sebagai proses yang memengaruhi intensitas (seberapa keras usaha), arah (yang selaras dengan tujuan), dan persistensi/ketekunan (berapa lama usaha dipertahankan)."}, {"num": 19, "img": "IMG_0271", "batch": "Batch 2", "dupOf": null, "q": "Pernyataan dibawah ini yang menunjukkan pendekatan need theory (teori kebutuhan) dalam motivasi yaitu di mana perilaku seseorang dapat ....", "opts": {"A": "ditentukan oleh harapan terhadap hasil dan besarnya imbalan yang akan diterima setelah bekerja", "B": "dimotivasi oleh upaya memenuhi kebutuhan yang belum terpuaskan", "C": "dimotivasi dengan memberikan reward atau punishment yang sesuai", "D": "dipengaruhi oleh perbandingan antara rasio masukan dan hasil yang ia terima dengan rasio rekan kerjanya"}, "ans": "B", "exp": "Teori kebutuhan (seperti hierarki kebutuhan Maslow atau teori ERG Alderfer) berlandaskan pada gagasan bahwa kebutuhan yang belum terpenuhi menciptakan dorongan/ketegangan dalam diri individu untuk bertindak demi memenuhinya."}, {"num": 20, "img": "IMG_0272", "batch": "Batch 2", "dupOf": null, "q": "Seorang manajer penjualan ingin meningkatkan usaha timnya. Ia menyadari bahwa seorang tenaga penjual akan bekerja keras jika yakin usahanya mampu menghasilkan kinerja yang baik, yakin kinerja baik akan berbuah imbalan, dan menilai imbalan tersebut benar-benar bernilai baginya.\n\nKasus diatas merupakan penerapan dari teori motivasi apa? dan diusung oleh siapa? ....", "opts": {"A": "expectancy theory oleh Victor Vroom", "B": "equity theory oleh Maslow", "C": "need theory oleh McClelland", "D": "hygiene factors) oleh Herzberg"}, "ans": "A", "exp": "Teori harapan (expectancy theory) dari Victor Vroom menjelaskan motivasi melalui tiga komponen: expectancy (usaha -> kinerja), instrumentality (kinerja -> imbalan), dan valence (nilai imbalan bagi individu)."}, {"num": 21, "img": "IMG_0273", "batch": "Batch 3", "dupOf": null, "q": "Seorang manajer pemasaran memperhatikan bahwa salah satu stafnya memiliki kebutuhan kuat untuk berprestasi. Dorongan tersebut membuatnya menetapkan target pribadi, bekerja lebih giat, dan aktif mencari klien baru. Akibatnya, penjualan yang dicapai meningkat dan melampaui target. Manajer ingin menjelaskan rangkaian peristiwa ini secara runtut.\n\nHubungan antara motivasi, perilaku, dan kinerja yang paling tepat berdasarkan kasus tersebut adalah ....", "opts": {"A": "motivasi menimbulkan dorongan yang mengarahkan perilaku kerja tertentu, dan perilaku tersebut menghasilkan kinerja yang kemudian dapat dievaluasi dan diberi penghargaan", "B": "kinerja yang tinggi lebih dulu muncul, kemudian membentuk motivasi, dan perilaku kerja hanya merupakan akibat dari penghargaan yang diterima", "C": "motivasi dan kinerja tidak saling berkaitan karena kinerja ditentukan sepenuhnya oleh kemampuan teknis karyawan", "D": "perilaku kerja menentukan motivasi secara langsung, sedangkan kinerja hanya dipengaruhi oleh kondisi lingkungan di luar kendali karyawan"}, "ans": "A", "exp": "Kebutuhan berprestasi memicu dorongan dan perilaku kerja (bekerja lebih giat, menetapkan target, mencari klien baru) yang pada akhirnya menghasilkan kinerja (penjualan melampaui target)."}, {"num": 22, "img": "IMG_0274", "batch": "Batch 3", "dupOf": null, "q": "Seorang manajer memberikan kritik kepada bawahannya terkait laporan bulanan yang terlambat dan kurang akurat, disertai data dan saran perbaikan. Meski awalnya merasa tidak nyaman, bawahan tersebut menyadari bahwa kritik itu membantunya memperbaiki kinerja.\n\nBerdasarkan situasi tersebut, makna kritik yang disampaikan manajer paling tepat adalah dengan ....", "opts": {"A": "memberikan hukuman yang bertujuan menunjukkan kesalahan karyawan agar ada efek jera", "B": "menunjukkan otoritas dan kekuasaan agar karyawan mematuhi seluruh perintah tanpa bantahan", "C": "memberikan umpan balik dan mendorong perbaikan sehingga kinerja karyawan meningkat", "D": "memberikan penilaian pribadi atasan terhadap sifat dan karakter karyawan"}, "ans": "C", "exp": "Kritik yang disertai data dan saran perbaikan berfungsi sebagai umpan balik membangun untuk membantu karyawan memperbaiki kinerja, bukan sekadar hukuman atau unjuk kekuasaan."}, {"num": 23, "img": "IMG_0275", "batch": "Batch 3", "dupOf": null, "q": "Seorang manajer mengevaluasi kinerja bawahan menggunakan skala penilaian grafik yang menunjukkan angka tinggi pada dimensi kualitas kerja, tetapi relatif rendah pada dimensi kerja sama tim. Penafsiran yang paling tepat atas hasil penilaian tersebut adalah karyawan....", "opts": {"A": "memiliki potensi kepemimpinan yang luar biasa di organisasi", "B": "tidak memiliki kemampuan teknis yang memadai untuk bekerja", "C": "menunjukkan kinerja yang memuaskan dalam seluruh aspek kerja", "D": "memiliki keahlian teknis tinggi namun perlu perbaikan interaksi sosial"}, "ans": "D", "exp": "Kualitas kerja yang tinggi mencerminkan hasil/keahlian teknis yang baik, sedangkan skor rendah pada kerja sama tim menunjukkan aspek kolaborasi dan interaksi sosial yang masih perlu ditingkatkan."}, {"num": 24, "img": "IMG_0276", "batch": "Batch 3", "dupOf": null, "q": "Dalam sebuah perusahaan, sekelompok karyawan dari departemen pemasaran, keuangan, dan produksi dibentuk secara khusus oleh manajemen untuk menyelesaikan proyek peluncuran produk baru dalam jangka waktu tiga bulan. Berdasarkan karakteristik pembentukannya, kelompok tersebut dapat dianalisis sebagai task group karena....", "opts": {"A": "terbentuk secara alami berdasarkan kesamaan minat para anggota", "B": "dibentuk oleh organisasi untuk menyelesaikan tugas tertentu yang bersifat sementara", "C": "memiliki struktur yang permanen dan terikat pada hirarki jabatan formal", "D": "terdiri dari individu yang memiliki hubungan kekeluargaan di luar pekerjaan"}, "ans": "B", "exp": "Task group (kelompok tugas) adalah kelompok formal yang dibentuk organisasi untuk mengerjakan tugas atau proyek tertentu, dan umumnya bersifat sementara hingga tugas tersebut selesai."}, {"num": 25, "img": "IMG_0277", "batch": "Batch 3", "dupOf": null, "q": "Pernyataan yang paling tepat dalam merangkum simpulan utama dari konsep kemampuan diri dalam konteks dinamika kelompok adalah....", "opts": {"A": "kapasitas bawaan yang bersifat tetap dan tidak memengaruhi pola pembagian peran antar anggota", "B": "tingkat kepuasan individu terhadap imbalan sosial yang diterima dari hasil interaksi antar anggota", "C": "kapasitas aktual anggota untuk melaksanakan tugas serta berkontribusi pada pencapaian tujuan bersama", "D": "dorongan internal yang menentukan seberapa besar usaha individu untuk diterima dalam lingkungan sosial"}, "ans": "C", "exp": "Dalam dinamika kelompok, kemampuan anggota berkaitan dengan kapasitas nyata/aktual yang dimiliki untuk menjalankan tugas dan memberi kontribusi terhadap tujuan kelompok."}, {"num": 26, "img": "IMG_0278", "batch": "Batch 3", "dupOf": null, "q": "Bentuk pertolongan di mana seorang karyawan senior secara sukarela membimbing rekan kerja baru yang sedang mengalami kesulitan, tanpa mengharapkan imbalan atau balasan di masa depan, merupakan contoh penerapan....", "opts": {"A": "norm of reciprocity", "B": "norm of social responsibility", "C": "corporate social responsibility", "D": "normative conformity"}, "ans": "B", "exp": "Norm of social responsibility (norma tanggung jawab sosial) mendorong individu membantu pihak lain yang membutuhkan atau bergantung tanpa menuntut imbalan timbal balik langsung."}, {"num": 27, "img": "IMG_0279", "batch": "Batch 3", "dupOf": null, "q": "Pernyataan yang paling tepat dalam menguraikan manfaat utama dari penerapan tim kerja dalam dinamika organisasi adalah....", "opts": {"A": "pemanfaatan sinergi positif yang menghasilkan kinerja kolektif lebih besar daripada penjumlahan kontribusi individu", "B": "peningkatan efisiensi keputusan karena seluruh wewenang penentuan arah kerja dipusatkan pada satu Pemimpin", "C": "pengurangan tanggung jawab pribadi anggota dalam menyelesaikan tugas operasional harian", "D": "penghilangan potensi konflik antar anggota melalui penyelarasan latar belakang dan pandangan kerja"}, "ans": "A", "exp": "Keunggulan utama tim kerja terletak pada sinergi—koordinasi dan saling melengkapi antaranggota membuat hasil kolektif berpotensi melebihi total kontribusi jika bekerja sendiri-sendiri."}, {"num": 28, "img": "IMG_0280", "batch": "Batch 3", "dupOf": null, "q": "Seluruh anggota tim berkumpul di satu lokasi dan ruang kerja yang sama pada waktu bersamaan untuk berinteraksi secara tatap muka mencerminkan bentuk kehadiran....", "opts": {"A": "virtual", "B": "hibrida", "C": "fisik", "D": "asinkron"}, "ans": "C", "exp": "Berada di lokasi/ruang kerja yang sama pada waktu yang sama secara tatap muka merupakan kehadiran fisik (physical presence)."}, {"num": 29, "img": "IMG_0281", "batch": "Batch 3", "dupOf": null, "q": "Seorang Manajer mengalokasikan dana pada obligasi pemerintah dengan imbal hasil tetap yang dijamin sempurna tanpa risiko variasi. Kondisi ini mencerminkan situasi pengambilan keputusan....", "opts": {"A": "berisiko", "B": "pasti", "C": "ambigu", "D": "intuitif"}, "ans": "B", "exp": "Pengambilan keputusan dalam kondisi kepastian (certainty) terjadi ketika hasil dari alternatif keputusan sudah diketahui secara pasti atau terjamin tanpa variasi/risiko hasil yang tidak menentu."}, {"num": 30, "img": "IMG_0282", "batch": "Batch 3", "dupOf": null, "q": "Pernyataan yang paling tepat dalam mengulas implikasi dari prinsip \"mengesampingkan senioritas\" saat sesi brainstorming adalah....", "opts": {"A": "penurunan kepatuhan anggota muda terhadap arahan teknis dari pimpinan tim", "B": "peningkatan kualitas dan variasi gagasan melalui pemangkasan hambatan psikologis antar anggota", "C": "penghilangan batas wewenang struktural dalam pelaksanaan keputusan operasional organisasi", "D": "pembentukan iklim kerja kompetitif yang berfokus pada dominasi pemikiran individu"}, "ans": "B", "exp": "Mengesampingkan senioritas membantu mengurangi rasa sungkan atau dominasi hierarki saat brainstorming, sehingga anggota lebih leluasa mengemukakan ide yang beragam dan berkualitas."}, {"num": 31, "img": "IMG_0283", "batch": "Batch 4", "dupOf": null, "q": "Salah satu ciri dari Informasi yang berkualitas dalam organisasi memiliki adalah....", "opts": {"A": "jumlah data sangat besar", "B": "berasal dari pihak eksternal", "C": "disampaikan oleh pimpinan", "D": "akurat, lengkap, dan relevan"}, "ans": "D", "exp": "Informasi yang berkualitas harus akurat (bebas dari kekeliruan/bias), lengkap (mencakup data yang dibutuhkan), dan relevan (sesuai dengan konteks kebutuhan/keputusan)."}, {"num": 32, "img": "IMG_0284", "batch": "Batch 4", "dupOf": null, "q": "Di dalam organisasi terjadi komunikasi tertulis dan non tertulis, salah satu ciri-ciri dari komunikasi tertulis adalah ....", "opts": {"A": "memungkinkan penyampaian umpan balik secara instan serta umpan balik nonverbal", "B": "mengandalkan penggunaan nada suara serta ekspresi wajah dalam menyampaikan makna", "C": "menyediakan catatan dokumentasi yang permanen dan dapat ditinjau ulang secara akurat", "D": "meminimalkan kejelasan pesan karena hilangnya interaksi langsung antar pihak"}, "ans": "C", "exp": "Komunikasi tertulis menyediakan catatan/dokumentasi yang tersimpan dan dapat ditinjau kembali, berbeda dengan komunikasi lisan/nonverbal yang mengandalkan nada suara, ekspresi, atau umpan balik langsung."}, {"num": 33, "img": "IMG_0285", "batch": "Batch 4", "dupOf": null, "q": "Selain komunikasi formal, terdapat juga komunikasi informal di dalam organisasi. Fungsi dari komunikasi informal adalah sebagai ....", "opts": {"A": "saluran khusus untuk menyampaikan keputusan resmi organisasi dari atasan ke bawahan", "B": "alat kontrol organisasi untuk memastikan seluruh anggota mengikuti aturan", "C": "sarana pemenuhan kebutuhan sosial anggota sekaligus jalur penyampaian pesan yang fleksibel", "D": "bukti bahwa sistem komunikasi resmi di dalam organisasi sudah tidak berfungsi"}, "ans": "C", "exp": "Komunikasi informal membantu memenuhi kebutuhan interaksi/sosial anggota organisasi dan menyediakan jalur penyampaian informasi yang lebih luwes di luar jalur resmi."}, {"num": 34, "img": "IMG_0286", "batch": "Batch 4", "dupOf": null, "q": "Di sebuah perusahaan ada dua orang karyawan yang berusaha menunjukkan kinerja terbaik dan mempertahankan kepentingannya agar dapat memperoleh posisi tersebut. Bentuk interaksi interpersonal yang terjadi dalam situasi tersebut disebut....", "opts": {"A": "altruisme", "B": "kooperatif", "C": "konflik", "D": "kompetitif"}, "ans": "D", "exp": "Ketika dua pihak bersaing memperebutkan posisi atau kepentingan dengan berupaya mengungguli satu sama lain, pola interaksinya bersifat kompetitif."}, {"num": 35, "img": "IMG_0287", "batch": "Batch 4", "dupOf": null, "q": "Proses diskusi antara dua pihak atau lebih yang memiliki perbedaan kepentingan guna mencapai kesepakatan bersama yang saling menguntungkan adalah....", "opts": {"A": "mediasi", "B": "arbitrase", "C": "negosiasi", "D": "konsiliasi"}, "ans": "C", "exp": "Negosiasi adalah proses diskusi/tawar-menawar langsung antar-pihak yang memiliki perbedaan kepentingan untuk mencapai kesepakatan bersama yang saling menguntungkan."}, {"num": 36, "img": "IMG_0288", "batch": "Batch 4", "dupOf": null, "q": "Perbedaan mendasar antara fokus kerja seorang manajer dan seorang pemimpin dalam mengelola organisasi terletak pada....", "opts": {"A": "manajer mengelola sistem dan memelihara keteraturan, sedangkan pemimpin menginspirasi visi dan memicu perubahan", "B": "manajer membangun hubungan interpersonal, sedangkan pemimpin menyusun anggaran dan prosedur operasional", "C": "manajer menciptakan arah jangka panjang, sedangkan pemimpin mengeksekusi rencana taktis harian", "D": "manajer memotivasi anggota tim, sedangkan pemimpin mengendalikan kepatuhan pada aturan formal"}, "ans": "A", "exp": "Manajemen menitikberatkan pada pengelolaan sistem dan keteraturan operasional, sedangkan kepemimpinan menitikberatkan pada perumusan visi dan pemicu/pengelolaan perubahan."}, {"num": 37, "img": "IMG_0289", "batch": "Batch 4", "dupOf": null, "q": "Dua dimensi utama gaya kepemimpinan berdasarkan penelitian Leader Behavior Description Questionnaire (LBDQ) adalah....", "opts": {"A": "initiating structure dan consideration", "B": "autocratic dan democratic", "C": "task-oriented dan relationship-oriented", "D": "employee-centered dan production-centered"}, "ans": "A", "exp": "Penelitian LBDQ mengidentifikasi dua dimensi utama perilaku pemimpin: initiating structure (penstrukturan tugas/peran/jadwal) dan consideration (perhatian pada hubungan, kepercayaan, dan kenyamanan anggota)."}, {"num": 38, "img": "IMG_0290", "batch": "Batch 4", "dupOf": null, "q": "Di sebuah perusahaan, tiga kondisi berikut terjadi bersamaan. Pertama, anggaran tahunan sangat terbatas sehingga setiap divisi harus bersaing memperebutkannya. Kedua, tujuan antardivisi saling bertentangan, misalnya divisi penjualan ingin stok banyak sedangkan divisi keuangan ingin stok seminimal mungkin. Ketiga, divisi-divisi saling bergantung, sehingga pekerjaan satu divisi bergantung pada hasil divisi lain. Akibatnya, muncul perselisihan antardivisi dan sebagian manajer mulai melobi pimpinan serta membentuk koalisi untuk memperkuat posisinya.\n\nBerdasarkan uraian tersebut, tiga kondisi yang menimbulkan konflik dan politik dalam organisasi adalah ....", "opts": {"A": "sumber daya yang terbatas, tujuan yang berbeda, dan saling ketergantungan antarpihak", "B": "struktur organisasi yang jelas, tujuan yang sama, dan pembagian tugas yang adil", "C": "gaji yang tinggi, jabatan yang banyak, dan jam kerja yang fleksibel", "D": "komunikasi yang terbuka, kepercayaan yang kuat, dan kerja sama yang erat"}, "ans": "A", "exp": "Anggaran terbatas mewakili sumber daya terbatas; perbedaan target stok mewakili tujuan yang berbeda; dan saling bergantungnya hasil kerja antarbagian mewakili saling ketergantungan antarpihak."}, {"num": 39, "img": "IMG_0291", "batch": "Batch 4", "dupOf": null, "q": "Beberapa kepala divisi dalam sebuah perusahaan sepakat menyatukan dukungan untuk mengusulkan perubahan kebijakan kepada direksi. Mereka berharap dukungan bersama tersebut dapat memperkuat pengaruh usulan mereka. Tindakan tersebut merupakan penerapan kekuasaan melalui ....", "opts": {"A": "koalisi, yaitu menggabungkan dukungan beberapa pihak untuk mencapai tujuan bersama", "B": "legitimasi, yaitu menggunakan kewenangan resmi yang melekat pada jabatan", "C": "konsultasi, yaitu melibatkan pihak lain untuk memperoleh masukan sebelum mengambil keputusan", "D": "pertukaran, yaitu memberikan imbalan sebagai balasan atas dukungan pihak lain"}, "ans": "A", "exp": "Menyatukan dukungan dari beberapa pihak agar memiliki daya tawar dan pengaruh yang lebih besar merupakan taktik kekuasaan/pengaruh melalui koalisi."}, {"num": 40, "img": "IMG_0292", "batch": "Batch 4", "dupOf": null, "q": "Sebuah perusahaan memiliki direktur, manajer, supervisor, dan staf dengan tingkat kewenangan yang berbeda. Kondisi tersebut menunjukkan konsep vertical differentiation, dimana konsep tersebut pembagian ....", "opts": {"A": "pekerjaannya berdasarkan bidang keahlian.", "B": "strukturnya berdasarkan tingkatan hierarki dan kewenangan.", "C": "organisasinya berdasarkan wilayah geografis.", "D": "tugasnya berdasarkan jenis produk yang dihasilkan."}, "ans": "B", "exp": "Vertical differentiation (differensiasi vertikal) mengacu pada pembagian struktur organisasi ke dalam tingkatan hierarki dari atas ke bawah beserta perbedaan kewenangannya."}, {"num": 41, "img": "IMG_0293", "batch": "Batch 5", "dupOf": null, "q": "Kelemahan utama dari struktur organisasi divisional adalah....", "opts": {"A": "pengambilan keputusan yang lambat karena semua wewenang terpusat di kantor pusat", "B": "duplikasi sumber daya dan fasilitas yang dapat meningkatkan biaya operasional", "C": "kesulitan dalam mengukur kinerja dan hasil kerja dari setiap divisi", "D": "kurangnya fokus pada produk atau wilayah pasar tertentu"}, "ans": "B", "exp": "Struktur divisional sering mengalami duplikasi sumber daya/fasilitas (misalnya tiap divisi memiliki fungsi atau fasilitas pendukung sendiri) sehingga biaya operasional dapat meningkat."}, {"num": 42, "img": "IMG_0294", "batch": "Batch 5", "dupOf": null, "q": "Berdasarkan tingkatan atau lapisan budaya organisasi menurut Rousseau, pernyataan yang paling tepat mengenai urutan atau karakteristik dari lapisan tersebut adalah....", "opts": {"A": "asumsi dasar berada di lapisan paling luar dan paling mudah diamati, sedangkan perilaku yang tampak berada di lapisan terdalam", "B": "artefak fisik berada di lapisan paling luar, diikuti oleh norma, nilai, dan asumsi mendasar di lapisan paling dalam", "C": "nilai-nilai organisasi merupakan satu-satunya lapisan yang membentuk budaya dan tidak dipengaruhi oleh norma kelompok", "D": "perilaku individu merupakan lapisan terdalam yang paling sulit diubah karena bersifat tidak disadari oleh anggota organisasi"}, "ans": "B", "exp": "Lapisan budaya organisasi bergerak dari yang paling tampak/mudah diamati di permukaan (artefak fisik) menuju lapisan yang lebih mendalam dan mendasar (norma, nilai, serta asumsi dasar)."}, {"num": 43, "img": "IMG_0295", "batch": "Batch 5", "dupOf": null, "q": "Hubungan timbal balik antara budaya organisasi dan perilaku anggotanya adalah....", "opts": {"A": "budaya organisasi secara mutlak menentukan seluruh tindakan karyawan tanpa bisa dipengaruhi oleh kebiasaan baru", "B": "perilaku karyawan murni dibentuk oleh aturan tertulis perusahaan sehingga tidak memiliki kaitan dengan budaya kerja", "C": "budaya organisasi hanya bisa diubah jika seluruh karyawan menyepakati perilaku baru secara serentak dalam satu waktu", "D": "budaya mengarahkan cara karyawan bertindak, namun perilaku baru yang dilakukan terus-menerus dapat mengubah budaya tersebut"}, "ans": "D", "exp": "Budaya mengarahkan perilaku anggota organisasi, sedangkan kebiasaan atau perilaku baru yang dilakukan secara konsisten dan berkelanjutan dapat mengubah budaya tersebut."}, {"num": 44, "img": "IMG_0296", "batch": "Batch 5", "dupOf": null, "q": "Konsep power distance yang dikemukakan oleh Hofstede dalam dimensi budaya nasionl paling tepat dijelaskan sebagai suatu tingkat ....", "opts": {"A": "penerimaan anggota masyarakat yang kurang berkuasa terhadap ketidakmerataan distribusi kekuasaan dalam organisasi dan lembaga", "B": "kecenderungan masyarakat untuk lebih mengutamakan kepentingan kelompok daripada kepentingan pribadi", "C": "kenyamanan masyarakat dalam menghadapi situasi yang tidak pasti dan ambigu sehingga membutuhkan aturan yang ketat", "D": "pembedaan peran antara laki-laki dan perempuan dalam pembagian tugas dan nilai-nilai yang dianut masyarakat"}, "ans": "A", "exp": "Power distance (jarak kekuasaan) dalam dimensi Hofstede menunjukkan sejauh mana pihak yang kurang berkuasa menerima ketidakmerataan distribusi kekuasaan dalam organisasi dan lembaga."}, {"num": 45, "img": "IMG_0297", "batch": "Batch 5", "dupOf": null, "q": "Menghadapi gesekan akibat perbedaan budaya pada tim multinasionalnya, manajer melakukan integrasi budaya untuk menyelaraskan pola kerja dan mendongkrak produktivitas. Berdasarkan situasi tersebut, langkah pemecahan masalah dengan sinergi budaya yang paling tepat adalah dengan ....", "opts": {"A": "memaksa seluruh anggota tim mengikuti satu budaya kerja milik negara asal perusahaan agar tidak terjadi perbedaan cara kerja", "B": "membiarkan setiap anggota bekerja sesuai budayanya masing-masing tanpa upaya menyatukan cara kerja tim", "C": "menghindari penugasan karyawan dari budaya berbeda dalam satu tim agar konflik tidak muncul", "D": "mengidentifikasi persamaan dan perbedaan budaya anggota, lalu memadukan kekuatan masing-masing budaya untuk menciptakan cara kerja bersama yang lebih efektif"}, "ans": "D", "exp": "Sinergi budaya dilakukan dengan mengenali persamaan dan perbedaan budaya lalu memadukan kekuatan masing-masing budaya untuk menghasilkan cara kerja bersama yang lebih efektif."}, {"num": 46, "img": "IMG_0299", "batch": "Batch 5", "dupOf": "IMG_0294", "q": "Berdasarkan tingkatan atau lapisan budaya organisasi menurut Rousseau, pernyataan yang paling tepat mengenai urutan atau karakteristik dari lapisan tersebut adalah....", "opts": {"A": "asumsi dasar berada di lapisan paling luar dan paling mudah diamati, sedangkan perilaku yang tampak berada di lapisan terdalam", "B": "artefak fisik berada di lapisan paling luar, diikuti oleh norma, nilai, dan asumsi mendasar di lapisan paling dalam", "C": "nilai-nilai organisasi merupakan satu-satunya lapisan yang membentuk budaya dan tidak dipengaruhi oleh norma kelompok", "D": "perilaku individu merupakan lapisan terdalam yang paling sulit diubah karena bersifat tidak disadari oleh anggota organisasi"}, "ans": "B", "exp": "Soal berulang (sama dengan IMG_0294): artefak berada di lapisan terluar yang teramati, sedangkan nilai, norma, dan asumsi mendasar berada pada lapisan yang lebih dalam."}, {"num": 47, "img": "IMG_0300", "batch": "Batch 5", "dupOf": "IMG_0295", "q": "Hubungan timbal balik antara budaya organisasi dan perilaku anggotanya adalah....", "opts": {"A": "budaya organisasi secara mutlak menentukan seluruh tindakan karyawan tanpa bisa dipengaruhi oleh kebiasaan baru", "B": "perilaku karyawan murni dibentuk oleh aturan tertulis perusahaan sehingga tidak memiliki kaitan dengan budaya kerja", "C": "budaya organisasi hanya bisa diubah jika seluruh karyawan menyepakati perilaku baru secara serentak dalam satu waktu", "D": "budaya mengarahkan cara karyawan bertindak, namun perilaku baru yang dilakukan terus-menerus dapat mengubah budaya tersebut"}, "ans": "D", "exp": "Soal berulang (sama dengan IMG_0295): budaya mengarahkan perilaku anggota, dan perilaku baru yang berulang secara terus-menerus dapat mengubah budaya."}, {"num": 48, "img": "IMG_0301", "batch": "Batch 5", "dupOf": "IMG_0296", "q": "Konsep power distance yang dikemukakan oleh Hofstede dalam dimensi budaya nasionl paling tepat dijelaskan sebagai suatu tingkat ....", "opts": {"A": "penerimaan anggota masyarakat yang kurang berkuasa terhadap ketidakmerataan distribusi kekuasaan dalam organisasi dan lembaga", "B": "kecenderungan masyarakat untuk lebih mengutamakan kepentingan kelompok daripada kepentingan pribadi", "C": "kenyamanan masyarakat dalam menghadapi situasi yang tidak pasti dan ambigu sehingga membutuhkan aturan yang ketat", "D": "pembedaan peran antara laki-laki dan perempuan dalam pembagian tugas dan nilai-nilai yang dianut masyarakat"}, "ans": "A", "exp": "Soal berulang (sama dengan IMG_0296): power distance mencerminkan penerimaan pihak yang kurang berkuasa terhadap ketidakmerataan kekuasaan."}, {"num": 49, "img": "IMG_0302", "batch": "Batch 5", "dupOf": "IMG_0297", "q": "Menghadapi gesekan akibat perbedaan budaya pada tim multinasionalnya, manajer melakukan integrasi budaya untuk menyelaraskan pola kerja dan mendongkrak produktivitas. Berdasarkan situasi tersebut, langkah pemecahan masalah dengan sinergi budaya yang paling tepat adalah dengan ....", "opts": {"A": "memaksa seluruh anggota tim mengikuti satu budaya kerja milik negara asal perusahaan agar tidak terjadi perbedaan cara kerja", "B": "membiarkan setiap anggota bekerja sesuai budayanya masing-masing tanpa upaya menyatukan cara kerja tim", "C": "menghindari penugasan karyawan dari budaya berbeda dalam satu tim agar konflik tidak muncul", "D": "mengidentifikasi persamaan dan perbedaan budaya anggota, lalu memadukan kekuatan masing-masing budaya untuk menciptakan cara kerja bersama yang lebih efektif"}, "ans": "D", "exp": "Soal berulang (sama dengan IMG_0297): sinergi budaya memadukan kekuatan berbagai budaya menjadi cara kerja bersama yang efektif."}, {"num": 50, "img": "IMG_0303", "batch": "Batch 5", "dupOf": "IMG_0284", "q": "Di dalam organisasi terjadi komunikasi tertulis dan non tertulis, salah satu ciri-ciri dari komunikasi tertulis adalah ....", "opts": {"A": "memungkinkan penyampaian umpan balik secara instan serta umpan balik nonverbal", "B": "mengandalkan penggunaan nada suara serta ekspresi wajah dalam menyampaikan makna", "C": "menyediakan catatan dokumentasi yang permanen dan dapat ditinjau ulang secara akurat", "D": "meminimalkan kejelasan pesan karena hilangnya interaksi langsung antar pihak"}, "ans": "C", "exp": "Soal berulang (sama dengan IMG_0284): komunikasi tertulis menyediakan catatan dokumentasi yang dapat ditinjau kembali."}, {"num": 51, "img": "IMG_0304", "batch": "Batch 6", "dupOf": "IMG_0285", "q": "Selain komunikasi formal, terdapat juga komunikasi informal di dalam organisasi. Fungsi dari komunikasi informal adalah sebagai ....", "opts": {"A": "saluran khusus untuk menyampaikan keputusan resmi organisasi dari atasan ke bawahan", "B": "alat kontrol organisasi untuk memastikan seluruh anggota mengikuti aturan", "C": "sarana pemenuhan kebutuhan sosial anggota sekaligus jalur penyampaian pesan yang fleksibel", "D": "bukti bahwa sistem komunikasi resmi di dalam organisasi sudah tidak berfungsi"}, "ans": "C", "exp": "Soal berulang (sama dengan IMG_0285): komunikasi informal memenuhi kebutuhan sosial anggota sekaligus menjadi jalur pesan yang fleksibel."}, {"num": 52, "img": "IMG_0305", "batch": "Batch 6", "dupOf": "IMG_0286", "q": "Di sebuah perusahaan ada dua orang karyawan yang berusaha menunjukkan kinerja terbaik dan mempertahankan kepentingannya agar dapat memperoleh posisi tersebut. Bentuk interaksi interpersonal yang terjadi dalam situasi tersebut disebut....", "opts": {"A": "altruisme", "B": "kooperatif", "C": "konflik", "D": "kompetitif"}, "ans": "D", "exp": "Soal berulang (sama dengan IMG_0286): interaksi bersaing untuk memperoleh posisi/kepentingan bersifat kompetitif."}, {"num": 53, "img": "IMG_0306", "batch": "Batch 6", "dupOf": "IMG_0287", "q": "Proses diskusi antara dua pihak atau lebih yang memiliki perbedaan kepentingan guna mencapai kesepakatan bersama yang saling menguntungkan adalah....", "opts": {"A": "mediasi", "B": "arbitrase", "C": "negosiasi", "D": "konsiliasi"}, "ans": "C", "exp": "Soal berulang (sama dengan IMG_0287): diskusi/perundingan antar-pihak berkepentingan untuk mencapai kesepakatan bersama disebut negosiasi."}, {"num": 54, "img": "IMG_0307", "batch": "Batch 6", "dupOf": "IMG_0288", "q": "Perbedaan mendasar antara fokus kerja seorang manajer dan seorang pemimpin dalam mengelola organisasi terletak pada....", "opts": {"A": "manajer mengelola sistem dan memelihara keteraturan, sedangkan pemimpin menginspirasi visi dan memicu perubahan", "B": "manajer membangun hubungan interpersonal, sedangkan pemimpin menyusun anggaran dan prosedur operasional", "C": "manajer menciptakan arah jangka panjang, sedangkan pemimpin mengeksekusi rencana taktis harian", "D": "manajer memotivasi anggota tim, sedangkan pemimpin mengendalikan kepatuhan pada aturan formal"}, "ans": "A", "exp": "Soal berulang (sama dengan IMG_0288): manajer fokus pada keteraturan dan sistem, pemimpin fokus pada visi dan perubahan."}, {"num": 55, "img": "IMG_0308", "batch": "Batch 6", "dupOf": "IMG_0289", "q": "Dua dimensi utama gaya kepemimpinan berdasarkan penelitian Leader Behavior Description Questionnaire (LBDQ) adalah....", "opts": {"A": "initiating structure dan consideration", "B": "autocratic dan democratic", "C": "task-oriented dan relationship-oriented", "D": "employee-centered dan production-centered"}, "ans": "A", "exp": "Soal berulang (sama dengan IMG_0289): LBDQ menekankan initiating structure dan consideration."}, {"num": 56, "img": "IMG_0309", "batch": "Batch 6", "dupOf": "IMG_0290", "q": "Di sebuah perusahaan, tiga kondisi berikut terjadi bersamaan. Pertama, anggaran tahunan sangat terbatas sehingga setiap divisi harus bersaing memperebutkannya. Kedua, tujuan antardivisi saling bertentangan, misalnya divisi penjualan ingin stok banyak sedangkan divisi keuangan ingin stok seminimal mungkin. Ketiga, divisi-divisi saling bergantung, sehingga pekerjaan satu divisi bergantung pada hasil divisi lain. Akibatnya, muncul perselisihan antardivisi dan sebagian manajer mulai melobi pimpinan serta membentuk koalisi untuk memperkuat posisinya.\n\nBerdasarkan uraian tersebut, tiga kondisi yang menimbulkan konflik dan politik dalam organisasi adalah ....", "opts": {"A": "sumber daya yang terbatas, tujuan yang berbeda, dan saling ketergantungan antarpihak", "B": "struktur organisasi yang jelas, tujuan yang sama, dan pembagian tugas yang adil", "C": "gaji yang tinggi, jabatan yang banyak, dan jam kerja yang fleksibel", "D": "komunikasi yang terbuka, kepercayaan yang kuat, dan kerja sama yang erat"}, "ans": "A", "exp": "Soal berulang (sama dengan IMG_0290): sumber daya terbatas, tujuan berbeda, dan saling ketergantungan antarpihak."}, {"num": 57, "img": "IMG_0310", "batch": "Batch 6", "dupOf": "IMG_0291", "q": "Beberapa kepala divisi dalam sebuah perusahaan sepakat menyatukan dukungan untuk mengusulkan perubahan kebijakan kepada direksi. Mereka berharap dukungan bersama tersebut dapat memperkuat pengaruh usulan mereka. Tindakan tersebut merupakan penerapan kekuasaan melalui ....", "opts": {"A": "koalisi, yaitu menggabungkan dukungan beberapa pihak untuk mencapai tujuan bersama", "B": "legitimasi, yaitu menggunakan kewenangan resmi yang melekat pada jabatan", "C": "konsultasi, yaitu melibatkan pihak lain untuk memperoleh masukan sebelum mengambil keputusan", "D": "pertukaran, yaitu memberikan imbalan sebagai balasan atas dukungan pihak lain"}, "ans": "A", "exp": "Soal berulang (sama dengan IMG_0291): menggabungkan dukungan beberapa pihak untuk memperkuat pengaruh adalah koalisi."}, {"num": 58, "img": "IMG_0311", "batch": "Batch 6", "dupOf": "IMG_0292", "q": "Sebuah perusahaan memiliki direktur, manajer, supervisor, dan staf dengan tingkat kewenangan yang berbeda. Kondisi tersebut menunjukkan konsep vertical differentiation, dimana konsep tersebut pembagian ....", "opts": {"A": "pekerjaannya berdasarkan bidang keahlian.", "B": "strukturnya berdasarkan tingkatan hierarki dan kewenangan.", "C": "organisasinya berdasarkan wilayah geografis.", "D": "tugasnya berdasarkan jenis produk yang dihasilkan."}, "ans": "B", "exp": "Soal berulang (sama dengan IMG_0292): vertical differentiation membagi struktur berdasarkan tingkatan hierarki dan kewenangan."}];
+
+    const state = {
+      selections: {},
+      instantFeedback: true,
+      graded: false,
+      filter: "all"
+    };
+
+    const quizContainer = document.getElementById("quizContainer");
+    const navDots = document.getElementById("navDots");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function computeStats() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const item = QUESTIONS[i];
+        const sel = state.selections[item.num];
+        if (sel) {
+          answered++;
+          if (sel === item.ans) correct++;
+        }
+      }
+      return { total, answered, correct };
+    }
+
+    function updateTopStats() {
+      const stats = computeStats();
+      document.getElementById("answeredPill").textContent = "Terjawab: " + stats.answered + " / " + stats.total;
+      const showScore = state.instantFeedback || state.graded;
+      const denom = state.graded ? stats.total : (stats.answered || 1);
+      const pct = showScore && (state.graded || stats.answered > 0)
+        ? Math.round((stats.correct / denom) * 100)
+        : 0;
+      document.getElementById("scorePill").textContent = showScore
+        ? "Skor: " + stats.correct + " / " + stats.total + " (" + pct + "%)"
+        : "Skor: ? / " + stats.total;
+
+      const progPct = Math.round((stats.answered / stats.total) * 100);
+      document.getElementById("progressFill").style.width = progPct + "%";
+      document.getElementById("progressLabel").textContent = "Progres Pengerjaan: " + progPct + "% (" + stats.answered + "/" + stats.total + ")";
+    }
+
+    function shouldShowQuestion(item) {
+      const sel = state.selections[item.num];
+      if (state.filter === "unique") return item.dupOf === null;
+      if (state.filter === "unanswered") return !sel;
+      if (state.filter === "wrong") return Boolean(sel && sel !== item.ans);
+      return true;
+    }
+
+    function renderAll() {
+      quizContainer.innerHTML = "";
+      navDots.innerHTML = "";
+
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const item = QUESTIONS[i];
+        const sel = state.selections[item.num];
+        const showEval = Boolean(sel && (state.instantFeedback || state.graded));
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        dot.textContent = item.num;
+        if (showEval) {
+          dot.classList.add(sel === item.ans ? "correct" : "wrong");
+        } else if (sel) {
+          dot.classList.add("answered");
+        }
+        dot.addEventListener("click", function() {
+          const target = document.getElementById("q-card-" + item.num);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        navDots.appendChild(dot);
+
+        if (!shouldShowQuestion(item)) continue;
+
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = "q-card-" + item.num;
+
+        const dupTag = item.dupOf
+          ? '<span class="q-dup">Berulang · Sama dengan ' + escapeHtml(item.dupOf) + '</span>'
+          : "";
+
+        const keys = ["A", "B", "C", "D"];
+        let optsHtml = "";
+        for (let k = 0; k < keys.length; k++) {
+          const key = keys[k];
+          let cls = "option-btn";
+          if (showEval) {
+            if (key === item.ans) cls += " correct-ans";
+            else if (key === sel) cls += " wrong-ans";
+          } else if (key === sel) {
+            cls += " selected";
+          }
+          optsHtml +=
+            '<button type="button" class="' + cls + '" data-q="' + item.num + '" data-opt="' + key + '">' +
+              '<span class="opt-key">' + key + '</span>' +
+              '<span>' + escapeHtml(item.opts[key]) + '</span>' +
+            '</button>';
+        }
+
+        const showExp = showEval || (state.graded && !sel);
+        let statusPrefix = "";
+        if (!sel && state.graded) {
+          statusPrefix = '<span style="color:var(--warn-text);font-weight:700;">Belum dijawab.</span> ';
+        } else if (showEval) {
+          statusPrefix = sel === item.ans
+            ? '<span style="color:var(--ok-text);font-weight:700;">Benar!</span> '
+            : '<span style="color:var(--bad-text);font-weight:700;">Kurang tepat (Pilihanmu: ' + sel + ').</span> ';
+        }
+
+        card.innerHTML =
+          '<div class="q-header">' +
+            '<span class="q-badge">Soal ' + item.num + ' · ' + escapeHtml(item.batch) + '</span>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">' +
+              dupTag +
+              '<span class="q-src">' + escapeHtml(item.img) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p class="q-text">' + escapeHtml(item.q) + '</p>' +
+          '<div class="options">' + optsHtml + '</div>' +
+          '<div class="explanation ' + (showExp ? "show" : "") + '">' +
+            statusPrefix + '<strong>Kunci Jawaban: ' + item.ans + '.</strong> ' + escapeHtml(item.exp) +
+          '</div>';
+
+        const optButtons = card.querySelectorAll(".option-btn");
+        for (let b = 0; b < optButtons.length; b++) {
+          optButtons[b].addEventListener("click", function() {
+            const qNum = Number(this.getAttribute("data-q"));
+            const opt = this.getAttribute("data-opt");
+            state.selections[qNum] = opt;
+            renderAll();
+          });
+        }
+
+        quizContainer.appendChild(card);
+      }
+
+      if (!quizContainer.children.length) {
+        quizContainer.innerHTML =
+          '<div class="question-card" style="text-align:center; color:var(--muted);">' +
+            'Tidak ada soal yang cocok dengan filter yang dipilih saat ini.' +
+          '</div>';
+      }
+
+      updateTopStats();
+    }
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    for (let f = 0; f < filterButtons.length; f++) {
+      filterButtons[f].addEventListener("click", function() {
+        for (let j = 0; j < filterButtons.length; j++) {
+          filterButtons[j].classList.remove("active");
+        }
+        this.classList.add("active");
+        state.filter = this.getAttribute("data-filter");
+        renderAll();
+      });
+    }
+
+    document.getElementById("toggleInstantBtn").addEventListener("click", function() {
+      state.instantFeedback = !state.instantFeedback;
+      this.textContent = "Umpan Balik Instan: " + (state.instantFeedback ? "ON" : "OFF");
+      this.classList.toggle("active", state.instantFeedback);
+      renderAll();
+    });
+
+    document.getElementById("gradeAllBtn").addEventListener("click", function() {
+      state.graded = true;
+      renderAll();
+      const stats = computeStats();
+      const pct = ((stats.correct / stats.total) * 100).toFixed(1);
+      document.getElementById("finalScoreText").textContent = stats.correct + " / " + stats.total + " Benar (" + pct + "%)";
+      document.getElementById("finalDetailText").textContent =
+        "Terjawab: " + stats.answered + " dari " + stats.total + " soal · Salah/Belum dijawab: " + (stats.total - stats.correct) + " soal.";
+      const box = document.getElementById("summaryBox");
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("closeSummaryBtn").addEventListener("click", function() {
+      document.getElementById("summaryBox").classList.remove("show");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function() {
+      state.selections = {};
+      state.graded = false;
+      document.getElementById("summaryBox").classList.remove("show");
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
